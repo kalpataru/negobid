@@ -1,0 +1,219 @@
+/* ── Footer ── */
+.footer {
+  background: hsl(220 35% 8%);
+  color: hsl(220 15% 75%);
+  margin-top: auto;
+}
+
+.footerTop {
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.85fr 0.95fr 1fr 1.05fr 1.45fr;
+  gap: 2.25rem;
+}
+
+@media (max-width: 1120px) {
+  .grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2.25rem 1.75rem;
+  }
+  .brand {
+    grid-column: span 3;
+  }
+  .newsletterCol {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .footerTop {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.85rem 1.15rem;
+  }
+  .brand {
+    grid-column: span 2;
+  }
+  .newsletterCol {
+    grid-column: span 2;
+  }
+}
+
+/* Brand col */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.logoIcon {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+  margin-right: 0.25rem;
+  border-radius: 6px;
+}
+
+.logoBadge {
+  background: linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%));
+  color: white;
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+}
+
+.logoText { color: white; }
+
+.brandDesc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: hsl(220 15% 58%);
+  max-width: 280px;
+}
+
+.trustBadges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trustBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  background: hsl(220 25% 14%);
+  border: 1px solid hsl(220 20% 22%);
+  border-radius: 9999px;
+  color: hsl(220 15% 75%);
+}
+
+/* Link columns */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.colTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: white;
+}
+
+.colList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.colList a {
+  font-size: 0.88rem;
+  color: hsl(220 15% 58%);
+  transition: color 0.15s;
+}
+.colList a:hover { color: hsl(25 95% 65%); }
+
+/* Newsletter */
+.newsletterDesc {
+  font-size: 0.85rem;
+  color: hsl(220 15% 55%);
+  line-height: 1.5;
+}
+
+.newsletterForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.newsletterInput {
+  padding: 0.65rem 0.9rem !important;
+  background: hsl(220 25% 13%) !important;
+  border: 1.5px solid hsl(220 20% 22%) !important;
+  border-radius: 8px !important;
+  color: white !important;
+  font-size: 0.85rem !important;
+}
+
+.newsletterInput::placeholder { color: hsl(220 15% 42%) !important; }
+
+.newsletterInput:focus {
+  border-color: hsl(25 95% 53%) !important;
+  box-shadow: 0 0 0 3px hsl(25 95% 53% / 0.15) !important;
+}
+
+.newsletterBtn {
+  padding: 0.65rem 1rem;
+  background: linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+.newsletterBtn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+.socialRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.socialBtn {
+  width: 36px;
+  height: 36px;
+  background: hsl(220 25% 14%);
+  border: 1px solid hsl(220 20% 22%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.socialBtn:hover {
+  background: hsl(25 95% 53%);
+  border-color: hsl(25 95% 53%);
+  transform: translateY(-2px);
+}
+
+/* Bottom bar */
+.footerBottom {
+  border-top: 1px solid hsl(220 20% 14%);
+  padding: 1.25rem 0;
+}
+
+.bottomInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: hsl(220 15% 42%);
+}
+
+.bottomRight {
+  color: hsl(220 15% 42%);
+}

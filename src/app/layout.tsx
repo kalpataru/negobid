@@ -1,0 +1,314 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
+import Script from "next/script";
+import "./globals.css";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import ChatNotificationProvider from "@/components/chat-notification-provider";
+import PwaInstallBanner from "@/components/pwa-install-banner";
+import MobileBottomNav from "@/components/mobile-bottom-nav";
+import CookieConsent from "@/components/cookie-consent";
+import AnalyticsTracker from "@/components/analytics-tracker";
+import CustomCodeInjector from "@/components/custom-code-injector";
+import AdSenseRouteGuard from "@/components/adsense-route-guard";
+import prisma from "@/lib/prisma";
+import { getOrSetCache } from "@/lib/redis";
+import { stripLegacyTrackersFromCustomCode } from "@/lib/code-injection-defaults";
+
+import { BASE_URL, CORE_SEO_KEYWORDS, getOrganizationSchema, getWebSiteSchema } from "@/lib/seo";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#1d4ed8',
+};
+
+const baseUrl = BASE_URL;
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || 'G-7427984923';
+const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-7427984923350789';
+const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN?.trim() || '29f845b516dc4f2d95990d871ee4e42e';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
+  title: {
+    default: "NegoBid – Buyer Requirement Bidding & Verified Business Negotiation Marketplace",
+    template: "%s | NegoBid",
+  },
+  description: "Post buyer requirements (RFQs) and receive structured bids from verified sellers with zero spam calls, or list your business for inquiries, sample requests, and live counter-offers across India & globally.",
+  applicationName: "NegoBid",
+  manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+    ],
+  },
+  alternates: {
+    types: {
+      'application/rss+xml': [{ url: '/rss.xml', title: 'NegoBid Latest RFQs & Businesses RSS Feed' }]
+    }
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    }
+  },
+  keywords: CORE_SEO_KEYWORDS,
+  openGraph: {
+    title: 'NegoBid – Post Buyer Requirements & Negotiate with Verified Businesses',
+    description: 'Two-way B2B & commercial deal marketplace. Buyers post RFQs and compare structured seller bids; sellers list verified storefronts for direct inquiries & counter-offers.',
+    url: `${baseUrl}/`,
+    siteName: 'NegoBid',
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: `${baseUrl}/logo-icon.png`,
+        width: 1024,
+        height: 1024,
+        alt: 'NegoBid Official Marketplace Logo'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NegoBid – Buyer Requirement Bidding & Verified Business Marketplace',
+    description: 'Post RFQs to invite competitive seller bids or list your business for direct inquiries and structured negotiation.',
+    images: [`${baseUrl}/logo-icon.png`],
+    creator: '@NegoBid',
+    site: '@NegoBid'
+  }
+};
+
+interface LayoutSystemSettings {
+  adsEnabled: boolean;
+  customHeaderCode: string;
+  customFooterCode: string;
+  customHeaderEnabled: boolean;
+  customFooterEnabled: boolean;
+}
+
+const DEFAULT_LAYOUT_SETTINGS: LayoutSystemSettings = {
+  adsEnabled: true,
+  customHeaderCode: '',
+  customFooterCode: '',
+  customHeaderEnabled: true,
+  customFooterEnabled: true,
+};
+
+async function getCachedLayoutSettings(): Promise<LayoutSystemSettings> {
+  try {
+    return await getOrSetCache<LayoutSystemSettings>('system:layout_settings', 900, async () => {
+      const timeout = new Promise<LayoutSystemSettings>((res) =>
+        setTimeout(() => res(DEFAULT_LAYOUT_SETTINGS), 850)
+      );
+      const query = prisma.systemSetting
+        .findMany({
+          where: {
+            key: {
+              in: [
+                'google_ads_enabled',
+                'custom_header_code',
+                'custom_footer_code',
+                'custom_header_enabled',
+                'custom_footer_enabled',
+              ],
+            },
+          },
+        })
+        .then((rows) => {
+          const map = new Map(rows.map((r) => [r.key, r.value]));
+          const sanitizedHeader = stripLegacyTrackersFromCustomCode(map.get('custom_header_code'));
+          const sanitizedFooter = stripLegacyTrackersFromCustomCode(map.get('custom_footer_code'));
+          return {
+            adsEnabled: map.get('google_ads_enabled') !== 'false',
+            customHeaderCode: sanitizedHeader,
+            customFooterCode: sanitizedFooter,
+            customHeaderEnabled: map.get('custom_header_enabled') !== 'false',
+            customFooterEnabled: map.get('custom_footer_enabled') !== 'false',
+          };
+        })
+        .catch(() => DEFAULT_LAYOUT_SETTINGS);
+
+      return await Promise.race([query, timeout]);
+    });
+  } catch {
+    return DEFAULT_LAYOUT_SETTINGS;
+  }
+}
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const layoutSettings = await getCachedLayoutSettings();
+  const adsEnabled = layoutSettings.adsEnabled;
+
+  const organizationSchema = getOrganizationSchema(baseUrl);
+  const websiteSchema = getWebSiteSchema(baseUrl);
+
+  return (
+    <html lang="en">
+      <head>
+        {/* Preconnect & DNS Prefetch to accelerate CDN assets and tracking */}
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        <link rel="preconnect" href="https://static.cloudflareinsights.com" />
+
+        {/* Google Analytics 4 (GA4) with Google Consent Mode v2 default state */}
+        {gaId && (
+          <>
+            <Script
+              id="google-consent-default"
+              strategy="beforeInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  (function(){
+                    var c = 'granted';
+                    try {
+                      if (localStorage.getItem('cookie_consent') === 'essential') c = 'denied';
+                    } catch(e) {}
+                    gtag('consent', 'default', {
+                      ad_storage: c,
+                      ad_user_data: c,
+                      ad_personalization: c,
+                      analytics_storage: c,
+                      wait_for_update: 500
+                    });
+                  })();
+                `
+              }}
+            />
+            <Script
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            />
+            <Script
+              id="google-gtag-init"
+              strategy="afterInteractive"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${gaId}', { page_path: window.location.pathname });
+                `
+              }}
+            />
+          </>
+        )}
+        {/* Google Search Favicon Guidelines Standard (Multiple of 48px square) */}
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
+
+        {/* RSS Feed for Fast Search Engine Discovery */}
+        <link rel="alternate" type="application/rss+xml" title="MyAdsIndia Classifieds RSS Feed" href="/rss.xml" />
+
+        <meta name="theme-color" content="#ff6b00" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="MyAdsIndia" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+        {/* Global Schema.org JSON-LD (Search Site Name, Sitelinks Searchbox & Logo Recognition) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(p?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`
+          }}
+        />
+        {adsenseClientId && (
+          <meta name="google-adsense-account" content={adsenseClientId} />
+        )}
+        {/* Admin Custom Header Code Injection (<head>) */}
+        {layoutSettings.customHeaderEnabled && layoutSettings.customHeaderCode && (
+          <CustomCodeInjector html={layoutSettings.customHeaderCode} location="head" />
+        )}
+      </head>
+      <body className={`${inter.variable} ${geistSans.variable} ${geistMono.variable}`}>
+        <a href="#main-content" className="skip-to-main-link">
+          Skip to main content
+        </a>
+        <ChatNotificationProvider>
+          <AdSenseRouteGuard />
+          <AnalyticsTracker />
+          <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+            <Navbar />
+            <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>{children}</main>
+            <Footer />
+          </div>
+          <PwaInstallBanner />
+          <MobileBottomNav />
+          <CookieConsent />
+        </ChatNotificationProvider>
+
+        {/* Cloudflare Web Analytics */}
+        {cfBeaconToken && (
+          <Script
+            id="cloudflare-web-analytics"
+            strategy="lazyOnload"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+          />
+        )}
+        {/* End Cloudflare Web Analytics */}
+
+        {/* Admin Custom Footer Code Injection (Before </body>) */}
+        {layoutSettings.customFooterEnabled && layoutSettings.customFooterCode && (
+          <CustomCodeInjector html={layoutSettings.customFooterCode} location="footer" />
+        )}
+      </body>
+    </html>
+  );
+}

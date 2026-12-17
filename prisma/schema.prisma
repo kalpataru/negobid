@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  password     String
+  name         String?
+  username     String?   @unique
+  avatar       String?
+  phone        String?
+  showPhonePublicly Boolean @default(true)
+  emailVerified     Boolean   @default(false)
+  emailVerifyToken   String?   @unique
+  emailVerifyExpires DateTime?
+  resetToken   String?   @unique
+  resetExpires DateTime?
+  role         String    @default("USER") // USER, ADMIN, MODERATOR, PREMIUM
+  companyName  String?
+  gstin        String?
+  gstVerified  Boolean   @default(false)
+  businessRole String    @default("BOTH") // BUYER, SELLER, BOTH
+  businessType String?   // MANUFACTURER, WHOLESALER, DISTRIBUTOR, SERVICE_PROVIDER, EXPORTER, TRADER
+  countryCode  String    @default("IN")
+  defaultCurrency String @default("INR")
+  bidCredits   Int       @default(25)
+  lastSeenAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  ads          Ad[]
+  bids         Bid[]
+  favorites Favorite[]
+  conversations Conversation[] @relation("UserConversations")
+  messages      Message[]
+  reports       Report[]
+  moderatorActions ModeratorAction[]
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  reason    String
+  createdAt DateTime @default(now())
+  adId      String
+  ad        Ad       @relation(fields: [adId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([adId])
+  @@index([createdAt])
+}
+
+model Ad {
+  id             String   @id @default(cuid())
+  listingType    String   @default("SELLER_BUSINESS") // BUYER_REQUIREMENT | SELLER_BUSINESS
+  title          String
+  description    String
+  price          Float
+  countryCode    String   @default("IN")
+  currencyCode   String   @default("INR")
+  // Buyer Requirement (RFQ) fields
+  quantity         Float?
+  unit             String?   // Pieces, Boxes, Kg, Tons, Units, Projects, Meters
+  budgetMin        Float?
+  budgetMax        Float?
+  deadline         DateTime?
+  deliveryTimeline String?   // Immediate, Within 7 Days, 15-30 Days, Flexible
+  rfqPrivacyMode   String    @default("MASKED") // MASKED (phone hidden until bid shortlisted) | OPEN
+  requireGstSeller Boolean   @default(false)
+  awardedBidId     String?
+  bidCount         Int       @default(0)
+  // Seller Business Storefront fields
+  companyName        String?
+  businessType       String? // MANUFACTURER, WHOLESALER, DISTRIBUTOR, SERVICE_PROVIDER, EXPORTER
+  gstin              String?
+  moq                Float?
+  moqUnit            String?
+  supplyCapacity     String?
+  leadTimeDays       Int?
+  serviceCoverage    String  @default("PAN_INDIA") // LOCAL, STATE, PAN_INDIA, GLOBAL_EXPORT
+  allowNegotiation   Boolean @default(true)
+  allowSampleRequest Boolean @default(false)
+  location       String?
+  state          String?  // Indian State
+  district       String?  // Indian District
+  city           String?  // Indian City
+  locality       String?  // Locality / Area
+  category       String
+  customCategory String?
+  customState    String?
+  customDistrict String?
+  customCity     String?
+  customLocality String?
+  slug           String?  @unique
+  images         String   // Stored as JSON string of URLs
+  status         String    @default("PENDING") // PENDING, ACTIVE, REJECTED, SOLD, TRASHED
+  isFeatured     Boolean   @default(false)
+  views          Int       @default(0)
+  deletedAt      DateTime?
+  deletedByRole  String?   // USER, MODERATOR, ADMIN
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  userId         String
+  user           User      @relation(fields: [userId], references: [id])
+  favorites      Favorite[]
+  reports        Report[]
+  bids           Bid[]
+  conversations  Conversation[]
+
+  @@index([listingType, status, createdAt])
+  @@index([listingType, category, status])
+  @@index([countryCode, listingType, status])
+  @@index([status, createdAt])
+  @@index([status, updatedAt])
+  @@index([status, isFeatured, createdAt])
+  @@index([status, price])
+  @@index([category, status])
+  @@index([userId])
+  @@index([state, status])
+  @@index([city, status])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  @@index([createdAt])
+  @@index([read])
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String @unique
+  slug String @unique
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  adId      String
+  ad        Ad       @relation(fields: [adId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, adId])
+  @@index([adId])
+}
+
+model Bid {
+  id              String   @id @default(cuid())
+  adId            String
+  ad              Ad       @relation(fields: [adId], references: [id], onDelete: Cascade)
+  sellerId        String
+  seller          User     @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  unitPrice       Float
+  totalPrice      Float?
+  currencyCode    String   @default("INR")
+  moq             Float?
+  deliveryDays    Int
+  gstIncluded     Boolean  @default(true)
+  gstPercent      Float?   @default(18)
+  paymentTerms    String?
+  sampleAvailable Boolean  @default(false)
+  proposalNote    String
+  attachmentUrl   String?
+  status          String   @default("SUBMITTED") // SUBMITTED, SHORTLISTED, ACCEPTED, REJECTED, WITHDRAWN
+  contactUnlocked Boolean  @default(false)
+  conversationId  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([adId, sellerId])
+  @@index([adId, status, unitPrice])
+  @@index([sellerId, status, createdAt])
+}
+
+model Conversation {
+  id          String    @id @default(cuid())
+  contextType String?   @default("BUSINESS_INQUIRY") // RFQ_BID, BUSINESS_INQUIRY, DIRECT
+  adId        String?
+  ad          Ad?       @relation(fields: [adId], references: [id], onDelete: SetNull)
+  bidId       String?
+  dealStatus  String    @default("NEGOTIATING") // NEGOTIATING, DEAL_AGREED, CLOSED
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  participants User[] @relation("UserConversations")
+  messages     Message[]
+
+  @@index([adId])
+  @@index([bidId])
+}
+
+model Message {
+  id                String       @id @default(cuid())
+  content           String
+  imageUrl          String?      // Attached image URL (Cloudinary)
+  createdAt         DateTime     @default(now())
+  senderId          String
+  sender            User         @relation(fields: [senderId], references: [id])
+  conversationId    String
+  conversation      Conversation @relation(fields: [conversationId], references: [id])
+  reactions         String?      // JSON string of reactions: { [emoji: string]: string[] }
+  inquiryType       String?      // GENERAL_ASK, COUNTER_OFFER, SAMPLE_REQUEST, RFQ_SHORTLIST, DEAL_AWARDED
+  offerPrice        Float?       // Counter-offer unit/total price
+  offerQuantity     Float?
+  offerUnit         String?
+  offerDeliveryDays Int?
+  offerPaymentTerms String?
+  offerStatus       String?      // PENDING, ACCEPTED, DECLINED
+  offerAdId         String?      // ID of the listing being negotiated
+  delivered         Boolean      @default(false)
+  read              Boolean      @default(false)
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  url       String
+  userAgent String?
+  referrer  String?
+  ip        String?
+  location  String?
+  device    String?
+  timeSpent Int      @default(0)
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([createdAt])
+  @@index([ip])
+  @@index([url])
+}
+
+model ModeratorAction {
+  id          String   @id @default(cuid())
+  moderatorId String
+  moderator   User     @relation(fields: [moderatorId], references: [id], onDelete: Cascade)
+  actionType  String   // APPROVED or DELETED
+  adId        String
+  adTitle     String?
+  createdAt   DateTime @default(now())
+
+  @@index([moderatorId, createdAt])
+}
+
+model SystemSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+

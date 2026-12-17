@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#9333ea" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="accentCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="75%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="20%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Studio Backdrop -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+  <rect width="800" height="600" fill="url(#glowA)"/>
+  <rect width="800" height="600" fill="url(#glowB)"/>
+
+  <!-- Subtle Architectural Studio Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+  </g>
+
+  <!-- Soft Glass Stage Frame -->
+  <rect x="84" y="72" width="632" height="398" rx="32" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Bespoke Category Vector Artwork -->
+  <g>
+    <polygon points="400,155 590,235 400,315 210,235" fill="#ffffff" fill-opacity="0.95"/><path d="M285 270 L285 352 Q400 398 515 352 L515 270" fill="#f8fafc" fill-opacity="0.38" stroke="#ffffff" stroke-width="5"/><line x1="565" y1="245" x2="565" y2="355" stroke="#fde047" stroke-width="7" stroke-linecap="round"/><circle cx="565" cy="362" r="12" fill="#fde047"/>
+  </g>
+
+  <!-- Clean Studio Footer Pill -->
+  <rect x="84" y="494" width="632" height="68" rx="20" fill="#0f172a" fill-opacity="0.68" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+  <circle cx="122" cy="528" r="10" fill="#9333ea"/>
+  <text x="146" y="523" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="700">Home Tuition &amp; Online Coaching</text>
+  <text x="146" y="546" fill="#cbd5e1" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13.5" font-weight="500">Tutorial &amp; Classes • 1-on-1 Subject Mentorship</text>
+</svg>

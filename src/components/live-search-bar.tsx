@@ -472,65 +472,43 @@ export default function LiveSearchBar({
         </div>
       )}
 
-      {/* Search Intent Mode Switcher: Sellers & Products vs Buyer RFQs vs All */}
-      <div
-        role="tablist"
-        aria-label="Search Mode"
-        style={{
-          display: 'inline-flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: '0.35rem',
-          marginBottom: '0.55rem',
-          padding: '0.24rem',
-          borderRadius: '999px',
-          background: 'rgba(15, 23, 42, 0.55)',
-          border: '1px solid rgba(255, 255, 255, 0.16)',
-          backdropFilter: 'blur(10px)',
-        }}
-      >
-        {[
-          { id: 'SELLER_BUSINESS' as const, label: '🏢 Search Sellers & Products' },
-          { id: 'BUYER_REQUIREMENT' as const, label: '🎯 Search Buyer RFQs (To Bid)' },
-          { id: 'ALL' as const, label: '⚡ All Marketplace' },
-        ].map(tab => {
-          const active = searchMode === tab.id
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSearchMode(tab.id)}
-              style={{
-                border: 'none',
-                cursor: 'pointer',
-                padding: '0.36rem 0.88rem',
-                borderRadius: '999px',
-                fontSize: '0.76rem',
-                fontWeight: 850,
-                transition: 'all 0.15s ease',
-                background: active
-                  ? tab.id === 'BUYER_REQUIREMENT'
-                    ? 'linear-gradient(135deg, hsl(220 85% 50%), hsl(226 85% 42%))'
-                    : 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))'
-                  : 'transparent',
-                color: active ? '#ffffff' : 'rgba(226, 232, 240, 0.88)',
-                boxShadow: active ? '0 3px 10px rgba(0, 0, 0, 0.25)' : 'none',
-              }}
-            >
-              {tab.label}
-            </button>
-          )
-        })}
+      {/* Search Intent Mode Switcher: Placed outside .searchGlassHalo so the search pill stays 100% sleek */}
+      <div className={styles.searchModeBarWrap}>
+        <div role="tablist" aria-label="Search Mode" className={styles.searchModeTabs}>
+          {[
+            { id: 'SELLER_BUSINESS' as const, label: 'Sellers & Products' },
+            { id: 'BUYER_REQUIREMENT' as const, label: 'Buyer RFQs (To Bid)' },
+            { id: 'ALL' as const, label: 'All Listings' },
+          ].map(tab => {
+            const active = searchMode === tab.id
+            const activeClass = active
+              ? tab.id === 'BUYER_REQUIREMENT'
+                ? styles.searchModeTabBuyerActive
+                : styles.searchModeTabActive
+              : ''
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSearchMode(tab.id)}
+                className={`${styles.searchModeTab} ${activeClass}`}
+              >
+                {tab.label}
+              </button>
+            )
+          })}
+        </div>
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className={styles.searchWrap}
-        role="search"
-        aria-label="Search NegoBid sellers, products, and buyer requirements"
-      >
+      <div className={styles.searchGlassHalo}>
+        <form
+          onSubmit={handleSubmit}
+          className={styles.searchWrap}
+          role="search"
+          aria-label="Search NegoBid sellers, products, and buyer requirements"
+        >
         {/* 1. Keyword Input */}
         <div className={styles.searchBox}>
           <span className={styles.searchIcon} aria-hidden="true">🔍</span>
@@ -709,6 +687,7 @@ export default function LiveSearchBar({
           <span className={styles.searchBtnIcon} aria-hidden="true">🔍</span>
         </button>
       </form>
+      </div>
 
       {/* Instant Suggestions Dropdown */}
       {isOpen && hasSuggestions && (

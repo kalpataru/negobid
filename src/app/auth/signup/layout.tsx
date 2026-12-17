@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: `${BASE_URL}/logo-icon.png`,
+                url: `${BASE_URL}/negobid-mark-v2.png`,
                 width: 512,
                 height: 512,
                 alt: 'Create Free Account on NegoBid',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Create Free Account | NegoBid',
         description: 'Launch your free Business Storefront or post Buyer RFQs on NegoBid.',
-        images: [`${BASE_URL}/logo-icon.png`],
+        images: [`${BASE_URL}/negobid-mark-v2.png`],
     },
 }
 

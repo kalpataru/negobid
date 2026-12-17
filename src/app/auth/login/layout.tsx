@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         type: 'website',
         images: [
             {
-                url: `${BASE_URL}/logo-icon.png`,
+                url: `${BASE_URL}/negobid-mark-v2.png`,
                 width: 512,
                 height: 512,
                 alt: 'NegoBid Login',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: 'Sign In to Your Account | NegoBid',
         description: 'Sign in to manage your Seller Storefront, Product Listings, and Buyer RFQs on NegoBid.',
-        images: [`${BASE_URL}/logo-icon.png`],
+        images: [`${BASE_URL}/negobid-mark-v2.png`],
     },
 }
 

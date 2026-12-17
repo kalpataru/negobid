@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import styles from './footer.module.css'
+import Logo from '@/components/logo'
 import NewsletterForm from '@/components/newsletter-form'
 import InstallAppBtn from '@/components/install-app-btn'
 import CookieTriggerBtn from '@/components/cookie-trigger-btn'
@@ -12,11 +13,9 @@ export default function Footer() {
         <div className={styles.grid}>
           {/* Brand */}
           <div className={styles.brand}>
-            <div className={styles.logo}>
-              <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
-              <span className={styles.logoBadge}>Nego</span>
-              <span className={styles.logoText}>Bid</span>
-            </div>
+            <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex' }}>
+              <Logo size="medium" lightText />
+            </Link>
             <p className={styles.brandDesc}>
               Two-way B2B &amp; commercial negotiation marketplace. Sellers list verified business details &amp; product catalogs and bid on buyer RFQs; buyers search sellers/products, invite competitive bids, and negotiate live.
             </p>

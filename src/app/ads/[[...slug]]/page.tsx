@@ -452,7 +452,7 @@ export async function generateMetadata({
         locale: 'en_IN',
         images: [
           {
-            url: `${baseUrl}/logo-icon.png`,
+            url: `${baseUrl}/negobid-mark-v2.png`,
             width: 512,
             height: 512,
             alt: title,
@@ -463,7 +463,7 @@ export async function generateMetadata({
         card: 'summary_large_image',
         title,
         description,
-        images: [`${baseUrl}/logo-icon.png`],
+        images: [`${baseUrl}/negobid-mark-v2.png`],
       },
     }
   } catch {

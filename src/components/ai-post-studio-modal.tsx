@@ -298,7 +298,7 @@ export default function AiBoostUnlockModal({
                     mode === 'phone-or-url'
                         ? '₹99 Ad Upgrade · Display Phone Number & Links + 7-Day Boost'
                         : '₹99 Post Boost · 7-Day Featured Spotlight + AI Ad Studio',
-                image: `${window.location.origin}/logo-icon.png`,
+                image: `${window.location.origin}/negobid-mark-v2.png`,
                 order_id: orderData.order_id,
                 theme: { color: '#ff6b00' },
                 handler: async (response: any) => {

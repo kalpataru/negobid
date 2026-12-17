@@ -264,7 +264,9 @@ export default function RazorpayCheckoutButton({
       if (userObj?.phone) prefill.contact = String(userObj.phone)
 
       const logoUrl =
-        typeof window !== 'undefined' ? `${window.location.origin}/logo-icon.png` : '/logo-icon.png'
+        typeof window !== 'undefined'
+          ? `${window.location.origin}/negobid-mark-v2.png`
+          : '/negobid-mark-v2.png'
 
       // 3. Instantiate & Open Razorpay Standard Web Checkout Modal
       const rzp = new window.Razorpay({

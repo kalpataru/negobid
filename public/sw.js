@@ -1,6 +1,7 @@
-const CACHE_NAME = 'negobid-cache-v3.0'
+const CACHE_NAME = 'negobid-cache-v5.0'
 const STATIC_ASSETS = [
-  '/logo-icon.png',
+  '/negobid-favicon.svg',
+  '/nb-icon-192.png',
   '/manifest.json'
 ]
 

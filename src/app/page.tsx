@@ -134,7 +134,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${baseUrl}/logo-icon.png`,
+        url: `${baseUrl}/negobid-mark-v2.png`,
         width: 512,
         height: 512,
         alt: 'NegoBid Official Marketplace Logo',
@@ -146,7 +146,7 @@ export const metadata: Metadata = {
     title: 'NegoBid - Requirement Bidding & Business Negotiation Platform',
     description:
       'Post buyer RFQs to invite competitive bids or list your verified business across India & globally.',
-    images: [`${baseUrl}/logo-icon.png`],
+    images: [`${baseUrl}/negobid-mark-v2.png`],
   },
 }
 
@@ -402,135 +402,163 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
       />
 
-      {/* ── 1. Two-Way NegoBid Hero & Live Search ── */}
+      {/* ── 1. Clean, Compact Executive Hero & Live Search (Matches MyAdsIndia Top Panel Polish) ── */}
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden />
         <div className="container">
           <div className={styles.heroInner}>
             <div className={`${styles.heroPill} animate-slide-up`}>
               <span className={styles.heroLiveDot} aria-hidden />
-              <span>🇮🇳 India-First · 🌍 Global-Ready Two-Way Seller Catalog &amp; Buyer RFQ Bidding</span>
+              <span>🇮🇳 NegoBid · Verified Seller Storefronts &amp; Buyer RFQ Bidding</span>
             </div>
             <h1 className={`${styles.heroTitle} animate-slide-up`}>
-              Sellers List Businesses &amp; Products.{' '}
-              <span className="text-gradient">Buyers Source, Invite Bids &amp; Negotiate.</span>
+              List Businesses &amp; Products.{' '}
+              <span className="text-gradient">Source, Bid &amp; Negotiate.</span>
             </h1>
             <p className={`${styles.heroSub} animate-slide-up`}>
-              Business owners showcase company details, GSTIN &amp; negotiable product catalogs—and bid on live buyer requirements. Buyers search verified sellers or post RFQs with masked phone privacy.
+              Verified sellers showcase company details, GSTIN &amp; negotiable product catalogs—and bid on live buyer RFQs. Buyers search suppliers directly or post requirements with masked phone privacy.
             </p>
 
-            {/* Dual Engine Quick Launchpad */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(275px, 1fr))',
-                gap: '0.9rem',
-                width: '100%',
-                maxWidth: '860px',
-                margin: '0.5rem auto 1.15rem',
-                textAlign: 'left',
-              }}
-            >
-              <Link
-                href="/dashboard/user/post?type=SELLER_BUSINESS"
-                style={{
-                  padding: '1.05rem 1.25rem',
-                  borderRadius: '16px',
-                  background: '#ffffff',
-                  border: '1.5px solid rgba(249, 115, 22, 0.45)',
-                  boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)',
-                  textDecoration: 'none',
-                  color: '#0f172a',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.32rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.73rem', fontWeight: 900, color: '#ea580c', letterSpacing: '0.03em' }}>
-                    🏢 FOR BUSINESS OWNERS &amp; SELLERS
-                  </span>
-                  <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#ea580c' }}>List Free &rarr;</span>
-                </div>
-                <div style={{ fontSize: '1.04rem', fontWeight: 900, color: '#0f172a' }}>
-                  List Business &amp; Product Details + Bid on RFQs
-                </div>
-                <div style={{ fontSize: '0.8rem', color: '#334155', lineHeight: 1.45 }}>
-                  Publish company profile, GSTIN, MOQ &amp; products—receive buyer counter-offers and bid on buyer requirements.
-                </div>
-              </Link>
-
-              <Link
-                href="/dashboard/user/post?type=BUYER_REQUIREMENT"
-                style={{
-                  padding: '1.05rem 1.25rem',
-                  borderRadius: '16px',
-                  background: '#ffffff',
-                  border: '1.5px solid rgba(59, 130, 246, 0.45)',
-                  boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)',
-                  textDecoration: 'none',
-                  color: '#0f172a',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.32rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.73rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.03em' }}>
-                    🎯 FOR BUYERS &amp; PROCUREMENT
-                  </span>
-                  <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#1d4ed8' }}>Post RFQ &rarr;</span>
-                </div>
-                <div style={{ fontSize: '1.04rem', fontWeight: 900, color: '#0f172a' }}>
-                  Post Requirement for Bids &amp; Negotiate Live
-                </div>
-                <div style={{ fontSize: '0.8rem', color: '#334155', lineHeight: 1.45 }}>
-                  Phone stays masked from spam calls. Compare seller quotes side-by-side or negotiate directly on seller products.
-                </div>
-              </Link>
-            </div>
-
-            {/* Live Search Bar */}
+            {/* Live Search Bar — Positioned high above the fold with clean pill geometry */}
             <div className={styles.filterFormContainer}>
-              <div className={styles.searchGlassHalo}>
-                <LiveSearchBar />
-              </div>
+              <LiveSearchBar />
 
               <div className={styles.quickChipsBar}>
-                <Link href="/businesses" className={styles.quickChip}>
-                  🏢 Search Sellers &amp; Products
+                <Link
+                  href="/dashboard/user/post?type=SELLER_BUSINESS"
+                  className={styles.quickChip}
+                  style={{ borderColor: 'hsl(25 95% 53% / 0.35)', fontWeight: 750 }}
+                >
+                  + List Business &amp; Products
+                </Link>
+                <Link
+                  href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                  className={styles.quickChip}
+                  style={{ borderColor: 'hsl(220 85% 50% / 0.32)', fontWeight: 750 }}
+                >
+                  + Post Buyer RFQ (Get Bids)
                 </Link>
                 <Link href="/businesses?view=sellers" className={styles.quickChip}>
-                  ✅ Verified Seller Storefronts
-                </Link>
-                <Link href="/requirements" className={styles.quickChip}>
-                  🎯 Live Buyer RFQs (Bid Now)
+                  Verified Storefronts
                 </Link>
                 <Link href="/ads/category/packaging-printing-branding" className={styles.quickChip}>
-                  📦 Packaging &amp; Printing
+                  Packaging &amp; Printing
                 </Link>
                 <Link href="/ads/category/industrial-machinery-raw-materials" className={styles.quickChip}>
-                  🏭 Industrial &amp; Manufacturing
+                  Industrial &amp; Machinery
                 </Link>
                 <Link href="/ads/category/b2b-services-it-agencies" className={styles.quickChip}>
-                  💻 IT &amp; B2B Agencies
+                  IT &amp; B2B Agencies
                 </Link>
               </div>
             </div>
 
             <div className={styles.trustStrip}>
               <span className={styles.trustItem}>
-                <strong>🔒 Masked Privacy</strong> RFQ Bidding
+                <strong>🔒 Masked Phone</strong> Buyer RFQs
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>✅ GST &amp; Role</strong> Business Badges
+                <strong>✅ GST Verified</strong> Seller Catalogs
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>📄 Instant PO</strong> Deal Memo
+                <strong>🤝 0% Commission</strong> Direct Deals
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 1A. Compact Two-Way Action Strip (Sits Cleanly Below Hero Without Bloating Top Panel) ── */}
+      <section style={{ padding: '1.35rem 0 0.25rem' }}>
+        <div className="container">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '1rem',
+            }}
+          >
+            <Link
+              href="/dashboard/user/post?type=SELLER_BUSINESS"
+              className="card"
+              style={{
+                padding: '1.05rem 1.35rem',
+                borderRadius: '16px',
+                borderLeft: '4px solid hsl(var(--primary))',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: '#c2410c', letterSpacing: '0.04em', marginBottom: '0.2rem' }}>
+                  FOR BUSINESS OWNERS &amp; SELLERS
+                </div>
+                <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
+                  List Business &amp; Product Catalog + Bid on Live RFQs
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.15rem' }}>
+                  Showcase GSTIN, MOQ &amp; products; receive inquiries, sample requests &amp; counter-offers.
+                </div>
+              </div>
+              <span
+                style={{
+                  flexShrink: 0,
+                  padding: '0.45rem 0.9rem',
+                  borderRadius: '999px',
+                  background: 'hsl(var(--primary) / 0.11)',
+                  color: '#c2410c',
+                  fontSize: '0.8rem',
+                  fontWeight: 800,
+                }}
+              >
+                List Free &rarr;
+              </span>
+            </Link>
+
+            <Link
+              href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+              className="card"
+              style={{
+                padding: '1.05rem 1.35rem',
+                borderRadius: '16px',
+                borderLeft: '4px solid hsl(var(--secondary))',
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: 'hsl(var(--secondary))', letterSpacing: '0.04em', marginBottom: '0.2rem' }}>
+                  FOR BUYERS &amp; PROCUREMENT
+                </div>
+                <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
+                  Post Buyer Requirement (RFQ) &amp; Compare Supplier Bids
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.15rem' }}>
+                  Zero spam calls with masked phone privacy until you shortlist or award a supplier.
+                </div>
+              </div>
+              <span
+                style={{
+                  flexShrink: 0,
+                  padding: '0.45rem 0.9rem',
+                  borderRadius: '999px',
+                  background: 'hsl(220 85% 50% / 0.1)',
+                  color: 'hsl(var(--secondary))',
+                  fontSize: '0.8rem',
+                  fontWeight: 800,
+                }}
+              >
+                Post RFQ &rarr;
+              </span>
+            </Link>
           </div>
         </div>
       </section>

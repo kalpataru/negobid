@@ -613,7 +613,7 @@ export function getWebSiteSchema(baseUrl: string) {
       '@id': `${cleanBase}/#organization`,
       name: 'NegoBid',
       url: `${cleanBase}/`,
-      logo: `${cleanBase}/logo-icon.png`
+      logo: `${cleanBase}/negobid-mark-v2.png`
     },
     potentialAction: {
       '@type': 'SearchAction',
@@ -649,7 +649,7 @@ export function getItemListSchema(items: { name: string; url: string }[]) {
 // Generate structured Organization schema with Logo & Brand metadata
 export function getOrganizationSchema(baseUrl: string) {
   const cleanBase = baseUrl.replace(/\/+$/, '');
-  const logoUrl = `${cleanBase}/logo-icon.png`;
+  const logoUrl = `${cleanBase}/negobid-mark-v2.png`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',

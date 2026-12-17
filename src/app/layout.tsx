@@ -57,17 +57,19 @@ export const metadata: Metadata = {
   },
   description: "Post buyer requirements (RFQs) and receive structured bids from verified sellers with zero spam calls, or list your business for inquiries, sample requests, and live counter-offers across India & globally.",
   applicationName: "NegoBid",
-  manifest: '/manifest.json',
+  manifest: '/manifest.json?v=5',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
-      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' }
+      { url: '/negobid-favicon.svg?v=5', type: 'image/svg+xml' },
+      { url: '/nb-favicon.ico?v=5', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/nb-favicon-32.png?v=5', sizes: '32x32', type: 'image/png' },
+      { url: '/nb-favicon-48.png?v=5', sizes: '48x48', type: 'image/png' },
+      { url: '/nb-icon-192.png?v=5', sizes: '192x192', type: 'image/png' },
+      { url: '/nb-icon-512.png?v=5', sizes: '512x512', type: 'image/png' }
     ],
-    shortcut: '/favicon.ico',
+    shortcut: '/nb-favicon.ico?v=5',
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }
+      { url: '/nb-apple-touch-icon.png?v=5', sizes: '180x180', type: 'image/png' }
     ],
   },
   alternates: {
@@ -99,7 +101,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${baseUrl}/logo-icon.png`,
+        url: `${baseUrl}/negobid-mark-v2.png`,
         width: 512,
         height: 512,
         alt: 'NegoBid Official Marketplace Logo'
@@ -110,7 +112,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'NegoBid – Buyer Requirement Bidding & Verified Business Marketplace',
     description: 'Post RFQs to invite competitive seller bids or list your business for direct inquiries and structured negotiation.',
-    images: [`${baseUrl}/logo-icon.png`],
+    images: [`${baseUrl}/negobid-mark-v2.png`],
     creator: '@NegoBid',
     site: '@NegoBid'
   }

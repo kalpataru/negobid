@@ -96,7 +96,7 @@ export default async function BuyerGuideArticlePage({
       name: 'NegoBid',
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE_URL}/logo-icon.png`,
+        url: `${BASE_URL}/negobid-mark-v2.png`,
       },
     },
   }

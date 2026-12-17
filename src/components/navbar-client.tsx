@@ -6,6 +6,7 @@ import Link from 'next/link'
 import styles from './navbar.module.css'
 import { isSoundEnabled, setSoundEnabled } from '@/lib/sound'
 import ThemeToggle from '@/components/theme-toggle'
+import Logo from '@/components/logo'
 import { CATEGORIES_DATA } from '@/lib/categories-data'
 
 const MORE_CATEGORIES = [
@@ -134,31 +135,41 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
       <nav className={`${styles.nav} glass`} aria-label="Primary Navigation">
         <div className={`${styles.navInner} container`}>
           {/* Logo */}
-          <Link href="/" className={styles.logo} onClick={() => setOpen(false)}>
-            <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
-            <span className={styles.logoBadge}>Nego</span>
-            <span className={styles.logoIndia}>Bid</span>
+          <Link href="/" className={styles.logo} onClick={() => setOpen(false)} aria-label="NegoBid Home">
+            <Logo size="small" />
           </Link>
 
-          {/* Desktop links */}
+          {/* Desktop links — Clean, balanced, emoji-free horizontal row */}
           <div className={styles.desktopLinks}>
             <Link
               href="/businesses"
               className={`${styles.navLink} ${pathname.startsWith('/businesses') ? styles.navLinkActive : ''}`}
             >
-              🏢 Sellers &amp; Products
+              Sellers &amp; Products
             </Link>
             <Link
               href="/requirements"
               className={`${styles.navLink} ${pathname.startsWith('/requirements') ? styles.navLinkActive : ''}`}
             >
-              🎯 Buyer RFQs
+              Buyer RFQs
             </Link>
             <Link
               href="/ads"
               className={`${styles.navLink} ${pathname === '/ads' ? styles.navLinkActive : ''}`}
             >
               Marketplace
+            </Link>
+            <Link
+              href="/ads/category/packaging-printing-branding"
+              className={`${styles.navLink} ${styles.hideOnCompactLaptop} ${pathname.includes('/packaging-printing-branding') ? styles.navLinkActive : ''}`}
+            >
+              Packaging
+            </Link>
+            <Link
+              href="/ads/category/industrial-machinery-raw-materials"
+              className={`${styles.navLink} ${styles.hideOnCompactLaptop} ${pathname.includes('/industrial-machinery-raw-materials') ? styles.navLinkActive : ''}`}
+            >
+              Industrial
             </Link>
             {isLoggedIn && (
               <Link
@@ -301,11 +312,11 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                   href="/dashboard/user/post"
                   rel="nofollow"
                   className={`${styles.navPostBtn} ${styles.navPostBtnHighlight}`}
+                  title="List Products or Post a Buyer Requirement"
                 >
                   <span className={styles.postBtnPlus} aria-hidden="true">+</span>
                   <span>Post </span>
-                  <span className={styles.hideOnMobile}>RFQ / </span>
-                  <span>Business</span>
+                  <span className={styles.hideOnMobile}>Free</span>
                 </Link>
 
                 <button
@@ -327,15 +338,13 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                   Sign Up
                 </Link>
                 <Link
-                  href="/dashboard/user/post"
-                  rel="nofollow"
+                  href="/post-free-ad"
                   className={`${styles.navPostBtn} ${styles.navPostBtnHighlight}`}
-                  title="Post a Buyer Requirement or List Your Business & Products"
+                  title="Post a Buyer Requirement or List Your Business & Products Free"
                 >
                   <span className={styles.postBtnPlus} aria-hidden="true">+</span>
                   <span>Post </span>
-                  <span className={styles.hideOnMobile}>RFQ / </span>
-                  <span>Business</span>
+                  <span className={styles.hideOnMobile}>Free</span>
                 </Link>
               </>
             )}

@@ -512,8 +512,8 @@ export default function LiveSearchBar({
                 transition: 'all 0.15s ease',
                 background: active
                   ? tab.id === 'BUYER_REQUIREMENT'
-                    ? 'linear-gradient(135deg, #1d4ed8, #2563eb)'
-                    : 'linear-gradient(135deg, #059669, #0d9488)'
+                    ? 'linear-gradient(135deg, hsl(220 85% 50%), hsl(226 85% 42%))'
+                    : 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))'
                   : 'transparent',
                 color: active ? '#ffffff' : 'rgba(226, 232, 240, 0.88)',
                 boxShadow: active ? '0 3px 10px rgba(0, 0, 0, 0.25)' : 'none',

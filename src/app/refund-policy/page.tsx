@@ -66,13 +66,14 @@ export default function RefundPolicyPage() {
                             1. Scope of Services &amp; Free Marketplace Tier
                         </h2>
                         <p style={{ margin: '0 0 0.65rem 0', color: 'hsl(var(--text-secondary))' }}>
-                            <strong>NegoBid</strong> (<a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>) is owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> Standard classified browsing, buyer–seller messaging, and posting up to <strong>2 classified ads every 30 days (up to 4 live listings)</strong> are completely free of charge on NegoBid. Because NegoBid acts strictly as an online classifieds venue and never collects or escrows money for physical goods sold between users, peer-to-peer offline transactions between buyers and sellers are outside the scope of platform refunds.
+                            <strong>NegoBid</strong> (<a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>) is owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> Browsing verified sellers &amp; products, posting Buyer Requirements (RFQs), receiving 25 Starter Bid Credits, buyer–seller negotiation messaging, and publishing up to <strong>2 product/RFQ listings every 30 days (up to 4 live listings)</strong> are completely free of charge on NegoBid. Because NegoBid acts strictly as an online B2B negotiation &amp; bidding venue and never collects or escrows money for goods or services sold between users, direct commercial transactions between buyers and sellers are outside the scope of platform refunds.
                         </p>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
                             This Refund &amp; Cancellation Policy applies to optional digital visibility services billed in Indian Rupees (INR) via <strong>Razorpay Standard Checkout</strong> on <Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>negobid.com/pricing</Link> and Seller Dashboard cards:
                         </p>
                         <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                            <li><strong>Single-Ad Featured Spotlight Boost:</strong> ₹99 per listing (one-time digital promotion)</li>
+                            <li><strong>25 RFQ Bid Credits Top-Up Pack:</strong> ₹299 one-time digital bidding credit pack</li>
+                            <li><strong>Single-Post Featured Spotlight Boost:</strong> ₹99 per listing (one-time digital promotion)</li>
                             <li><strong>Address &amp; Personal Details Privacy Shield:</strong> ₹99 one-time privacy pass (or included free in all paid seller plans)</li>
                             <li><strong>Smart Seller Plan:</strong> ₹149/month (or ₹1,428/year billed annually at ₹119/month — 20% off)</li>
                             <li><strong>Pro Seller Plan:</strong> ₹299/month (or ₹2,868/year billed annually at ₹239/month — 20% off)</li>

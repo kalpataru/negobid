@@ -131,7 +131,7 @@ export default function TermsPage() {
                 }}>
                     <section>
                         <p style={{ fontSize: '1.02rem', fontWeight: 500, color: 'hsl(var(--text-secondary))', margin: 0 }}>
-                            Welcome to <strong>NegoBid</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), an online classifieds platform owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> These Terms and Conditions form a legally binding contract between you (&quot;User&quot;, &quot;Buyer&quot;, or &quot;Seller&quot;) and <strong>Biraja Infotech Pvt. Ltd.</strong> governing your access to <a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>, including our web apps, messaging tools, and optional promotional plans.
+                            Welcome to <strong>NegoBid</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), a two-way Buyer Requirement Bidding (RFQ) and Verified Seller Storefront marketplace owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> These Terms and Conditions form a legally binding contract between you (&quot;User&quot;, &quot;Buyer&quot;, or &quot;Seller&quot;) and <strong>Biraja Infotech Pvt. Ltd.</strong> governing your access to <a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>, including our web apps, negotiation tools, and optional seller plans &amp; bid credit packs.
                         </p>
                     </section>
 

@@ -55,12 +55,12 @@ export default function AboutPage() {
                 style={{
                     padding: '3.5rem 1rem 3rem',
                     background:
-                        'radial-gradient(ellipse at 50% -20%, rgba(29, 78, 216, 0.14), transparent 70%), hsl(var(--bg-surface))',
+                        'radial-gradient(ellipse at 50% -20%, hsl(25 95% 53% / 0.14), transparent 70%), #ffffff',
                     borderBottom: '1px solid hsl(var(--border))',
                     textAlign: 'center',
                 }}
             >
-                <div className="container" style={{ maxWidth: '880px' }}>
+                <div className="container" style={{ maxWidth: '1160px' }}>
                     <div
                         style={{
                             display: 'inline-flex',
@@ -68,9 +68,9 @@ export default function AboutPage() {
                             gap: '0.5rem',
                             padding: '0.38rem 1rem',
                             borderRadius: '999px',
-                            background: 'rgba(29, 78, 216, 0.1)',
-                            border: '1px solid rgba(29, 78, 216, 0.25)',
-                            color: 'hsl(var(--primary))',
+                            background: 'hsl(var(--primary) / 0.11)',
+                            border: '1px solid hsl(var(--primary) / 0.25)',
+                            color: '#c2410c',
                             fontWeight: 800,
                             fontSize: '0.82rem',
                             marginBottom: '1.2rem',
@@ -133,11 +133,11 @@ export default function AboutPage() {
             </section>
 
             {/* Two Core Engines */}
-            <section className="container" style={{ padding: '3rem 1rem', maxWidth: '1040px' }}>
+            <section className="container" style={{ padding: '3rem 1rem', maxWidth: '1320px' }}>
                 <div
                     style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
                         gap: '1.35rem',
                         marginBottom: '2.5rem',
                     }}
@@ -145,26 +145,26 @@ export default function AboutPage() {
                     <div
                         className="card"
                         style={{
-                            padding: '1.75rem',
-                            borderTop: '4px solid #059669',
+                            padding: '1.85rem',
+                            borderTop: '4px solid hsl(var(--primary))',
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '0.75rem',
                         }}
                     >
-                        <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#047857', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#c2410c', letterSpacing: '0.04em' }}>
                             🏢 FOR BUSINESS OWNERS &amp; SELLERS
                         </span>
                         <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: 0 }}>
                             List Business &amp; Product Details + Bid on Live RFQs
                         </h2>
-                        <p style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.6 }}>
+                        <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
                             Manufacturers, wholesalers, distributors, exporters, and service agencies publish their company details, 15-digit GSTIN badge, MOQ, dispatch lead time, and product offerings—and submit competitive bids on active buyer requirements.
                         </p>
                         <Link
                             href="/dashboard/user/post?type=SELLER_BUSINESS"
                             className="btn btn-primary btn-sm"
-                            style={{ alignSelf: 'flex-start', marginTop: '0.35rem', background: '#059669', fontWeight: 850 }}
+                            style={{ alignSelf: 'flex-start', marginTop: '0.35rem', fontWeight: 850 }}
                         >
                             + List Business &amp; Products &rarr;
                         </Link>
@@ -173,26 +173,26 @@ export default function AboutPage() {
                     <div
                         className="card"
                         style={{
-                            padding: '1.75rem',
-                            borderTop: '4px solid #1d4ed8',
+                            padding: '1.85rem',
+                            borderTop: '4px solid hsl(var(--secondary))',
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '0.75rem',
                         }}
                     >
-                        <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 900, color: 'hsl(var(--secondary))', letterSpacing: '0.04em' }}>
                             🎯 FOR BUYERS &amp; PROCUREMENT TEAMS
                         </span>
                         <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: 0 }}>
                             Search Sellers/Products or Post Requirements for Bids
                         </h2>
-                        <p style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.6 }}>
+                        <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
                             Search verified sellers and products directly to request samples or send structured Counter-Offer Deal Cards—or post a Buyer Requirement (RFQ) with masked phone privacy and award the best bid to generate a printable Proforma PO.
                         </p>
                         <Link
                             href="/dashboard/user/post?type=BUYER_REQUIREMENT"
-                            className="btn btn-primary btn-sm"
-                            style={{ alignSelf: 'flex-start', marginTop: '0.35rem', fontWeight: 850 }}
+                            className="btn btn-secondary btn-sm"
+                            style={{ alignSelf: 'flex-start', marginTop: '0.35rem', fontWeight: 850, borderColor: 'hsl(var(--secondary))', color: 'hsl(var(--secondary))' }}
                         >
                             + Post Buyer Requirement &rarr;
                         </Link>

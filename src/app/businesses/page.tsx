@@ -163,8 +163,8 @@ export default async function VerifiedBusinessesDirectoryPage({
                     padding: 'clamp(1.4rem, 3vw, 2.2rem)',
                     borderRadius: '20px',
                     background:
-                        'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, hsl(var(--bg-card)) 60%, rgba(29, 78, 216, 0.08) 100%)',
-                    border: '1.5px solid rgba(16, 185, 129, 0.3)',
+                        'linear-gradient(135deg, hsl(25 95% 53% / 0.09) 0%, #ffffff 58%, hsl(220 85% 50% / 0.07) 100%)',
+                    border: '1.5px solid hsl(25 95% 53% / 0.26)',
                     marginBottom: '1.35rem',
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -173,7 +173,7 @@ export default async function VerifiedBusinessesDirectoryPage({
                     gap: '1.25rem',
                 }}
             >
-                <div style={{ maxWidth: '690px' }}>
+                <div style={{ maxWidth: '760px' }}>
                     <span
                         style={{
                             display: 'inline-flex',
@@ -183,8 +183,8 @@ export default async function VerifiedBusinessesDirectoryPage({
                             fontWeight: 850,
                             padding: '0.28rem 0.75rem',
                             borderRadius: '999px',
-                            background: 'rgba(16, 185, 129, 0.15)',
-                            color: '#047857',
+                            background: 'hsl(25 95% 53% / 0.13)',
+                            color: '#c2410c',
                             marginBottom: '0.6rem',
                         }}
                     >
@@ -206,7 +206,6 @@ export default async function VerifiedBusinessesDirectoryPage({
                             fontWeight: 850,
                             borderRadius: '12px',
                             padding: '0.72rem 1.25rem',
-                            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                         }}
                     >
                         + List Business &amp; Product
@@ -312,7 +311,7 @@ export default async function VerifiedBusinessesDirectoryPage({
                             name="gst"
                             value="1"
                             defaultChecked={gstOnly}
-                            style={{ width: '15px', height: '15px', accentColor: '#059669' }}
+                            style={{ width: '15px', height: '15px', accentColor: '#ff6b00' }}
                         />
                         <span>✓ GST Sellers Only</span>
                     </label>
@@ -348,9 +347,9 @@ export default async function VerifiedBusinessesDirectoryPage({
                             fontSize: '0.8rem',
                             fontWeight: 850,
                             textDecoration: 'none',
-                            border: viewMode === 'products' ? '1.5px solid #059669' : '1px solid hsl(var(--border))',
-                            background: viewMode === 'products' ? 'rgba(16, 185, 129, 0.13)' : 'hsl(var(--bg-card))',
-                            color: viewMode === 'products' ? '#047857' : 'hsl(var(--text-secondary))',
+                            border: viewMode === 'products' ? '1.5px solid hsl(var(--primary))' : '1px solid hsl(var(--border))',
+                            background: viewMode === 'products' ? 'hsl(var(--primary) / 0.12)' : 'hsl(var(--bg-card))',
+                            color: viewMode === 'products' ? '#c2410c' : 'hsl(var(--text-secondary))',
                         }}
                     >
                         📦 Products &amp; Services ({businesses.length})
@@ -427,7 +426,7 @@ export default async function VerifiedBusinessesDirectoryPage({
                                 style={{
                                     padding: '1.25rem',
                                     borderRadius: '18px',
-                                    borderTop: '3px solid #059669',
+                                    borderTop: '3px solid hsl(var(--primary))',
                                     display: 'flex',
                                     flexDirection: 'column',
                                     gap: '0.75rem',
@@ -442,8 +441,8 @@ export default async function VerifiedBusinessesDirectoryPage({
                                                 fontWeight: 850,
                                                 padding: '0.18rem 0.55rem',
                                                 borderRadius: '999px',
-                                                background: 'rgba(16, 185, 129, 0.13)',
-                                                color: '#047857',
+                                                background: 'hsl(var(--primary) / 0.12)',
+                                                color: '#c2410c',
                                                 marginBottom: '0.35rem',
                                             }}
                                         >

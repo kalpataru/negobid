@@ -293,8 +293,8 @@ export default async function SellerProfilePage({
                         alignItems: 'center',
                         flexWrap: 'wrap',
                         gap: '1.3rem',
-                        border: '1.5px solid rgba(5, 150, 105, 0.28)',
-                        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, hsl(var(--bg-card)) 60%, rgba(29, 78, 216, 0.06) 100%)',
+                        border: '1.5px solid hsl(25 95% 53% / 0.25)',
+                        background: 'linear-gradient(135deg, hsl(25 95% 53% / 0.08) 0%, #ffffff 60%, hsl(220 85% 50% / 0.06) 100%)',
                     }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(0.85rem, 2.5vw, 1.35rem)', flexWrap: 'wrap', minWidth: 0, flex: '1 1 310px' }}>
@@ -303,14 +303,14 @@ export default async function SellerProfilePage({
                                 width: 'clamp(60px, 14vw, 76px)',
                                 height: 'clamp(60px, 14vw, 76px)',
                                 borderRadius: '18px',
-                                background: 'linear-gradient(135deg, #1d4ed8 0%, #059669 100%)',
+                                background: 'linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(340 80% 55%) 100%)',
                                 color: 'white',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 fontSize: 'clamp(1.5rem, 4vw, 1.9rem)',
                                 fontWeight: 900,
-                                boxShadow: '0 8px 22px rgba(29, 78, 216, 0.28)',
+                                boxShadow: '0 8px 22px hsl(25 95% 53% / 0.26)',
                                 flexShrink: 0,
                             }}
                         >
@@ -325,7 +325,7 @@ export default async function SellerProfilePage({
                                         fontWeight: 900,
                                         padding: '0.2rem 0.65rem',
                                         borderRadius: '999px',
-                                        background: '#059669',
+                                        background: 'hsl(var(--primary))',
                                         color: '#ffffff',
                                     }}
                                 >

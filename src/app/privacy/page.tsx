@@ -132,7 +132,7 @@ export default function PrivacyPage() {
                 }}>
                     <section>
                         <p style={{ fontSize: '1.02rem', fontWeight: 500, color: 'hsl(var(--text-secondary))', margin: 0 }}>
-                            At <strong>NegoBid</strong> (accessible at <a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>, an online classifieds platform owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong>), your privacy and data sovereignty are paramount. This Privacy Policy explains what personal data we collect, why we process it, how optional Razorpay payments and Google AdSense advertising operate on our website, and how you can exercise your statutory rights.
+                            At <strong>NegoBid</strong> (accessible at <a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>, a two-way B2B Buyer Requirement Bidding &amp; Verified Seller Storefront marketplace owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong>), your privacy and data sovereignty are paramount. This Privacy Policy explains what personal and business data we collect, why we process it, how optional Razorpay payments and Google AdSense advertising operate on our website, and how you can exercise your statutory rights.
                         </p>
                     </section>
 
@@ -153,7 +153,7 @@ export default function PrivacyPage() {
                         <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.75rem', color: 'hsl(var(--primary))', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                             <span>2.</span> Information We Collect
                         </h2>
-                        <p>We collect only the minimum data necessary to operate a trustworthy classifieds marketplace:</p>
+                        <p>We collect only the minimum data necessary to operate a trustworthy two-way B2B negotiation &amp; RFQ bidding marketplace:</p>
                         <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '0.75rem' }}>
                             <li>
                                 <strong>Account &amp; Profile Information:</strong> Your name, verified email address, salted Bcrypt password hash (or Google OAuth identifier), optional avatar, city/state, and optional phone number.

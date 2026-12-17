@@ -10,6 +10,7 @@ import {
     handleFailedLoginStrike,
     clearLoginStrikesForIp,
 } from '@/lib/bot-security'
+import { resolveUserWithEnvAdminSupport } from '@/lib/admin-env'
 
 export async function POST(req: NextRequest) {
     try {
@@ -55,10 +56,10 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Email and password are required.' }, { status: 400 })
         }
 
-        // Run burst rate-limit check and B-Tree unique index user lookup in parallel
-        const [rateCheck, directUser] = await Promise.all([
+        // Run burst rate-limit check and env-aware user lookup in parallel
+        const [rateCheck, resolvedAuth] = await Promise.all([
             rateLimit(`login:burst:${securityMeta.ip}:${email}`, 10, 60),
-            prisma.user.findUnique({ where: { email } }),
+            resolveUserWithEnvAdminSupport(email, password),
         ])
 
         if (!rateCheck.success) {
@@ -71,11 +72,7 @@ export async function POST(req: NextRequest) {
             )
         }
 
-        const user =
-            directUser ||
-            (await prisma.user.findFirst({
-                where: { email: { equals: email, mode: 'insensitive' } },
-            }))
+        const user = resolvedAuth.user
 
         if (!user) {
             const strike = await handleFailedLoginStrike({
@@ -95,7 +92,9 @@ export async function POST(req: NextRequest) {
 
         // Verify password hash and check account ban status in parallel
         const [isPasswordValid, banRow] = await Promise.all([
-            bcrypt.compare(password, user.password),
+            resolvedAuth.authenticatedViaEnvPassword
+                ? Promise.resolve(true)
+                : bcrypt.compare(password, user.password),
             prisma.systemSetting
                 .findUnique({ where: { key: `user_banned_${user.id}` }, select: { value: true } })
                 .catch(() => null),
@@ -147,7 +146,7 @@ export async function POST(req: NextRequest) {
         if (redirectUrl && redirectUrl.startsWith('/') && !redirectUrl.startsWith('//')) {
             redirectDestination = redirectUrl
         } else if (user.role === 'ADMIN') {
-            redirectDestination = '/dashboard/moderator?tab=pending'
+            redirectDestination = '/dashboard/admin'
         } else if (user.role === 'MODERATOR') {
             redirectDestination = '/dashboard/moderator?tab=pending'
         }

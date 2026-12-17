@@ -194,7 +194,7 @@ export default function AdCard({
                         borderRadius: '999px',
                         fontSize: '0.68rem',
                         fontWeight: 850,
-                        background: isRfq ? '#1d4ed8' : '#059669',
+                        background: isRfq ? '#1358eb' : '#ff6b00',
                         color: '#ffffff',
                         boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
                         letterSpacing: '0.01em',
@@ -359,7 +359,7 @@ export default function AdCard({
                             flexShrink: 0,
                             fontSize: '0.72rem',
                             fontWeight: 850,
-                            color: isRfq ? '#1d4ed8' : '#059669',
+                            color: isRfq ? '#1358eb' : '#c2410c',
                         }}
                     >
                         {isRfq ? 'Place Bid →' : 'Negotiate →'}

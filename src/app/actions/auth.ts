@@ -22,6 +22,7 @@ import {
     validateNonDisposableEmail,
     verifyAntiBotSubmission,
 } from '@/lib/bot-security'
+import { isConfiguredAdminLoginId, resolveUserWithEnvAdminSupport } from '@/lib/admin-env'
 
 // Simple validation helper
 function validateEmail(email: string) {
@@ -82,6 +83,7 @@ export async function signup(currentState: any, formData: FormData) {
         // Generate email verification token (valid for 24 hours)
         const verifyToken = crypto.randomBytes(32).toString('hex')
         const verifyExpires = new Date(Date.now() + 24 * 3600 * 1000)
+        const isEnvAdmin = isConfiguredAdminLoginId(email)
 
         // Create user
         const user = await prisma.user.create({
@@ -89,10 +91,10 @@ export async function signup(currentState: any, formData: FormData) {
                 name,
                 email,
                 password: hashedPassword,
-                role: 'USER', // Default role
-                emailVerified: false,
-                emailVerifyToken: verifyToken,
-                emailVerifyExpires: verifyExpires,
+                role: isEnvAdmin ? 'ADMIN' : 'USER',
+                emailVerified: isEnvAdmin,
+                emailVerifyToken: isEnvAdmin ? null : verifyToken,
+                emailVerifyExpires: isEnvAdmin ? null : verifyExpires,
             },
         })
 
@@ -144,9 +146,9 @@ export async function login(currentState: any, formData: FormData) {
     let redirectDestination: string | null = null
 
     try {
-        const [rateCheck, directUser] = await Promise.all([
+        const [rateCheck, resolvedAuth] = await Promise.all([
             rateLimit(`login:burst:${securityMeta.ip}:${email}`, 10, 60),
-            prisma.user.findUnique({ where: { email } }),
+            resolveUserWithEnvAdminSupport(email, password),
         ])
 
         if (!rateCheck.success) {
@@ -156,11 +158,7 @@ export async function login(currentState: any, formData: FormData) {
             return { error: 'Too many login attempts. Please wait 1 minute before trying again.' }
         }
 
-        const user =
-            directUser ||
-            (await prisma.user.findFirst({
-                where: { email: { equals: email, mode: 'insensitive' } },
-            }))
+        const user = resolvedAuth.user
 
         if (!user) {
             const strike = await handleFailedLoginStrike({
@@ -176,7 +174,9 @@ export async function login(currentState: any, formData: FormData) {
         }
 
         const [isPasswordValid, banRow] = await Promise.all([
-            bcrypt.compare(password, user.password),
+            resolvedAuth.authenticatedViaEnvPassword
+                ? Promise.resolve(true)
+                : bcrypt.compare(password, user.password),
             prisma.systemSetting
                 .findUnique({ where: { key: `user_banned_${user.id}` }, select: { value: true } })
                 .catch(() => null),
@@ -228,7 +228,7 @@ export async function login(currentState: any, formData: FormData) {
         if (redirectUrl && redirectUrl.startsWith('/') && !redirectUrl.startsWith('//')) {
             redirectDestination = redirectUrl
         } else if (user.role === 'ADMIN') {
-            redirectDestination = '/dashboard/moderator?tab=pending'
+            redirectDestination = '/dashboard/admin'
         } else if (user.role === 'MODERATOR') {
             redirectDestination = '/dashboard/moderator?tab=pending'
         } else {

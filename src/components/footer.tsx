@@ -14,8 +14,8 @@ export default function Footer() {
           <div className={styles.brand}>
             <div className={styles.logo}>
               <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
-              <span className={styles.logoText}>Nego</span>
-              <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #059669)' }}>Bid</span>
+              <span className={styles.logoBadge}>Nego</span>
+              <span className={styles.logoText}>Bid</span>
             </div>
             <p className={styles.brandDesc}>
               Two-way B2B &amp; commercial negotiation marketplace. Sellers list verified business details &amp; product catalogs and bid on buyer RFQs; buyers search sellers/products, invite competitive bids, and negotiate live.
@@ -96,12 +96,12 @@ export default function Footer() {
             <div style={{ marginTop: '0.85rem' }}>
               <InstallAppBtn
                 style={{
-                  background: 'linear-gradient(135deg, #1d4ed8, #059669)',
+                  background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
                   color: 'white',
                   border: 'none',
                   padding: '0.5rem 0.95rem',
                   borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(29, 78, 216, 0.32)',
+                  boxShadow: '0 4px 12px rgba(255, 107, 0, 0.3)',
                   width: '100%',
                   justifyContent: 'center',
                 }}

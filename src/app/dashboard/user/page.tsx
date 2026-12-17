@@ -190,18 +190,19 @@ export default async function UserDashboard() {
                                 padding: '0.55rem 1.05rem',
                                 borderRadius: 'var(--radius-full)',
                                 fontWeight: 800,
-                                background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                             }}
                         >
                             + List Product / Business
                         </Link>
                         <Link
                             href="/dashboard/user/post?type=BUYER_REQUIREMENT"
-                            className="btn btn-primary btn-sm"
+                            className="btn btn-secondary btn-sm"
                             style={{
                                 padding: '0.55rem 1.05rem',
                                 borderRadius: 'var(--radius-full)',
                                 fontWeight: 800,
+                                borderColor: 'hsl(var(--secondary))',
+                                color: 'hsl(var(--secondary))',
                             }}
                         >
                             🎯 Post Buyer RFQ
@@ -352,7 +353,7 @@ export default async function UserDashboard() {
                                 No Listings Created Yet
                             </h3>
                             <p style={{ marginBottom: '1rem', fontSize: '0.82rem' }}>
-                                Post up to {MAX_FREE_ADS_PER_USER} free classified ads and reach local buyers in your city.
+                                Post up to {MAX_FREE_ADS_PER_USER} free product listings or buyer RFQs and reach verified B2B buyers &amp; suppliers.
                             </p>
                             <Link href="/dashboard/user/post" className="btn btn-primary btn-sm" style={{ padding: '0.5rem 1.15rem', borderRadius: 'var(--radius-full)' }}>
                                 🚀 Create First Ad

@@ -8,7 +8,9 @@ export type RazorpayPlanType =
   | 'SMART_SELLER'
   | 'PRO_SELLER'
   | 'BUSINESS_HUB'
+  | 'BID_CREDITS_PACK'
   | 'FEATURED_BOOST'
+  | 'POST_AD_BOOST'
   | 'UNLOCK_AD_VIEWS'
   | 'PRIVACY_SHIELD'
 
@@ -334,11 +336,13 @@ export default function RazorpayCheckoutButton({
                 verifyData.fulfillment === 'fulfilled' ||
                 verifyData.fulfillment === 'already_processed'
                   ? `Payment successful & ${
-                      planType === 'FEATURED_BOOST'
-                        ? 'boost'
-                        : planType === 'UNLOCK_AD_VIEWS'
-                          ? 'ad views'
-                          : 'plan'
+                      planType === 'FEATURED_BOOST' || planType === 'POST_AD_BOOST'
+                        ? 'spotlight boost'
+                        : planType === 'BID_CREDITS_PACK'
+                          ? '25 RFQ Bid Credits'
+                          : planType === 'UNLOCK_AD_VIEWS'
+                            ? 'analytics pass'
+                            : 'seller plan'
                     } activated! ID: ${response.razorpay_payment_id}`
                   : `Payment verified! ID: ${response.razorpay_payment_id}`,
             })

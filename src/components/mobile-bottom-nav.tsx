@@ -78,11 +78,11 @@ function MobileBottomNavContent() {
                 justifyContent: 'center',
                 textDecoration: 'none',
                 color: 'white',
-                background: 'linear-gradient(135deg, #1d4ed8, #059669)',
+                background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
                 width: '46px',
                 height: '46px',
                 borderRadius: '50%',
-                boxShadow: '0 4px 14px rgba(29, 78, 216, 0.38)',
+                boxShadow: '0 4px 14px hsl(25 95% 53% / 0.4)',
                 transform: 'translateY(-8px)',
                 transition: 'transform 0.15s ease'
               }}

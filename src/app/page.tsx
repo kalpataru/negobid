@@ -434,28 +434,28 @@ export default async function Home() {
               <Link
                 href="/dashboard/user/post?type=SELLER_BUSINESS"
                 style={{
-                  padding: '1rem 1.2rem',
+                  padding: '1.05rem 1.25rem',
                   borderRadius: '16px',
-                  background: 'hsl(var(--bg-card))',
-                  border: '1.5px solid rgba(5, 150, 105, 0.4)',
-                  boxShadow: '0 8px 24px rgba(5, 150, 105, 0.12)',
+                  background: '#ffffff',
+                  border: '1.5px solid rgba(249, 115, 22, 0.45)',
+                  boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)',
                   textDecoration: 'none',
-                  color: 'inherit',
+                  color: '#0f172a',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.3rem',
+                  gap: '0.32rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#047857', letterSpacing: '0.03em' }}>
+                  <span style={{ fontSize: '0.73rem', fontWeight: 900, color: '#ea580c', letterSpacing: '0.03em' }}>
                     🏢 FOR BUSINESS OWNERS &amp; SELLERS
                   </span>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#047857' }}>List Free &rarr;</span>
+                  <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#ea580c' }}>List Free &rarr;</span>
                 </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
+                <div style={{ fontSize: '1.04rem', fontWeight: 900, color: '#0f172a' }}>
                   List Business &amp; Product Details + Bid on RFQs
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
+                <div style={{ fontSize: '0.8rem', color: '#334155', lineHeight: 1.45 }}>
                   Publish company profile, GSTIN, MOQ &amp; products—receive buyer counter-offers and bid on buyer requirements.
                 </div>
               </Link>
@@ -463,28 +463,28 @@ export default async function Home() {
               <Link
                 href="/dashboard/user/post?type=BUYER_REQUIREMENT"
                 style={{
-                  padding: '1rem 1.2rem',
+                  padding: '1.05rem 1.25rem',
                   borderRadius: '16px',
-                  background: 'hsl(var(--bg-card))',
-                  border: '1.5px solid rgba(37, 99, 235, 0.38)',
-                  boxShadow: '0 8px 24px rgba(29, 78, 216, 0.12)',
+                  background: '#ffffff',
+                  border: '1.5px solid rgba(59, 130, 246, 0.45)',
+                  boxShadow: '0 10px 28px rgba(0, 0, 0, 0.22)',
                   textDecoration: 'none',
-                  color: 'inherit',
+                  color: '#0f172a',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '0.3rem',
+                  gap: '0.32rem',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.03em' }}>
+                  <span style={{ fontSize: '0.73rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.03em' }}>
                     🎯 FOR BUYERS &amp; PROCUREMENT
                   </span>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8' }}>Post RFQ &rarr;</span>
+                  <span style={{ fontSize: '0.73rem', fontWeight: 800, color: '#1d4ed8' }}>Post RFQ &rarr;</span>
                 </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
+                <div style={{ fontSize: '1.04rem', fontWeight: 900, color: '#0f172a' }}>
                   Post Requirement for Bids &amp; Negotiate Live
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
+                <div style={{ fontSize: '0.8rem', color: '#334155', lineHeight: 1.45 }}>
                   Phone stays masked from spam calls. Compare seller quotes side-by-side or negotiate directly on seller products.
                 </div>
               </Link>

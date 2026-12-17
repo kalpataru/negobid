@@ -18,7 +18,7 @@ const breadcrumb = getBreadcrumbSchema([
 
 export default function PostFreeAdLandingPage() {
     return (
-        <div className="container" style={{ padding: '2.4rem 1rem 4rem', maxWidth: '1100px' }}>
+        <div className="container" style={{ padding: '2.4rem 1rem 4rem', maxWidth: '1360px' }}>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -117,7 +117,7 @@ export default function PostFreeAdLandingPage() {
 
                     <Link
                         href="/dashboard/user/post?type=BUYER_REQUIREMENT"
-                        className="btn btn-primary"
+                        className="btn btn-secondary"
                         style={{
                             marginTop: 'auto',
                             width: '100%',
@@ -126,6 +126,9 @@ export default function PostFreeAdLandingPage() {
                             fontWeight: 850,
                             padding: '0.85rem 1.2rem',
                             borderRadius: '12px',
+                            background: 'hsl(var(--secondary))',
+                            color: '#ffffff',
+                            borderColor: 'hsl(var(--secondary))',
                         }}
                     >
                         🎯 Post Buyer Requirement Free &rarr;
@@ -138,9 +141,9 @@ export default function PostFreeAdLandingPage() {
                     style={{
                         padding: '1.85rem',
                         borderRadius: '20px',
-                        border: '2px solid rgba(5, 150, 105, 0.35)',
+                        border: '2px solid hsl(25 95% 53% / 0.35)',
                         background:
-                            'linear-gradient(160deg, rgba(16, 185, 129, 0.09) 0%, hsl(var(--bg-card)) 65%)',
+                            'linear-gradient(160deg, hsl(25 95% 53% / 0.09) 0%, #ffffff 65%)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '0.95rem',
@@ -153,7 +156,7 @@ export default function PostFreeAdLandingPage() {
                                 fontWeight: 850,
                                 padding: '0.26rem 0.72rem',
                                 borderRadius: '999px',
-                                background: '#059669',
+                                background: 'hsl(var(--primary))',
                                 color: '#fff',
                             }}
                         >
@@ -163,7 +166,7 @@ export default function PostFreeAdLandingPage() {
                     </div>
 
                     <h2 style={{ fontSize: '1.4rem', fontWeight: 900, margin: 0 }}>
-                        List Your Business &amp; Catalog
+                        List Your Business &amp; Product Catalog
                     </h2>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.92rem', lineHeight: 1.55 }}>
                         Showcase your manufacturing unit, wholesale supply, export catalog, or B2B agency where serious buyers inquire, request samples, and negotiate directly.
@@ -186,10 +189,9 @@ export default function PostFreeAdLandingPage() {
                             fontWeight: 850,
                             padding: '0.85rem 1.2rem',
                             borderRadius: '12px',
-                            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                         }}
                     >
-                        🏢 List Your Business Free &rarr;
+                        🏢 List Business &amp; Products Free &rarr;
                     </Link>
                 </div>
             </div>

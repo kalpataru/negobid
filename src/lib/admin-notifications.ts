@@ -463,6 +463,7 @@ export async function dispatchDueAdminPendingDigest(options?: {
 
             const targetAdminEmail =
                 extractFirstValidEmail(settingsMap.get('admin_pending_alert_email')) ||
+                extractFirstValidEmail(process.env.ADMIN_LOGIN_ID) ||
                 extractFirstValidEmail(process.env.ADMIN_EMAIL) ||
                 extractFirstValidEmail(primaryAdminUser?.email) ||
                 extractFirstValidEmail(settingsMap.get('contact_email')) ||

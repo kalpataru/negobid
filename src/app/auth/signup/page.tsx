@@ -171,7 +171,7 @@ export default function SignupPage() {
                 Create Account
             </h1>
             <p style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: '1.5rem', fontSize: '0.9rem' }}>
-                Join NegoBid to post 5 free classified ads every month
+                Join NegoBid free — list your business &amp; products, get 25 RFQ Bid Credits, or post buyer requirements
             </p>
             <Suspense fallback={<div style={{ padding: '1rem', textAlign: 'center', color: 'var(--muted)' }}>Loading sign-up form...</div>}>
                 <SignupForm />

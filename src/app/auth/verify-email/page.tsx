@@ -42,8 +42,8 @@ function VerifyEmailContent() {
             if (result?.success) {
                 setStatus('success')
                 setMessage(result?.alreadyVerified
-                    ? 'Your email address is verified! Your account is active and authorized to post classified ads.'
-                    : 'Email verified successfully! Your account is now fully active and authorized to post classified ads.')
+                    ? 'Your email address is verified! Your account is active for Seller Storefront listings, Buyer RFQs, and supplier bidding.'
+                    : 'Email verified successfully! Your account is now active for Seller Storefront listings, Buyer RFQs, and supplier bidding.')
             } else {
                 setStatus('error')
                 setMessage(result?.error || 'Invalid or expired verification link.')
@@ -109,7 +109,7 @@ function VerifyEmailContent() {
                         Email Verification
                     </h1>
                     <p style={{ color: 'var(--muted)', fontSize: '0.88rem', margin: 0 }}>
-                        Verify your email to unlock classified ad posting across India.
+                        Verify your email to unlock Seller Storefront publishing &amp; Buyer RFQ bidding.
                     </p>
                 </div>
 
@@ -141,7 +141,7 @@ function VerifyEmailContent() {
                                 className="btn btn-primary btn-lg"
                                 style={{ width: '100%', justifyContent: 'center', fontWeight: 800, padding: '0.85rem' }}
                             >
-                                🚀 Post Free Classified Ad Now
+                                🚀 List Products or Post Buyer RFQ Now
                             </Link>
                             <Link
                                 href="/dashboard/user"

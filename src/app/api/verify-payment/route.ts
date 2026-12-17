@@ -134,15 +134,33 @@ export async function POST(req: NextRequest) {
             planType === 'PRO_SELLER' ||
             planType === 'BUSINESS_HUB'
           ) {
+            const billingCycle = orderAmount >= 100000 ? 'yearly' : 'monthly'
+            const bidCreditsBonus =
+              planType === 'SMART_SELLER'
+                ? billingCycle === 'yearly'
+                  ? 120
+                  : 40
+                : planType === 'PRO_SELLER'
+                  ? billingCycle === 'yearly'
+                    ? 300
+                    : 100
+                  : billingCycle === 'yearly'
+                    ? 900
+                    : 300
+
             // Upgrade standard users only; never downgrade ADMIN / MODERATOR
             await prisma.user.updateMany({
               where: { id: buyerId, role: 'USER' },
               data: { role: 'PREMIUM' },
             })
 
+            await prisma.user.update({
+              where: { id: buyerId },
+              data: { bidCredits: { increment: bidCreditsBonus } },
+            })
+
             const freeBoostsIncluded =
               planType === 'SMART_SELLER' ? 1 : planType === 'PRO_SELLER' ? 5 : 15
-            const billingCycle = orderAmount >= 100000 ? 'yearly' : 'monthly'
 
             await prisma.systemSetting.upsert({
               where: { key: `user_plan_${buyerId}` },
@@ -152,6 +170,7 @@ export async function POST(req: NextRequest) {
                   billingCycle,
                   amountPaidPaise: orderAmount,
                   boostsIncluded: freeBoostsIncluded,
+                  bidCreditsGranted: bidCreditsBonus,
                   activatedAt: new Date().toISOString(),
                 }),
               },
@@ -162,6 +181,7 @@ export async function POST(req: NextRequest) {
                   billingCycle,
                   amountPaidPaise: orderAmount,
                   boostsIncluded: freeBoostsIncluded,
+                  bidCreditsGranted: bidCreditsBonus,
                   activatedAt: new Date().toISOString(),
                 }),
               },
@@ -170,6 +190,18 @@ export async function POST(req: NextRequest) {
             revalidatePath('/dashboard/user')
             revalidatePath('/dashboard/user/ads')
             revalidatePath('/dashboard/user/post')
+            revalidatePath('/rfqs')
+            revalidatePath('/pricing')
+          }
+
+          if (planType === 'BID_CREDITS_PACK') {
+            await prisma.user.update({
+              where: { id: buyerId },
+              data: { bidCredits: { increment: 25 } },
+            })
+            revalidatePath('/dashboard/user')
+            revalidatePath('/rfqs')
+            revalidatePath('/pricing')
           }
 
           if (planType === 'UNLOCK_AD_VIEWS' || planType === 'PRIVACY_SHIELD') {

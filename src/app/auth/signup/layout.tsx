@@ -3,10 +3,10 @@ import { BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: {
-        absolute: 'Create Free Account & Post Classified Ads in India | NegoBid',
+        absolute: 'Create Free Account – Seller Storefront & Buyer RFQ Bidding | NegoBid',
     },
     description:
-        'Create your free NegoBid account to post classified ads and buy or sell used cars, bikes, mobiles, electronics, flats, furniture, and jobs across India.',
+        'Create your free NegoBid account to launch a Seller Business Storefront with 25 complimentary RFQ Bid Credits, list products, or post Buyer Requirements to get competitive supplier quotes.',
     alternates: {
         canonical: `${BASE_URL}/auth/signup`,
     },
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Create Free Account & Post Classified Ads in India | NegoBid',
+        title: 'Create Free Account – Seller Storefront & Buyer RFQ Bidding | NegoBid',
         description:
-            'Join NegoBid for free to post classified ads and connect directly with local buyers and sellers across 36 Indian states.',
+            'Join NegoBid free to list your business & products, bid on live buyer RFQs, and negotiate deals at 0% commission.',
         url: `${BASE_URL}/auth/signup`,
         siteName: 'NegoBid',
         locale: 'en_IN',
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
         images: [
             {
                 url: `${BASE_URL}/logo-icon.png`,
-                width: 1024,
-                height: 1024,
+                width: 512,
+                height: 512,
                 alt: 'Create Free Account on NegoBid',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Create Free Account & Post Classified Ads in India | NegoBid',
-        description: 'Join NegoBid to post free classified ads across India.',
+        title: 'Create Free Account | NegoBid',
+        description: 'Launch your free Business Storefront or post Buyer RFQs on NegoBid.',
         images: [`${BASE_URL}/logo-icon.png`],
     },
 }

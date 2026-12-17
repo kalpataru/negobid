@@ -3,10 +3,10 @@ import { BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: {
-        absolute: 'My Ads Login – Manage Your Listings & Post Free Ads | NegoBid',
+        absolute: 'Sign In to NegoBid – Manage Storefront, RFQs & Bids | NegoBid',
     },
     description:
-        'Sign in to NegoBid (My Ads) to view my ads, post free classified ads, manage listings, reply to buyer inquiries, chat live, and renew ads across India.',
+        'Sign in to your NegoBid account to manage your Seller Business Storefront, Product Catalog, Buyer Requirement RFQs, supplier bids, and live negotiations.',
     alternates: {
         canonical: `${BASE_URL}/auth/login`,
     },
@@ -22,9 +22,9 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Login to Your Account – Manage & Post Free Ads | NegoBid',
+        title: 'Sign In to Your Account – Seller Storefront & RFQ Bidding | NegoBid',
         description:
-            'Sign in to your NegoBid account to manage your free classified listings and connect directly with buyers across India.',
+            'Sign in to your NegoBid account to manage products, submit supplier bids on buyer RFQs, and negotiate live deals.',
         url: `${BASE_URL}/auth/login`,
         siteName: 'NegoBid',
         locale: 'en_IN',
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
         images: [
             {
                 url: `${BASE_URL}/logo-icon.png`,
-                width: 1024,
-                height: 1024,
+                width: 512,
+                height: 512,
                 alt: 'NegoBid Login',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Login to Your Account – Manage & Post Free Ads | NegoBid',
-        description: 'Sign in to manage your free classified listings on NegoBid.',
+        title: 'Sign In to Your Account | NegoBid',
+        description: 'Sign in to manage your Seller Storefront, Product Listings, and Buyer RFQs on NegoBid.',
         images: [`${BASE_URL}/logo-icon.png`],
     },
 }

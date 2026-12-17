@@ -1,4 +1,4 @@
-const CACHE_NAME = 'negobid-cache-v2.0'
+const CACHE_NAME = 'negobid-cache-v3.0'
 const STATIC_ASSETS = [
   '/logo-icon.png',
   '/manifest.json'

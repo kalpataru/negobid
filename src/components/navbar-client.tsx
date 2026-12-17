@@ -136,8 +136,8 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
           {/* Logo */}
           <Link href="/" className={styles.logo} onClick={() => setOpen(false)}>
             <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
-            <span className={styles.logoIndia}>Nego</span>
-            <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #059669)' }}>Bid</span>
+            <span className={styles.logoBadge}>Nego</span>
+            <span className={styles.logoIndia}>Bid</span>
           </Link>
 
           {/* Desktop links */}

@@ -4,1638 +4,1184 @@ import { useState } from 'react'
 import Link from 'next/link'
 import RazorpayCheckoutButton from '@/components/razorpay-checkout-button'
 
-const HERO_HIGHLIGHTS = [
-  {
-    title: '₹0 Free Plan',
-    detail: '4 live ads · 2 posts / 30d',
-    dot: '#22c55e',
-  },
-  {
-    title: '0% Commission',
-    detail: 'Direct phone, WhatsApp & chat',
-    dot: '#38bdf8',
-  },
-  {
-    title: 'Verified Badges',
-    detail: 'Smart, Pro & Business tags',
-    dot: '#fb923c',
-  },
-  {
-    title: 'AI Ad Studio',
-    detail: 'Auto listing photos & copy',
-    dot: '#a78bfa',
-  },
-]
-
-const PRICING_FAQS = [
-  {
-    q: 'What is included in the ₹0 Starter Free plan?',
-    a: 'Starter Free includes up to 4 live listings at once, 2 ad posts every rolling 30 days, and up to 6 photos per ad (minimum 1 photo required). Live view counts, 90-day validity, and direct buyer inquiries via in-app chat are included at zero commission.',
-  },
-  {
-    q: 'How does the ₹99 Single-Ad Boost work?',
-    a: 'The ₹99 add-on promotes a single listing to the Featured Spotlight at the top of city and category feeds for 7 days. It also unlocks AI Photo-to-Description and AI Photo Generator tools for that listing without a monthly subscription.',
-  },
-  {
-    q: 'What do Seller Badges add to my listings?',
-    a: 'Paid plans display a Smart Seller, Pro Seller, or Business Hub badge directly on your ad cards and seller profile. Badges help local buyers identify established, active accounts in search results.',
-  },
-  {
-    q: 'Are AI listing tools included in monthly and annual plans?',
-    a: 'Yes. Smart Seller (₹149/mo), Pro Seller (₹299/mo), and Business Hub (₹499/mo) include full access to AI Photo-to-Description and AI Description-to-Photo tools, along with 1 to 15 monthly Featured Boost credits.',
-  },
-  {
-    q: 'How is the 20% annual billing discount calculated?',
-    a: 'Annual billing reduces the monthly rate by 20% across paid tiers: Smart Seller is ₹119/mo (₹1,428 billed yearly, saving ₹360), Pro Seller is ₹239/mo (₹2,868 billed yearly, saving ₹720), and Business Hub is ₹399/mo (₹4,788 billed yearly, saving ₹1,200).',
-  },
-  {
-    q: 'Which payment methods are accepted and when do plans activate?',
-    a: 'Checkout supports all major UPI apps, RuPay, Visa, and Mastercard debit or credit cards, and Indian NetBanking. Plan limits, badges, and boost credits activate automatically right after payment verification.',
-  },
+const HERO_PILLS = [
+  { label: '₹0 Buyer RFQs Forever', sub: 'Masked phone privacy & bid board' },
+  { label: '25 Free Bid Credits', sub: 'Included on every new Seller Storefront' },
+  { label: '0% Deal Commission', sub: 'Negotiate directly via chat, phone & WhatsApp' },
+  { label: 'Instant Activation', sub: 'UPI, Cards & NetBanking via Razorpay' },
 ]
 
 const COMPARISON_ROWS = [
   {
-    feature: 'Seller Profile Badge',
-    free: 'Standard Member',
-    smart: '⚡ Smart Seller',
-    pro: '💎 Pro Seller',
-    biz: '🏢 Business Hub',
+    feature: 'Business Storefront (/seller/id)',
+    free: 'Included Free',
+    smart: 'Included + ⚡ Badge',
+    pro: 'Priority + 💎 Pro Badge',
+    biz: 'Top Directory + 🏢 Hub Badge',
   },
   {
-    feature: 'Concurrent Live Listings',
-    free: '4 Live Ads',
-    smart: '25 Active Ads',
-    pro: '75 Active Ads',
-    biz: 'Unlimited',
+    feature: 'Active Product & Catalog Listings',
+    free: 'Up to 4 Active',
+    smart: 'Up to 25 Active',
+    pro: 'Up to 75 Active',
+    biz: 'Unlimited Catalog',
   },
   {
-    feature: '30-Day Posting Quota',
+    feature: '30-Day New Product / RFQ Posts',
     free: '2 Posts / 30 days',
     smart: '15 Posts / 30 days',
     pro: '40 Posts / 30 days',
-    biz: 'Unlimited',
+    biz: 'Unlimited Posts',
   },
   {
-    feature: 'Photos per Listing',
+    feature: 'RFQ Bid Credits Granted',
+    free: '25 Starter Credits',
+    smart: '+40 Credits (+120/yr)',
+    pro: '+100 Credits (+300/yr)',
+    biz: '+300 Credits (+900/yr)',
+  },
+  {
+    feature: 'Buyer RFQ Posting & Comparison',
+    free: 'Unlimited Free',
+    smart: 'Unlimited Free',
+    pro: 'Unlimited Free',
+    biz: 'Unlimited Free',
+  },
+  {
+    feature: 'Structured In-Chat Counter-Offers',
+    free: 'Included',
+    smart: 'Included',
+    pro: 'Included + Sample Tracking',
+    biz: 'Included + Multi-Currency',
+  },
+  {
+    feature: 'Printable Proforma PO Summary',
+    free: 'Included on Award',
+    smart: 'Included on Award',
+    pro: 'Included + Priority Support',
+    biz: 'Included + Export Ready',
+  },
+  {
+    feature: 'HD Product Gallery Photos',
     free: 'Up to 6 Photos',
     smart: 'Up to 8 HD Photos',
     pro: 'Up to 9 HD Photos',
     biz: 'Up to 10 HD Photos',
   },
   {
-    feature: 'AI Photo & Copy Studio',
+    feature: 'AI Product & RFQ Copy Studio',
     free: '₹99 per post',
-    smart: 'Included',
-    pro: 'Included',
-    biz: 'Included',
+    smart: 'Included Unlimited',
+    pro: 'Included Unlimited',
+    biz: 'Included Unlimited',
   },
   {
-    feature: 'Monthly Featured Boosts',
-    free: '₹99 per post',
+    feature: 'Featured Spotlight Boosts',
+    free: '₹99 per boost',
     smart: '1 Boost / month',
     pro: '5 Boosts / month',
     biz: '15 Boosts / month',
   },
   {
-    feature: 'Buyer Views & Save Metrics',
-    free: 'Included',
-    smart: 'Included',
-    pro: 'Views & Saves',
-    biz: 'Full Store Analytics',
+    feature: 'Contact & Address Privacy Shield',
+    free: '₹99 one-time pass',
+    smart: 'Included Free',
+    pro: 'Included Free',
+    biz: 'Included Free',
   },
   {
-    feature: 'Feed Placement Priority',
-    free: 'Standard Feed',
-    smart: 'Boost-Ready',
-    pro: 'Priority Category Feed',
-    biz: 'Top Pan-India Dealer Feed',
-  },
-  {
-    feature: 'Listing Validity',
-    free: '90 Days + Free Renew',
-    smart: '90 Days + Quick Renew',
-    pro: '90 Days + Priority Renew',
-    biz: 'Extended Commercial Term',
-  },
-  {
-    feature: 'Sales Commission',
-    free: '0%',
-    smart: '0%',
-    pro: '0%',
-    biz: '0%',
+    feature: 'Sales or Brokerage Commission',
+    free: '0% Forever',
+    smart: '0% Forever',
+    pro: '0% Forever',
+    biz: '0% Forever',
   },
 ]
 
-function CheckIcon({ color }: { color: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        width: '17px',
-        height: '17px',
-        borderRadius: '50%',
-        background: `${color}18`,
-        border: `1px solid ${color}42`,
-        color,
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: '0.66rem',
-        fontWeight: 900,
-        flexShrink: 0,
-        marginTop: '2px',
-      }}
-    >
-      ✓
-    </span>
-  )
-}
+const PRICING_FAQS = [
+  {
+    q: 'Do buyers pay anything to post requirements or negotiate with sellers?',
+    a: 'No. Procurement buyers and business owners can post Buyer Requirements (RFQs), keep their phone number masked until they shortlist or award a supplier, compare incoming bids side-by-side, exchange live counter-offers, and generate printable Proforma POs completely free (₹0 forever, 0% commission).',
+  },
+  {
+    q: 'How do RFQ Bid Credits work for sellers?',
+    a: 'Every new NegoBid account receives 25 complimentary RFQ Bid Credits so you can immediately submit competitive quotes on live Buyer Requirement posts. Upgrading to Smart Seller (+40), Pro Seller (+100), or Business Hub (+300) adds fresh Bid Credits right away, or you can grab a ₹299 pack of 25 non-expiring Bid Credits anytime.',
+  },
+  {
+    q: 'What is the difference between listing my business profile and listing products?',
+    a: 'In your Profile Settings, you set up your permanent Business Storefront (Company Name, Business Type, GSTIN, MOQ, Lead Time, and Service Coverage). Then, each product or service you publish appears both in your Storefront Product Catalog and in NegoBid search results so buyers can discover you either by Seller Name or by Product.',
+  },
+  {
+    q: 'How much do I save with Annual Billing?',
+    a: 'Choosing Yearly Billing saves 20% across all paid seller plans and triples your upfront Bid Credit grant: Smart Seller is ₹119/mo (₹1,428/yr with +120 Bid Credits), Pro Seller is ₹239/mo (₹2,868/yr with +300 Bid Credits), and Business Hub is ₹399/mo (₹4,788/yr with +900 Bid Credits).',
+  },
+  {
+    q: 'Does NegoBid take any cut or brokerage on closed B2B orders?',
+    a: 'Zero. NegoBid charges 0% commission on every order, bid award, and counter-offer settlement. All commercial payments and deliveries happen directly between verified buyer and seller.',
+  },
+  {
+    q: 'Which payment methods are supported and how fast do plans activate?',
+    a: 'Checkout runs securely via Razorpay supporting all UPI apps (GPay, PhonePe, Paytm, BHIM), Debit/Credit Cards (RuPay, Visa, Mastercard), and Indian NetBanking. Your Seller Badge, catalog limits, and Bid Credits activate immediately after payment verification.',
+  },
+]
 
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly')
-  const [openFaqIdx, setOpenFaqIdx] = useState<number>(0)
-
-  // 20% discount on annual plans
-  const smartMonthly = billingCycle === 'yearly' ? 119 : 149
-  const proMonthly = billingCycle === 'yearly' ? 239 : 299
-  const bizMonthly = billingCycle === 'yearly' ? 399 : 499
-
-  const smartTotalPaise = (billingCycle === 'yearly' ? smartMonthly * 12 : smartMonthly) * 100
-  const proTotalPaise = (billingCycle === 'yearly' ? proMonthly * 12 : proMonthly) * 100
-  const bizTotalPaise = (billingCycle === 'yearly' ? bizMonthly * 12 : bizMonthly) * 100
+  const isYearly = billingCycle === 'yearly'
 
   return (
-    <div style={{ minHeight: '100vh', background: 'hsl(var(--bg))', color: 'hsl(var(--text-primary))' }}>
-      <style>{`
-        .mai-pricing-hero {
-          position: relative;
-          overflow: hidden;
-          padding: 2.3rem 0 4.35rem;
-          background: linear-gradient(155deg, #060a13 0%, #0f172a 52%, #1a1426 100%);
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          text-align: center;
-        }
-        .mai-pricing-hero-bg {
-          position: absolute;
-          inset: 0;
-          pointer-events: none;
+    <div
+      style={{
+        background: 'hsl(var(--bg))',
+        color: 'hsl(var(--text-primary))',
+        paddingBottom: '4.5rem',
+      }}
+    >
+      {/* Top Warm Light Hero Banner */}
+      <section
+        style={{
           background:
-            radial-gradient(ellipse 58% 68% at 16% 26%, rgba(249, 115, 22, 0.20) 0%, transparent 60%),
-            radial-gradient(ellipse 52% 62% at 84% 22%, rgba(99, 102, 241, 0.20) 0%, transparent 58%),
-            radial-gradient(ellipse 48% 48% at 50% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 55%);
-        }
-        .mai-pricing-hero-bg::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-          background-size: 24px 24px;
-          mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 35%, transparent 90%);
-          -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 35%, transparent 90%);
-        }
-        .mai-hero-highlights {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 0.6rem;
-          max-width: 880px;
-          margin: 0 auto 1.25rem;
-          text-align: left;
-        }
-        .mai-hero-chip {
-          padding: 0.58rem 0.78rem;
-          border-radius: 12px;
-          background: rgba(255, 255, 255, 0.055);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          backdrop-filter: blur(10px);
-          display: flex;
-          flex-direction: column;
-          gap: 0.12rem;
-        }
-        .mai-pricing-deck-wrap {
-          margin-top: -2.8rem;
-          position: relative;
-          z-index: 5;
-        }
-        .mai-pricing-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 0.95rem;
-          align-items: stretch;
-          margin-bottom: 1.6rem;
-        }
-        .mai-plan-card {
-          position: relative;
-          display: flex;
-          flex-direction: column;
-          border-radius: 20px;
-          padding: 1.35rem 1.2rem 1.25rem;
-          background: hsl(var(--bg-card));
-          border: 1.5px solid hsl(var(--border));
-          box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-          transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.2s ease;
-          overflow: visible;
-        }
-        .mai-plan-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 20px 38px -14px rgba(15, 23, 42, 0.14);
-        }
-        .mai-plan-card-featured {
-          border: 2px solid hsl(var(--primary));
-          background:
-            radial-gradient(ellipse 90% 45% at 50% 0%, hsl(var(--primary) / 0.11), transparent 70%),
-            hsl(var(--bg-card));
-          box-shadow: 0 20px 44px -14px hsl(var(--primary) / 0.25), 0 0 0 1px hsl(var(--primary) / 0.14);
-          transform: translateY(-4px);
-        }
-        .mai-plan-card-featured:hover {
-          transform: translateY(-7px);
-          box-shadow: 0 24px 50px -12px hsl(var(--primary) / 0.32);
-        }
-        .mai-quota-strip {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.35rem;
-          margin-bottom: 1rem;
-        }
-        .mai-quota-pill {
-          padding: 0.4rem 0.3rem;
-          border-radius: 10px;
-          background: hsl(var(--bg-surface) / 0.85);
-          border: 1px solid hsl(var(--border) / 0.85);
-          text-align: center;
-          display: flex;
-          flex-direction: column;
-          gap: 0.06rem;
-        }
-        .mai-addons-grid {
-          display: grid;
-          grid-template-columns: 1.25fr 1fr;
-          gap: 0.95rem;
-          margin-bottom: 2.25rem;
-        }
-        .mai-addon-points {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 0.42rem 0.75rem;
-          margin: 0.75rem 0 0;
-          padding: 0;
-          list-style: none;
-          font-size: 0.79rem;
-          color: hsl(var(--text-primary));
-        }
-        .mai-trust-strip-grid {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.85rem;
-          margin-bottom: 2.25rem;
-        }
-        .mai-faq-shell {
-          position: relative;
-          overflow: hidden;
-          border-radius: 20px;
-          padding: 1.5rem 1.65rem;
-          background:
-            radial-gradient(ellipse 45% 55% at 0% 0%, hsl(var(--primary) / 0.06) 0%, transparent 70%),
-            radial-gradient(ellipse 45% 55% at 100% 100%, hsl(217 91% 60% / 0.05) 0%, transparent 70%),
-            hsl(var(--bg-card));
-          border: 1px solid hsl(var(--border));
-          box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.06);
-          display: grid;
-          grid-template-columns: 290px minmax(0, 1fr);
-          gap: 1.5rem;
-          align-items: start;
-        }
-        .mai-faq-shell::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 3px;
-          background: linear-gradient(90deg, hsl(var(--primary)) 0%, #4f46e5 52%, #16a34a 100%);
-        }
-        .mai-compare-row:hover {
-          background: hsl(var(--bg-surface) / 0.55);
-        }
-        @media (max-width: 1180px) {
-          .mai-pricing-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-          }
-          .mai-plan-card-featured {
-            transform: none;
-          }
-        }
-        @media (max-width: 960px) {
-          .mai-hero-highlights {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .mai-addons-grid,
-          .mai-trust-strip-grid,
-          .mai-faq-shell {
-            grid-template-columns: 1fr;
-          }
-          .mai-faq-shell {
-            padding: 1.15rem 1rem;
-            gap: 1rem;
-          }
-        }
-        @media (max-width: 640px) {
-          .mai-pricing-hero {
-            padding: 1.6rem 0 3.5rem;
-          }
-          .mai-hero-highlights {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.45rem;
-          }
-          .mai-hero-chip {
-            padding: 0.48rem 0.62rem;
-          }
-          .mai-pricing-grid,
-          .mai-addon-points {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
-
-      {/* ── 1. Executive Pricing Header ── */}
-      <section className="mai-pricing-hero">
-        <div className="mai-pricing-hero-bg" aria-hidden="true" />
-        <div className="container" style={{ maxWidth: '1040px', position: 'relative', zIndex: 2 }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.28rem 0.85rem',
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
-              borderRadius: '9999px',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-              color: 'rgba(248, 250, 252, 0.94)',
-              marginBottom: '0.7rem',
-              backdropFilter: 'blur(12px)',
-            }}
-          >
-            <span
-              style={{
-                width: '7px',
-                height: '7px',
-                borderRadius: '50%',
-                background: '#22c55e',
-                boxShadow: '0 0 0 3px rgba(34, 197, 94, 0.25)',
-              }}
-            />
-            <span>Plans &amp; Pricing · India Marketplace</span>
-          </div>
-
-          <h1
-            style={{
-              fontSize: 'clamp(1.85rem, 4vw, 2.85rem)',
-              fontWeight: 900,
-              letterSpacing: '-0.035em',
-              lineHeight: 1.12,
-              color: '#ffffff',
-              margin: '0 0 0.5rem',
-            }}
-          >
-            Plans Built for <span className="text-gradient">Every Seller</span>
-          </h1>
-
-          <p
-            style={{
-              fontSize: 'clamp(0.88rem, 1.45vw, 1rem)',
-              color: 'rgba(226, 232, 240, 0.82)',
-              maxWidth: '560px',
-              margin: '0 auto 1.15rem',
-              lineHeight: 1.48,
-              fontWeight: 500,
-            }}
-          >
-            List personal items for free, or switch to a seller plan as your inventory grows.
-          </p>
-
-          {/* Structured 4-Item Key Spec Bar (Replaces Prose Paragraph) */}
-          <div className="mai-hero-highlights" aria-label="Core marketplace highlights">
-            {HERO_HIGHLIGHTS.map((item) => (
-              <div key={item.title} className="mai-hero-chip">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: '7px',
-                      height: '7px',
-                      borderRadius: '50%',
-                      background: item.dot,
-                      flexShrink: 0,
-                    }}
-                  />
-                  <span style={{ fontSize: '0.8rem', fontWeight: 850, color: '#ffffff', letterSpacing: '-0.01em' }}>
-                    {item.title}
-                  </span>
-                </div>
-                <span style={{ fontSize: '0.72rem', color: 'rgba(203, 213, 225, 0.82)', fontWeight: 600, paddingLeft: '0.86rem' }}>
-                  {item.detail}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Monthly / Annual Billing Cycle Switcher */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.55rem' }}>
+            'radial-gradient(900px 380px at 15% 0%, hsl(25 95% 53% / 0.11), transparent 65%), radial-gradient(850px 380px at 85% 5%, hsl(220 85% 50% / 0.09), transparent 65%), linear-gradient(180deg, #ffffff 0%, hsl(36 30% 97.5%) 100%)',
+          borderBottom: '1px solid hsl(var(--border))',
+          padding: 'clamp(2.5rem, 5vw, 4rem) 0 clamp(2.25rem, 4vw, 3.25rem)',
+        }}
+      >
+        <div className="container">
+          <div style={{ maxWidth: '940px', margin: '0 auto', textAlign: 'center' }}>
             <div
-              role="group"
-              aria-label="Billing cycle selector"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                background: 'rgba(15, 23, 42, 0.78)',
-                padding: '0.26rem',
+                gap: '0.5rem',
+                padding: '0.38rem 0.95rem',
                 borderRadius: '999px',
-                border: '1px solid rgba(255, 255, 255, 0.16)',
-                backdropFilter: 'blur(12px)',
-                boxShadow: '0 12px 30px rgba(0, 0, 0, 0.28)',
-                gap: '0.25rem',
+                background: 'hsl(var(--primary) / 0.1)',
+                border: '1px solid hsl(var(--primary) / 0.25)',
+                color: 'hsl(20 90% 40%)',
+                fontSize: '0.8rem',
+                fontWeight: 800,
+                letterSpacing: '0.03em',
+                textTransform: 'uppercase',
+                marginBottom: '1rem',
               }}
             >
-              <button
-                type="button"
-                aria-pressed={billingCycle === 'monthly'}
-                onClick={() => setBillingCycle('monthly')}
-                style={{
-                  padding: '0.44rem 1.2rem',
-                  borderRadius: '999px',
-                  border: 'none',
-                  background:
-                    billingCycle === 'monthly'
-                      ? 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)'
-                      : 'transparent',
-                  color: billingCycle === 'monthly' ? '#ffffff' : 'rgba(226, 232, 240, 0.85)',
-                  fontWeight: 800,
-                  fontSize: '0.81rem',
-                  cursor: 'pointer',
-                  boxShadow: billingCycle === 'monthly' ? '0 4px 14px rgba(249, 115, 22, 0.35)' : 'none',
-                  transition: 'all 0.18s ease',
-                }}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                aria-pressed={billingCycle === 'yearly'}
-                onClick={() => setBillingCycle('yearly')}
-                style={{
-                  padding: '0.44rem 1.2rem',
-                  borderRadius: '999px',
-                  border: 'none',
-                  background:
-                    billingCycle === 'yearly'
-                      ? 'linear-gradient(135deg, #f97316 0%, #ea580c 100%)'
-                      : 'transparent',
-                  color: billingCycle === 'yearly' ? '#ffffff' : 'rgba(226, 232, 240, 0.85)',
-                  fontWeight: 800,
-                  fontSize: '0.81rem',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.42rem',
-                  boxShadow: billingCycle === 'yearly' ? '0 4px 14px rgba(249, 115, 22, 0.35)' : 'none',
-                  transition: 'all 0.18s ease',
-                }}
-              >
-                <span>Annual</span>
-                <span
-                  style={{
-                    fontSize: '0.64rem',
-                    fontWeight: 900,
-                    background: '#22c55e',
-                    color: '#052e16',
-                    padding: '0.1rem 0.44rem',
-                    borderRadius: '999px',
-                    letterSpacing: '0.02em',
-                  }}
-                >
-                  20% OFF
-                </span>
-              </button>
+              <span>🤝</span> Transparent B2B Storefront &amp; RFQ Bidding Plans
             </div>
 
-            <div
+            <h1
               style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '0.35rem 0.75rem',
-                fontSize: '0.73rem',
-                fontWeight: 600,
-                color: 'rgba(203, 213, 225, 0.78)',
+                fontSize: 'clamp(2rem, 4vw, 3.1rem)',
+                fontWeight: 900,
+                lineHeight: 1.15,
+                letterSpacing: '-0.03em',
+                color: 'hsl(var(--text-primary))',
+                marginBottom: '0.9rem',
               }}
             >
-              <span>UPI</span>
-              <span aria-hidden="true">·</span>
-              <span>RuPay, Visa &amp; Mastercard</span>
-              <span aria-hidden="true">·</span>
-              <span>NetBanking</span>
-              <span aria-hidden="true">·</span>
-              <span>Instant Activation</span>
+              Scale Your{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, hsl(25 95% 48%), hsl(340 82% 52%))',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                Seller Product Catalog
+              </span>{' '}
+              &amp; Win More{' '}
+              <span style={{ color: 'hsl(var(--secondary))' }}>Buyer RFQs</span>
+            </h1>
+
+            <p
+              style={{
+                fontSize: 'clamp(1rem, 1.5vw, 1.14rem)',
+                lineHeight: 1.65,
+                color: 'hsl(var(--text-secondary))',
+                maxWidth: '760px',
+                margin: '0 auto 1.75rem',
+              }}
+            >
+              Post Buyer Requirements free forever, launch your verified Business Storefront at{' '}
+              <strong>₹0</strong> with <strong>25 free Bid Credits</strong>, and upgrade only when
+              you want larger product catalogs, priority directory visibility, and higher bidding
+              volume — always at <strong>0% commission</strong>.
+            </p>
+
+            {/* Quick Value Pills */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                gap: '0.75rem',
+                marginBottom: '2rem',
+                textAlign: 'left',
+              }}
+            >
+              {HERO_PILLS.map(item => (
+                <div
+                  key={item.label}
+                  style={{
+                    background: '#ffffff',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '14px',
+                    padding: '0.8rem 1rem',
+                    boxShadow: 'var(--shadow-sm)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '0.9rem',
+                      fontWeight: 800,
+                      color: 'hsl(var(--text-primary))',
+                      marginBottom: '0.15rem',
+                    }}
+                  >
+                    ✓ {item.label}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'hsl(var(--text-muted))' }}>
+                    {item.sub}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Monthly / Annual Billing Switch */}
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.35rem',
+                borderRadius: '999px',
+                background: '#ffffff',
+                border: '1.5px solid hsl(var(--border-strong))',
+                boxShadow: 'var(--shadow-sm)',
+              }}
+              role="tablist"
+              aria-label="Select monthly or yearly billing"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isYearly}
+                onClick={() => setBillingCycle('monthly')}
+                style={{
+                  padding: '0.55rem 1.25rem',
+                  borderRadius: '999px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontWeight: 800,
+                  fontSize: '0.9rem',
+                  background: !isYearly
+                    ? 'linear-gradient(135deg, hsl(var(--primary)), hsl(18 92% 48%))'
+                    : 'transparent',
+                  color: !isYearly ? '#ffffff' : 'hsl(var(--text-secondary))',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                Monthly Billing
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isYearly}
+                onClick={() => setBillingCycle('yearly')}
+                style={{
+                  padding: '0.55rem 1.25rem',
+                  borderRadius: '999px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontWeight: 800,
+                  fontSize: '0.9rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.45rem',
+                  background: isYearly
+                    ? 'linear-gradient(135deg, hsl(var(--primary)), hsl(18 92% 48%))'
+                    : 'transparent',
+                  color: isYearly ? '#ffffff' : 'hsl(var(--text-secondary))',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                Yearly Billing
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    fontWeight: 900,
+                    padding: '0.16rem 0.5rem',
+                    borderRadius: '999px',
+                    background: isYearly ? 'rgba(255,255,255,0.22)' : 'hsl(145 70% 38% / 0.12)',
+                    color: isYearly ? '#ffffff' : 'hsl(145 75% 28%)',
+                  }}
+                >
+                  SAVE 20% + 3× CREDITS
+                </span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Main Content Container ── */}
-      <div className="container mai-pricing-deck-wrap" style={{ maxWidth: '1420px', paddingBottom: '3.25rem' }}>
-        {/* ── 2. 4-Tier Seller Plans Deck ── */}
-        <div className="mai-pricing-grid">
-          {/* PLAN 1: Starter Free (₹0) */}
+      {/* Main 4-Column Seller & Business Plan Grid */}
+      <section className="container" style={{ marginTop: '2.5rem' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(295px, 1fr))',
+            gap: '1.35rem',
+            alignItems: 'stretch',
+          }}
+        >
+          {/* Tier 1: Starter Free */}
           <div
-            className="mai-plan-card"
             style={{
-              borderColor: 'rgba(22, 163, 74, 0.34)',
-              background:
-                'radial-gradient(ellipse 85% 40% at 50% 0%, rgba(22, 163, 74, 0.06), transparent 70%), hsl(var(--bg-card))',
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border))',
+              borderRadius: '20px',
+              padding: '1.75rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxShadow: 'var(--shadow-sm)',
             }}
           >
-            <div
-              style={{
-                position: 'absolute',
-                top: '-11px',
-                left: '1.1rem',
-                background: 'linear-gradient(135deg, #16a34a 0%, #15803d 100%)',
-                color: '#ffffff',
-                fontSize: '0.63rem',
-                fontWeight: 900,
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em',
-                padding: '0.2rem 0.68rem',
-                borderRadius: '999px',
-                boxShadow: '0 4px 10px rgba(22, 163, 74, 0.25)',
-              }}
-            >
-              Free Plan
-            </div>
-
-            <div style={{ marginBottom: '0.75rem', marginTop: '0.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem' }}>
-                <span style={{ fontSize: '0.67rem', fontWeight: 850, textTransform: 'uppercase', color: '#15803d', letterSpacing: '0.05em' }}>
-                  Personal Sellers
-                </span>
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.75rem',
+                }}
+              >
                 <span
                   style={{
-                    fontSize: '0.62rem',
+                    fontSize: '0.76rem',
                     fontWeight: 800,
-                    padding: '0.1rem 0.48rem',
+                    padding: '0.25rem 0.65rem',
                     borderRadius: '999px',
-                    background: 'rgba(22, 163, 74, 0.11)',
-                    color: '#15803d',
+                    background: 'hsl(var(--bg-subtle))',
+                    color: 'hsl(var(--text-secondary))',
+                    border: '1px solid hsl(var(--border))',
                   }}
                 >
-                  No Card Needed
+                  FREE FOREVER
+                </span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--text-muted))' }}>
+                  Buyers &amp; New Sellers
                 </span>
               </div>
-              <h2 style={{ fontSize: '1.26rem', fontWeight: 900, margin: '0.2rem 0 0.18rem', letterSpacing: '-0.02em' }}>
-                Starter Free
+
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                Starter Storefront
               </h2>
-              <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: 0, lineHeight: 1.42 }}>
-                For household items, vehicles, and occasional local listings.
+              <p
+                style={{
+                  fontSize: '0.9rem',
+                  color: 'hsl(var(--text-secondary))',
+                  marginBottom: '1.2rem',
+                  minHeight: '44px',
+                }}
+              >
+                Launch your business profile, list core products, and bid on live buyer RFQs.
               </p>
-            </div>
 
-            {/* Price Box */}
-            <div
-              style={{
-                padding: '0.75rem 0.9rem',
-                borderRadius: '13px',
-                background: 'hsl(var(--bg-surface) / 0.78)',
-                border: '1px solid hsl(var(--border))',
-                marginBottom: '0.75rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.28rem' }}>
-                <span style={{ fontSize: '2.05rem', fontWeight: 950, letterSpacing: '-0.03em', lineHeight: 1 }}>₹0</span>
-                <span style={{ fontSize: '0.77rem', color: 'var(--muted)', fontWeight: 700 }}>always free</span>
+              <div
+                style={{
+                  paddingBottom: '1.15rem',
+                  marginBottom: '1.15rem',
+                  borderBottom: '1px solid hsl(var(--border))',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                  <span style={{ fontSize: '2.35rem', fontWeight: 900, letterSpacing: '-0.03em' }}>
+                    ₹0
+                  </span>
+                  <span style={{ fontSize: '0.9rem', color: 'hsl(var(--text-muted))', fontWeight: 600 }}>
+                    / forever
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'hsl(145 72% 30%)', fontWeight: 700, marginTop: '0.25rem' }}>
+                  Includes 25 Free RFQ Bid Credits
+                </div>
               </div>
-              <div style={{ fontSize: '0.71rem', color: '#15803d', fontWeight: 800, marginTop: '0.25rem' }}>
-                0% commission · Direct buyer inquiries
-              </div>
-            </div>
 
-            {/* Quick Quota Snapshot Pills */}
-            <div className="mai-quota-strip">
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#15803d' }}>4</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Live Ads</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>6</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Posts / 30d</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>6</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Photos / Ad</span>
-              </div>
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                  fontSize: '0.92rem',
+                  color: 'hsl(var(--text-secondary))',
+                }}
+              >
+                <li>✅ Public Business Storefront &amp; Profile</li>
+                <li>✅ <strong>Up to 4 Active</strong> Product / RFQ Listings</li>
+                <li>✅ <strong>25 Starter Bid Credits</strong> to quote RFQs</li>
+                <li>✅ Unlimited Free Buyer RFQ Posting</li>
+                <li>✅ Structured In-Chat Counter-Offers</li>
+                <li>✅ Up to 6 Photos per Product</li>
+                <li>✅ <strong>0% Commission</strong> on closed deals</li>
+              </ul>
             </div>
-
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 1.15rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.48rem',
-                fontSize: '0.8rem',
-              }}
-            >
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>4 live listings</strong> at a time</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>2 posts</strong> per 30-day cycle</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>1 to 6 photos</strong> per ad</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>Live view &amp; save</strong> counters</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>90-day validity</strong> + free renewal</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#16a34a" />
-                <span><strong>In-app buyer chat</strong> (₹99 to show phone/links)</span>
-              </li>
-            </ul>
 
             <Link
               href="/dashboard/user/post"
-              rel="nofollow"
-              className="btn"
+              className="btn btn-secondary"
               style={{
-                marginTop: 'auto',
                 width: '100%',
                 justifyContent: 'center',
-                padding: '0.72rem 1rem',
-                fontWeight: 850,
-                fontSize: '0.83rem',
-                borderRadius: '11px',
-                background: 'rgba(22, 163, 74, 0.12)',
-                color: '#15803d',
-                border: '1.5px solid rgba(22, 163, 74, 0.36)',
+                padding: '0.85rem 1rem',
+                borderRadius: '12px',
+                fontWeight: 800,
               }}
             >
-              Start Posting Free &rarr;
+              Start Free Storefront &rarr;
             </Link>
           </div>
 
-          {/* PLAN 2: Smart Seller (₹149/mo) */}
+          {/* Tier 2: Smart Seller */}
           <div
-            className="mai-plan-card"
             style={{
-              borderColor: 'rgba(2, 132, 199, 0.34)',
-              background:
-                'radial-gradient(ellipse 85% 40% at 50% 0%, rgba(2, 132, 199, 0.06), transparent 70%), hsl(var(--bg-card))',
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border-strong))',
+              borderRadius: '20px',
+              padding: '1.75rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxShadow: 'var(--shadow-sm)',
             }}
           >
-            <div style={{ marginBottom: '0.75rem', marginTop: '0.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.67rem', fontWeight: 850, textTransform: 'uppercase', color: '#0284c7', letterSpacing: '0.05em' }}>
-                  Regular Sellers
-                </span>
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.75rem',
+                }}
+              >
                 <span
                   style={{
-                    fontSize: '0.62rem',
-                    fontWeight: 850,
-                    padding: '0.12rem 0.5rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    padding: '0.25rem 0.65rem',
                     borderRadius: '999px',
-                    background: 'rgba(2, 132, 199, 0.12)',
-                    border: '1px solid rgba(2, 132, 199, 0.32)',
-                    color: '#0369a1',
+                    background: 'hsl(220 85% 50% / 0.1)',
+                    color: 'hsl(var(--secondary))',
+                    border: '1px solid hsl(220 85% 50% / 0.22)',
                   }}
                 >
-                  ⚡ Smart Badge
+                  ⚡ SMART SELLER
+                </span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--text-muted))' }}>
+                  Growing Suppliers
                 </span>
               </div>
-              <h2 style={{ fontSize: '1.26rem', fontWeight: 900, margin: '0.2rem 0 0.18rem', letterSpacing: '-0.02em' }}>
+
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.35rem' }}>
                 Smart Seller
               </h2>
-              <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: 0, lineHeight: 1.42 }}>
-                For active individuals listing multiple items each month.
-              </p>
-            </div>
-
-            <div
-              style={{
-                padding: '0.75rem 0.9rem',
-                borderRadius: '13px',
-                background: 'hsl(var(--bg-surface) / 0.78)',
-                border: '1px solid hsl(var(--border))',
-                marginBottom: '0.75rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.3rem', flexWrap: 'wrap' }}>
-                {billingCycle === 'yearly' && (
-                  <span style={{ fontSize: '0.86rem', color: 'var(--muted)', textDecoration: 'line-through', fontWeight: 700 }}>
-                    ₹149
-                  </span>
-                )}
-                <span style={{ fontSize: '2.05rem', fontWeight: 950, letterSpacing: '-0.03em', lineHeight: 1 }}>
-                  ₹{smartMonthly}
-                </span>
-                <span style={{ fontSize: '0.77rem', color: 'var(--muted)', fontWeight: 700 }}>/ month</span>
-              </div>
-              <div style={{ fontSize: '0.71rem', color: 'hsl(var(--text-secondary))', fontWeight: 750, marginTop: '0.25rem' }}>
-                {billingCycle === 'yearly' ? (
-                  <span style={{ color: '#15803d', fontWeight: 800 }}>
-                    ₹{(smartMonthly * 12).toLocaleString('en-IN')} billed yearly · Save ₹360
-                  </span>
-                ) : (
-                  <span>Includes 1 monthly boost &amp; AI Studio</span>
-                )}
-              </div>
-            </div>
-
-            <div className="mai-quota-strip">
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#0284c7' }}>25</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Live Ads</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>15</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Posts / 30d</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>8 HD</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Photos / Ad</span>
-              </div>
-            </div>
-
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 1.15rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.48rem',
-                fontSize: '0.8rem',
-              }}
-            >
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>⚡ Smart Seller badge</strong> on ads</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>AI Photo &amp; Description Studio</strong></span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>25 live ads</strong> · <strong>15 posts / 30d</strong></span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>1 Featured Boost</strong> per month</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>Up to 8 HD photos</strong> per ad</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#0284c7" />
-                <span><strong>Live analytics</strong> &amp; priority support</span>
-              </li>
-            </ul>
-
-            <div style={{ marginTop: 'auto', width: '100%' }}>
-              <RazorpayCheckoutButton
-                amountInPaise={smartTotalPaise}
-                planName={`Smart Seller Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`NegoBid Smart Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
-                planType="SMART_SELLER"
-                label={
-                  billingCycle === 'yearly'
-                    ? `Select Annual · ₹${(smartMonthly * 12).toLocaleString('en-IN')}/yr`
-                    : 'Select Smart · ₹149/mo'
-                }
-                className="btn btn-secondary"
+              <p
                 style={{
-                  width: '100%',
-                  justifyContent: 'center',
-                  padding: '0.72rem 1rem',
-                  fontWeight: 850,
-                  fontSize: '0.83rem',
-                  borderRadius: '11px',
-                  borderColor: 'rgba(2, 132, 199, 0.4)',
-                  color: '#0369a1',
+                  fontSize: '0.9rem',
+                  color: 'hsl(var(--text-secondary))',
+                  marginBottom: '1.2rem',
+                  minHeight: '44px',
                 }}
-              />
+              >
+                Expand your active catalog to 25 products with AI copy tools and extra bid credits.
+              </p>
+
+              <div
+                style={{
+                  paddingBottom: '1.15rem',
+                  marginBottom: '1.15rem',
+                  borderBottom: '1px solid hsl(var(--border))',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                  <span style={{ fontSize: '2.35rem', fontWeight: 900, letterSpacing: '-0.03em' }}>
+                    ₹{isYearly ? '119' : '149'}
+                  </span>
+                  <span style={{ fontSize: '0.9rem', color: 'hsl(var(--text-muted))', fontWeight: 600 }}>
+                    / month
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'hsl(var(--secondary))', fontWeight: 700, marginTop: '0.25rem' }}>
+                  {isYearly
+                    ? 'Billed ₹1,428/yr (Save ₹360) · +120 Bid Credits'
+                    : 'Billed monthly · +40 RFQ Bid Credits'}
+                </div>
+              </div>
+
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                  fontSize: '0.92rem',
+                  color: 'hsl(var(--text-secondary))',
+                }}
+              >
+                <li>⚡ <strong>Smart Seller Badge</strong> on Store &amp; Quotes</li>
+                <li>✅ <strong>Up to 25 Active</strong> Product Listings</li>
+                <li>✅ <strong>+{isYearly ? '120' : '40'} RFQ Bid Credits</strong> added instantly</li>
+                <li>✅ 15 New Product / RFQ Posts per 30 days</li>
+                <li>✅ <strong>AI Product Copy &amp; Image Studio</strong></li>
+                <li>✅ <strong>1 Featured Spotlight Boost</strong> / month</li>
+                <li>✅ Contact &amp; Address <strong>Privacy Shield</strong></li>
+              </ul>
             </div>
+
+            <RazorpayCheckoutButton
+              amountInPaise={isYearly ? 142800 : 14900}
+              planType="SMART_SELLER"
+              planName={isYearly ? 'NegoBid Smart Seller (Annual)' : 'NegoBid Smart Seller (Monthly)'}
+              description={
+                isYearly
+                  ? 'Smart Seller Annual Plan — 25 Active Products & +120 Bid Credits'
+                  : 'Smart Seller Monthly Plan — 25 Active Products & +40 Bid Credits'
+              }
+              label={isYearly ? 'Upgrade to Smart (₹1,428/yr)' : 'Upgrade to Smart (₹149/mo)'}
+              className="btn btn-secondary"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                padding: '0.85rem 1rem',
+                borderRadius: '12px',
+                fontWeight: 800,
+                borderColor: 'hsl(var(--secondary))',
+                color: 'hsl(var(--secondary))',
+              }}
+            />
           </div>
 
-          {/* PLAN 3: Pro Seller (₹299/mo — RECOMMENDED) */}
-          <div className="mai-plan-card mai-plan-card-featured">
-            <div
-              style={{
-                position: 'absolute',
-                top: '-12px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                background: 'linear-gradient(135deg, #f97316 0%, #db2777 100%)',
-                color: '#ffffff',
-                fontSize: '0.64rem',
-                fontWeight: 900,
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                padding: '0.22rem 0.85rem',
-                borderRadius: '999px',
-                whiteSpace: 'nowrap',
-                boxShadow: '0 6px 16px rgba(249, 115, 22, 0.35)',
-              }}
-            >
-              Most Popular
-            </div>
-
-            <div style={{ marginBottom: '0.75rem', marginTop: '0.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.67rem', fontWeight: 850, textTransform: 'uppercase', color: 'hsl(var(--primary))', letterSpacing: '0.05em' }}>
-                  Power Sellers &amp; Agents
-                </span>
+          {/* Tier 3: Pro Seller (Most Popular — Warm Saffron Highlight) */}
+          <div
+            style={{
+              background: 'linear-gradient(180deg, #fffaf5 0%, #ffffff 36%)',
+              border: '2px solid hsl(var(--primary))',
+              borderRadius: '20px',
+              padding: '1.75rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxShadow: '0 16px 36px -12px hsl(25 95% 53% / 0.22)',
+              position: 'relative',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.75rem',
+                }}
+              >
                 <span
                   style={{
-                    fontSize: '0.62rem',
-                    fontWeight: 850,
-                    padding: '0.12rem 0.5rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 900,
+                    padding: '0.28rem 0.75rem',
                     borderRadius: '999px',
-                    background: 'rgba(249, 115, 22, 0.14)',
-                    border: '1px solid rgba(249, 115, 22, 0.42)',
-                    color: '#c2410c',
+                    background: 'linear-gradient(135deg, hsl(var(--primary)), hsl(340 80% 55%))',
+                    color: '#ffffff',
                   }}
                 >
+                  🔥 MOST POPULAR
+                </span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'hsl(20 90% 42%)' }}>
                   💎 Pro Badge
                 </span>
               </div>
-              <h2 style={{ fontSize: '1.3rem', fontWeight: 900, margin: '0.2rem 0 0.18rem', letterSpacing: '-0.02em' }}>
-                Pro Seller
+
+              <h2 style={{ fontSize: '1.4rem', fontWeight: 900, marginBottom: '0.35rem' }}>
+                Pro Verified Seller
               </h2>
-              <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: 0, lineHeight: 1.42 }}>
-                For brokers, resellers, and high-volume local traders.
-              </p>
-            </div>
-
-            <div
-              style={{
-                padding: '0.75rem 0.9rem',
-                borderRadius: '13px',
-                background: 'linear-gradient(135deg, hsl(var(--primary) / 0.11) 0%, hsl(var(--accent) / 0.06) 100%)',
-                border: '1px solid hsl(var(--primary) / 0.28)',
-                marginBottom: '0.75rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.3rem', flexWrap: 'wrap' }}>
-                {billingCycle === 'yearly' && (
-                  <span style={{ fontSize: '0.86rem', color: 'var(--muted)', textDecoration: 'line-through', fontWeight: 700 }}>
-                    ₹299
-                  </span>
-                )}
-                <span style={{ fontSize: '2.1rem', fontWeight: 950, color: 'hsl(var(--primary-dark))', letterSpacing: '-0.03em', lineHeight: 1 }}>
-                  ₹{proMonthly}
-                </span>
-                <span style={{ fontSize: '0.77rem', color: 'var(--muted)', fontWeight: 700 }}>/ month</span>
-              </div>
-              <div style={{ fontSize: '0.71rem', color: 'hsl(var(--text-primary))', fontWeight: 800, marginTop: '0.25rem' }}>
-                {billingCycle === 'yearly' ? (
-                  <span style={{ color: '#15803d' }}>
-                    ₹{(proMonthly * 12).toLocaleString('en-IN')} billed yearly · Save ₹720
-                  </span>
-                ) : (
-                  <span>Includes 5 monthly boosts (₹495 value)</span>
-                )}
-              </div>
-            </div>
-
-            <div className="mai-quota-strip">
-              <div className="mai-quota-pill" style={{ borderColor: 'hsl(var(--primary) / 0.28)' }}>
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--primary))' }}>75</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Live Ads</span>
-              </div>
-              <div className="mai-quota-pill" style={{ borderColor: 'hsl(var(--primary) / 0.28)' }}>
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>40</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Posts / 30d</span>
-              </div>
-              <div className="mai-quota-pill" style={{ borderColor: 'hsl(var(--primary) / 0.28)' }}>
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>9 HD</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Photos / Ad</span>
-              </div>
-            </div>
-
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 1.15rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.48rem',
-                fontSize: '0.8rem',
-              }}
-            >
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>💎 Pro Seller badge</strong> across feeds</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>AI Photo &amp; Description Studio</strong></span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>75 live ads</strong> · <strong>40 posts / 30d</strong></span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>5 Featured Boosts</strong> per month</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>Up to 9 HD photos</strong> per ad</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#ea580c" />
-                <span><strong>Priority category &amp; city</strong> placement</span>
-              </li>
-            </ul>
-
-            <div style={{ marginTop: 'auto', width: '100%' }}>
-              <RazorpayCheckoutButton
-                amountInPaise={proTotalPaise}
-                planName={`Pro Seller Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`NegoBid Pro Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
-                planType="PRO_SELLER"
-                label={
-                  billingCycle === 'yearly'
-                    ? `Select Annual Pro · ₹${(proMonthly * 12).toLocaleString('en-IN')}/yr`
-                    : 'Select Pro · ₹299/mo'
-                }
-                className="btn btn-primary"
+              <p
                 style={{
-                  width: '100%',
-                  justifyContent: 'center',
-                  padding: '0.76rem 1rem',
-                  fontWeight: 850,
-                  fontSize: '0.84rem',
-                  borderRadius: '11px',
-                  boxShadow: '0 10px 22px -6px hsl(var(--primary) / 0.4)',
-                }}
-              />
-            </div>
-          </div>
-
-          {/* PLAN 4: Business Hub (₹499/mo) */}
-          <div
-            className="mai-plan-card"
-            style={{
-              borderColor: 'rgba(124, 58, 237, 0.36)',
-              background:
-                'radial-gradient(ellipse 85% 40% at 50% 0%, rgba(124, 58, 237, 0.07), transparent 70%), hsl(var(--bg-card))',
-            }}
-          >
-            <div style={{ marginBottom: '0.75rem', marginTop: '0.25rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.35rem', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.67rem', fontWeight: 850, textTransform: 'uppercase', color: '#7c3aed', letterSpacing: '0.05em' }}>
-                  Dealers &amp; Recruiters
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.62rem',
-                    fontWeight: 850,
-                    padding: '0.12rem 0.5rem',
-                    borderRadius: '999px',
-                    background: 'rgba(124, 58, 237, 0.13)',
-                    border: '1px solid rgba(124, 58, 237, 0.38)',
-                    color: '#6d28d9',
-                  }}
-                >
-                  🏢 Business Badge
-                </span>
-              </div>
-              <h2 style={{ fontSize: '1.26rem', fontWeight: 900, margin: '0.2rem 0 0.18rem', letterSpacing: '-0.02em' }}>
-                Business Hub
-              </h2>
-              <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: 0, lineHeight: 1.42 }}>
-                For showrooms, real estate agencies, and hiring teams.
-              </p>
-            </div>
-
-            <div
-              style={{
-                padding: '0.75rem 0.9rem',
-                borderRadius: '13px',
-                background: 'hsl(var(--bg-surface) / 0.78)',
-                border: '1px solid hsl(var(--border))',
-                marginBottom: '0.75rem',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.3rem', flexWrap: 'wrap' }}>
-                {billingCycle === 'yearly' && (
-                  <span style={{ fontSize: '0.86rem', color: 'var(--muted)', textDecoration: 'line-through', fontWeight: 700 }}>
-                    ₹499
-                  </span>
-                )}
-                <span style={{ fontSize: '2.05rem', fontWeight: 950, letterSpacing: '-0.03em', lineHeight: 1 }}>
-                  ₹{bizMonthly}
-                </span>
-                <span style={{ fontSize: '0.77rem', color: 'var(--muted)', fontWeight: 700 }}>/ month</span>
-              </div>
-              <div style={{ fontSize: '0.71rem', color: 'hsl(var(--text-secondary))', fontWeight: 750, marginTop: '0.25rem' }}>
-                {billingCycle === 'yearly' ? (
-                  <span style={{ color: '#15803d', fontWeight: 800 }}>
-                    ₹{(bizMonthly * 12).toLocaleString('en-IN')} billed yearly · Save ₹1,200
-                  </span>
-                ) : (
-                  <span>Unlimited inventory · 15 boosts / mo</span>
-                )}
-              </div>
-            </div>
-
-            <div className="mai-quota-strip">
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#7c3aed' }}>∞</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Live Ads</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#7c3aed' }}>∞</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Posts / 30d</span>
-              </div>
-              <div className="mai-quota-pill">
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>10 HD</span>
-                <span style={{ fontSize: '0.62rem', fontWeight: 750, color: 'var(--muted)' }}>Photos / Ad</span>
-              </div>
-            </div>
-
-            <ul
-              style={{
-                listStyle: 'none',
-                padding: 0,
-                margin: '0 0 1.15rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.48rem',
-                fontSize: '0.8rem',
-              }}
-            >
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>🏢 Business Hub badge</strong> &amp; storefront</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>Unlimited AI Ad Studio</strong> access</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>Unlimited</strong> live &amp; monthly posts</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>15 Featured Boosts</strong> per month</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>Up to 10 HD photos</strong> per ad</span>
-              </li>
-              <li style={{ display: 'flex', alignItems: 'flex-start', gap: '0.48rem' }}>
-                <CheckIcon color="#7c3aed" />
-                <span><strong>Pan-India dealer feed</strong> &amp; analytics</span>
-              </li>
-            </ul>
-
-            <div style={{ marginTop: 'auto', width: '100%' }}>
-              <RazorpayCheckoutButton
-                amountInPaise={bizTotalPaise}
-                planName={`Business Hub Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`NegoBid Business Hub ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
-                planType="BUSINESS_HUB"
-                label={
-                  billingCycle === 'yearly'
-                    ? `Select Annual Hub · ₹${(bizMonthly * 12).toLocaleString('en-IN')}/yr`
-                    : 'Select Business · ₹499/mo'
-                }
-                className="btn btn-secondary"
-                style={{
-                  width: '100%',
-                  justifyContent: 'center',
-                  padding: '0.72rem 1rem',
-                  fontWeight: 850,
-                  fontSize: '0.83rem',
-                  borderRadius: '11px',
-                  borderColor: 'rgba(124, 58, 237, 0.4)',
-                  color: '#6d28d9',
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* ── 3. Single-Post Add-On & Standard Account Tools ── */}
-        <section id="powerups" aria-label="Single-Ad Spotlight and Standard Account Tools">
-          <div className="mai-addons-grid">
-            {/* Left Card: ₹99 Single-Ad Spotlight */}
-            <div
-              className="card"
-              style={{
-                padding: '1.35rem 1.45rem',
-                borderRadius: '18px',
-                border: '1.5px solid hsl(var(--primary) / 0.34)',
-                background:
-                  'linear-gradient(135deg, rgba(249, 115, 22, 0.08) 0%, rgba(124, 58, 237, 0.05) 55%, hsl(var(--bg-card)) 100%)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '0.95rem',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
-                  <span
-                    style={{
-                      fontSize: '0.66rem',
-                      fontWeight: 900,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.04em',
-                      padding: '0.18rem 0.65rem',
-                      borderRadius: '999px',
-                      background: 'linear-gradient(135deg, #ff6b00 0%, #7c3aed 100%)',
-                      color: '#ffffff',
-                    }}
-                  >
-                    One-Time Add-On · No Subscription
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.8rem',
-                      fontWeight: 900,
-                      padding: '0.18rem 0.65rem',
-                      borderRadius: '999px',
-                      background: 'hsl(var(--primary) / 0.14)',
-                      color: 'hsl(var(--primary-dark))',
-                      border: '1px solid hsl(var(--primary) / 0.3)',
-                    }}
-                  >
-                    ₹99 / post
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: '0 0 0.22rem', letterSpacing: '-0.02em' }}>
-                  Single-Ad Spotlight &amp; AI Studio
-                </h3>
-                <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.45 }}>
-                  Promote one urgent listing without switching to a monthly plan.
-                </p>
-
-                <ul className="mai-addon-points">
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#ea580c" />
-                    <span>7-day top category &amp; city slot</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#ea580c" />
-                    <span>AI photo-to-description writer</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#ea580c" />
-                    <span>AI listing photo generator</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#ea580c" />
-                    <span>Featured card highlight badge</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-                <Link
-                  href="/dashboard/user/post"
-                  rel="nofollow"
-                  className="btn btn-primary btn-sm"
-                  style={{ fontWeight: 850, borderRadius: '10px', padding: '0.56rem 1.05rem', fontSize: '0.8rem' }}
-                >
-                  Post &amp; Boost Ad (₹99) &rarr;
-                </Link>
-                <Link
-                  href="/dashboard/user/ads?status=ACTIVE"
-                  rel="nofollow"
-                  className="btn btn-secondary btn-sm"
-                  style={{ fontWeight: 800, borderRadius: '10px', padding: '0.56rem 0.95rem', fontSize: '0.8rem' }}
-                >
-                  Boost Existing Ad
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Card: Standard Account Tools */}
-            <div
-              className="card"
-              style={{
-                padding: '1.35rem 1.45rem',
-                borderRadius: '18px',
-                border: '1.5px solid rgba(22, 163, 74, 0.32)',
-                background:
-                  'linear-gradient(135deg, rgba(22, 163, 74, 0.07) 0%, hsl(var(--bg-card)) 75%)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '0.95rem',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.45rem' }}>
-                  <span
-                    style={{
-                      fontSize: '0.66rem',
-                      fontWeight: 900,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.04em',
-                      padding: '0.18rem 0.65rem',
-                      borderRadius: '999px',
-                      background: 'rgba(22, 163, 74, 0.14)',
-                      color: '#15803d',
-                    }}
-                  >
-                    Included on All Accounts
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '0.8rem',
-                      fontWeight: 900,
-                      padding: '0.18rem 0.65rem',
-                      borderRadius: '999px',
-                      background: 'rgba(22, 163, 74, 0.12)',
-                      color: '#15803d',
-                      border: '1px solid rgba(22, 163, 74, 0.28)',
-                    }}
-                  >
-                    ₹0 Included
-                  </span>
-                </div>
-
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 900, margin: '0 0 0.22rem', letterSpacing: '-0.02em' }}>
-                  Built-In Seller Toolkit
-                </h3>
-                <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.45 }}>
-                  Active by default on every account, including Starter Free.
-                </p>
-
-                <ul className="mai-addon-points">
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#16a34a" />
-                    <span>Live buyer view counter</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#16a34a" />
-                    <span>Auto-detected local address</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#16a34a" />
-                    <span>Category bullet templates</span>
-                  </li>
-                  <li style={{ display: 'flex', alignItems: 'center', gap: '0.42rem' }}>
-                    <CheckIcon color="#16a34a" />
-                    <span>90-day term &amp; 1-click renew</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <Link
-                  href="/dashboard/user"
-                  rel="nofollow"
-                  className="btn btn-secondary btn-sm"
-                  style={{
-                    fontWeight: 850,
-                    borderRadius: '10px',
-                    padding: '0.56rem 1.05rem',
-                    fontSize: '0.8rem',
-                    color: '#15803d',
-                    borderColor: 'rgba(22, 163, 74, 0.38)',
-                  }}
-                >
-                  Open Seller Dashboard &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 4. Side-by-Side 4-Plan Comparison Matrix ── */}
-        <div style={{ marginBottom: '2.4rem' }}>
-          <div style={{ textAlign: 'center', marginBottom: '1.1rem' }}>
-            <span style={{ fontSize: '0.68rem', fontWeight: 850, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'hsl(var(--primary))' }}>
-              Specifications
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.3rem, 2.4vw, 1.7rem)', fontWeight: 900, letterSpacing: '-0.025em', margin: '0.15rem 0 0.2rem' }}>
-              Plan Comparison
-            </h2>
-            <p style={{ fontSize: '0.82rem', color: 'var(--muted)', margin: 0 }}>
-              Quotas, photo limits, and feed placement across all four tiers.
-            </p>
-          </div>
-
-          <div
-            className="card"
-            style={{
-              padding: 0,
-              borderRadius: '18px',
-              overflow: 'hidden',
-              border: '1px solid hsl(var(--border))',
-            }}
-          >
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '760px' }}>
-                <thead>
-                  <tr style={{ background: 'hsl(var(--bg-surface))', borderBottom: '1.5px solid hsl(var(--border))' }}>
-                    <th style={{ padding: '0.85rem 1.1rem', fontSize: '0.8rem', fontWeight: 850 }}>Feature</th>
-                    <th style={{ padding: '0.85rem 0.95rem', fontSize: '0.8rem', fontWeight: 850, color: '#15803d' }}>
-                      Starter Free (₹0)
-                    </th>
-                    <th style={{ padding: '0.85rem 0.95rem', fontSize: '0.8rem', fontWeight: 850, color: '#0369a1' }}>
-                      ⚡ Smart (₹{smartMonthly}/mo)
-                    </th>
-                    <th
-                      style={{
-                        padding: '0.85rem 0.95rem',
-                        fontSize: '0.82rem',
-                        fontWeight: 900,
-                        color: 'hsl(var(--primary))',
-                        background: 'hsl(var(--primary) / 0.08)',
-                      }}
-                    >
-                      💎 Pro Seller (₹{proMonthly}/mo)
-                    </th>
-                    <th style={{ padding: '0.85rem 0.95rem', fontSize: '0.8rem', fontWeight: 850, color: '#6d28d9' }}>
-                      🏢 Business (₹{bizMonthly}/mo)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARISON_ROWS.map((row, idx) => (
-                    <tr
-                      key={row.feature}
-                      className="mai-compare-row"
-                      style={{
-                        borderBottom: idx === COMPARISON_ROWS.length - 1 ? 'none' : '1px solid hsl(var(--border) / 0.7)',
-                        transition: 'background 0.14s ease',
-                      }}
-                    >
-                      <td style={{ padding: '0.72rem 1.1rem', fontSize: '0.82rem', fontWeight: 750 }}>{row.feature}</td>
-                      <td style={{ padding: '0.72rem 0.95rem', fontSize: '0.8rem', fontWeight: 650, color: 'hsl(var(--text-secondary))' }}>
-                        {row.free}
-                      </td>
-                      <td style={{ padding: '0.72rem 0.95rem', fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--text-primary))' }}>
-                        {row.smart}
-                      </td>
-                      <td
-                        style={{
-                          padding: '0.72rem 0.95rem',
-                          fontSize: '0.81rem',
-                          fontWeight: 800,
-                          color: 'hsl(var(--text-primary))',
-                          background: 'hsl(var(--primary) / 0.045)',
-                        }}
-                      >
-                        {row.pro}
-                      </td>
-                      <td style={{ padding: '0.72rem 0.95rem', fontSize: '0.8rem', fontWeight: 750, color: 'hsl(var(--text-primary))' }}>
-                        {row.biz}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        {/* ── 5. 3-Column Platform Standards Strip ── */}
-        <div className="mai-trust-strip-grid">
-          <div className="card" style={{ padding: '1.1rem 1.2rem', borderRadius: '16px', border: '1px solid hsl(var(--border))' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-              <CheckIcon color="#16a34a" />
-              <h3 style={{ fontSize: '0.9rem', fontWeight: 850, margin: 0 }}>0% Sales Commission</h3>
-            </div>
-            <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>
-              Buyers contact you directly via phone, WhatsApp, or chat. You keep 100% of every sale.
-            </p>
-          </div>
-
-          <div className="card" style={{ padding: '1.1rem 1.2rem', borderRadius: '16px', border: '1px solid hsl(var(--border))' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-              <CheckIcon color="#0284c7" />
-              <h3 style={{ fontSize: '0.9rem', fontWeight: 850, margin: 0 }}>Encrypted INR Billing</h3>
-            </div>
-            <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>
-              256-bit SSL payments via Razorpay for UPI, cards, and NetBanking. Card details are never stored.
-            </p>
-          </div>
-
-          <div className="card" style={{ padding: '1.1rem 1.2rem', borderRadius: '16px', border: '1px solid hsl(var(--border))' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
-              <CheckIcon color="#7c3aed" />
-              <h3 style={{ fontSize: '0.9rem', fontWeight: 850, margin: 0 }}>Instant Activation &amp; Support</h3>
-            </div>
-            <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>
-              Upgrades apply right after checkout, covered by our{' '}
-              <Link href="/refund-policy" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>
-                Refund Policy
-              </Link>{' '}
-              and <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>support@negobid.com</a>.
-            </p>
-          </div>
-        </div>
-
-        {/* ── 6. 2-Column Interactive FAQ Section ── */}
-        <section className="mai-faq-shell" aria-label="Plans and Billing FAQs">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-            <div>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  fontSize: '0.68rem',
-                  fontWeight: 850,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.07em',
-                  color: 'hsl(var(--primary))',
-                  marginBottom: '0.25rem',
+                  fontSize: '0.9rem',
+                  color: 'hsl(var(--text-secondary))',
+                  marginBottom: '1.2rem',
+                  minHeight: '44px',
                 }}
               >
-                Billing &amp; Quotas
-              </span>
-              <h2 style={{ fontSize: 'clamp(1.22rem, 2.1vw, 1.5rem)', fontWeight: 900, margin: '0 0 0.35rem', letterSpacing: '-0.025em', lineHeight: 1.2 }}>
-                Frequently Asked Questions
-              </h2>
-              <p style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>
-                Details on free posting limits, single-ad boosts, billing cycles, and badges.
+                Built for active wholesalers, manufacturers &amp; distributors bidding daily on RFQs.
               </p>
-            </div>
 
-            <div
-              style={{
-                padding: '0.9rem 1rem',
-                borderRadius: '14px',
-                background: 'hsl(var(--bg-surface) / 0.72)',
-                border: '1px solid hsl(var(--border))',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.5rem',
-              }}
-            >
-              <div style={{ fontSize: '0.8rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                Dealer or bulk listing questions?
-              </div>
-              <p style={{ fontSize: '0.75rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.48 }}>
-                Email our support desk at{' '}
-                <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>
-                  support@negobid.com
-                </a>.
-              </p>
-              <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.1rem' }}>
-                <Link
-                  href="/dashboard/user/post"
-                  rel="nofollow"
-                  className="btn btn-primary btn-sm"
-                  style={{ borderRadius: '999px', fontWeight: 800, fontSize: '0.74rem', padding: '0.38rem 0.85rem' }}
-                >
-                  Post Free Ad
-                </Link>
-                <Link
-                  href="/contact"
-                  className="btn btn-secondary btn-sm"
-                  style={{ borderRadius: '999px', fontWeight: 750, fontSize: '0.74rem', padding: '0.38rem 0.85rem' }}
-                >
-                  Contact Support &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-            {PRICING_FAQS.map((faq, idx) => {
-              const isOpen = openFaqIdx === idx
-              return (
-                <div
-                  key={faq.q}
-                  style={{
-                    borderRadius: '14px',
-                    border: isOpen
-                      ? '1.5px solid hsl(var(--primary) / 0.48)'
-                      : '1px solid hsl(var(--border))',
-                    background: isOpen
-                      ? 'hsl(var(--bg-card))'
-                      : 'hsl(var(--bg-surface) / 0.45)',
-                    boxShadow: isOpen ? '0 8px 20px -10px rgba(15, 23, 42, 0.08)' : 'none',
-                    overflow: 'hidden',
-                    transition: 'all 0.18s ease',
-                  }}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+              <div
+                style={{
+                  paddingBottom: '1.15rem',
+                  marginBottom: '1.15rem',
+                  borderBottom: '1px solid hsl(25 90% 50% / 0.2)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                  <span
                     style={{
-                      width: '100%',
-                      padding: '0.88rem 1.05rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      background: 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      color: 'hsl(var(--text-primary))',
+                      fontSize: '2.45rem',
+                      fontWeight: 900,
+                      letterSpacing: '-0.03em',
+                      color: 'hsl(20 92% 44%)',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
-                      <span
-                        style={{
-                          fontSize: '0.68rem',
-                          fontWeight: 900,
-                          padding: '0.16rem 0.46rem',
-                          borderRadius: '7px',
-                          background: isOpen ? 'hsl(var(--primary) / 0.14)' : 'hsl(var(--bg-card))',
-                          color: isOpen ? 'hsl(var(--primary))' : 'var(--muted)',
-                          border: '1px solid hsl(var(--border))',
-                          flexShrink: 0,
-                        }}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '0.87rem',
-                          fontWeight: isOpen ? 850 : 750,
-                          color: isOpen ? 'hsl(var(--primary-dark))' : 'hsl(var(--text-primary))',
-                          lineHeight: 1.35,
-                        }}
-                      >
-                        {faq.q}
-                      </span>
-                    </div>
-
-                    <span
-                      style={{
-                        width: '25px',
-                        height: '25px',
-                        borderRadius: '50%',
-                        background: isOpen ? 'hsl(var(--primary))' : 'hsl(var(--bg-card))',
-                        color: isOpen ? '#ffffff' : 'hsl(var(--text-secondary))',
-                        border: isOpen ? 'none' : '1px solid hsl(var(--border))',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '0.7rem',
-                        fontWeight: 900,
-                        flexShrink: 0,
-                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transition: 'all 0.18s ease',
-                      }}
-                      aria-hidden="true"
-                    >
-                      ▼
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      style={{
-                        padding: '0 1.05rem 0.95rem 3.15rem',
-                        fontSize: '0.82rem',
-                        color: 'hsl(var(--text-secondary))',
-                        lineHeight: 1.58,
-                      }}
-                    >
-                      {faq.a}
-                    </div>
-                  )}
+                    ₹{isYearly ? '239' : '299'}
+                  </span>
+                  <span style={{ fontSize: '0.9rem', color: 'hsl(var(--text-muted))', fontWeight: 600 }}>
+                    / month
+                  </span>
                 </div>
-              )
-            })}
+                <div style={{ fontSize: '0.8rem', color: 'hsl(20 90% 40%)', fontWeight: 800, marginTop: '0.25rem' }}>
+                  {isYearly
+                    ? 'Billed ₹2,868/yr (Save ₹720) · +300 Bid Credits'
+                    : 'Billed monthly · +100 RFQ Bid Credits'}
+                </div>
+              </div>
+
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                  fontSize: '0.92rem',
+                  color: 'hsl(var(--text-primary))',
+                }}
+              >
+                <li>💎 <strong>Pro Seller Badge</strong> + Priority Trust Rank</li>
+                <li>✅ <strong>Up to 75 Active</strong> Product Catalog Items</li>
+                <li>✅ <strong>+{isYearly ? '300' : '100'} RFQ Bid Credits</strong> added instantly</li>
+                <li>✅ Priority Placement in <strong>Seller Directory</strong></li>
+                <li>✅ Printable <strong>Proforma PO</strong> &amp; Sample Quotes</li>
+                <li>✅ <strong>5 Featured Spotlight Boosts</strong> / month</li>
+                <li>✅ AI Studio + Up to 9 HD Photos / Product</li>
+              </ul>
+            </div>
+
+            <RazorpayCheckoutButton
+              amountInPaise={isYearly ? 286800 : 29900}
+              planType="PRO_SELLER"
+              planName={isYearly ? 'NegoBid Pro Seller (Annual)' : 'NegoBid Pro Seller (Monthly)'}
+              description={
+                isYearly
+                  ? 'Pro Seller Annual Plan — 75 Active Products & +300 Bid Credits'
+                  : 'Pro Seller Monthly Plan — 75 Active Products & +100 Bid Credits'
+              }
+              label={isYearly ? 'Get Pro Seller (₹2,868/yr)' : 'Get Pro Seller (₹299/mo)'}
+              className="btn btn-primary"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                padding: '0.9rem 1rem',
+                borderRadius: '12px',
+                fontWeight: 800,
+              }}
+            />
           </div>
-        </section>
-      </div>
+
+          {/* Tier 4: Business & Export Hub */}
+          <div
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border-strong))',
+              borderRadius: '20px',
+              padding: '1.75rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    padding: '0.25rem 0.65rem',
+                    borderRadius: '999px',
+                    background: 'hsl(222 45% 12%)',
+                    color: '#ffffff',
+                  }}
+                >
+                  🏢 BUSINESS HUB
+                </span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'hsl(var(--text-muted))' }}>
+                  Factories &amp; Exporters
+                </span>
+              </div>
+
+              <h2 style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                Business &amp; Export Hub
+              </h2>
+              <p
+                style={{
+                  fontSize: '0.9rem',
+                  color: 'hsl(var(--text-secondary))',
+                  marginBottom: '1.2rem',
+                  minHeight: '44px',
+                }}
+              >
+                Unlimited product catalog SKU capacity, high-volume RFQ bidding, and global export quotes.
+              </p>
+
+              <div
+                style={{
+                  paddingBottom: '1.15rem',
+                  marginBottom: '1.15rem',
+                  borderBottom: '1px solid hsl(var(--border))',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem' }}>
+                  <span style={{ fontSize: '2.35rem', fontWeight: 900, letterSpacing: '-0.03em' }}>
+                    ₹{isYearly ? '399' : '499'}
+                  </span>
+                  <span style={{ fontSize: '0.9rem', color: 'hsl(var(--text-muted))', fontWeight: 600 }}>
+                    / month
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', fontWeight: 700, marginTop: '0.25rem' }}>
+                  {isYearly
+                    ? 'Billed ₹4,788/yr (Save ₹1,200) · +900 Bid Credits'
+                    : 'Billed monthly · +300 RFQ Bid Credits'}
+                </div>
+              </div>
+
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: '0 0 1.5rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                  fontSize: '0.92rem',
+                  color: 'hsl(var(--text-secondary))',
+                }}
+              >
+                <li>🏢 <strong>Business Hub Badge</strong> across NegoBid</li>
+                <li>✅ <strong>Unlimited</strong> Product Catalog &amp; RFQs</li>
+                <li>✅ <strong>+{isYearly ? '900' : '300'} RFQ Bid Credits</strong> added instantly</li>
+                <li>✅ Multi-Currency Export Quotes (INR/USD/AED/EUR)</li>
+                <li>✅ Top Pan-India B2B Directory Placement</li>
+                <li>✅ <strong>15 Featured Spotlight Boosts</strong> / month</li>
+                <li>✅ Up to 10 HD Photos / Product + Privacy Shield</li>
+              </ul>
+            </div>
+
+            <RazorpayCheckoutButton
+              amountInPaise={isYearly ? 478800 : 49900}
+              planType="BUSINESS_HUB"
+              planName={isYearly ? 'NegoBid Business Hub (Annual)' : 'NegoBid Business Hub (Monthly)'}
+              description={
+                isYearly
+                  ? 'Business Hub Annual Plan — Unlimited Catalog & +900 Bid Credits'
+                  : 'Business Hub Monthly Plan — Unlimited Catalog & +300 Bid Credits'
+              }
+              label={isYearly ? 'Unlock Business Hub (₹4,788/yr)' : 'Unlock Business Hub (₹499/mo)'}
+              className="btn"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                padding: '0.85rem 1rem',
+                borderRadius: '12px',
+                fontWeight: 800,
+                background: 'hsl(222 45% 13%)',
+                color: '#ffffff',
+                border: '1px solid hsl(222 45% 13%)',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Pay-As-You-Go Add-Ons + Dedicated Buyer Zero-Cost Assurance */}
+      <section className="container" style={{ marginTop: '3rem' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '1.25rem',
+          }}
+        >
+          {/* Add-on 1: 25 Bid Credits Top-up Pack */}
+          <div
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border))',
+              borderRadius: '18px',
+              padding: '1.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'inline-block',
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                  padding: '0.22rem 0.65rem',
+                  borderRadius: '999px',
+                  background: 'hsl(var(--primary) / 0.12)',
+                  color: 'hsl(20 90% 40%)',
+                  marginBottom: '0.65rem',
+                }}
+              >
+                PAY-AS-YOU-GO BIDDING
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>25 RFQ Bid Credits Pack</h3>
+                <span style={{ fontSize: '1.5rem', fontWeight: 900, color: 'hsl(20 90% 44%)' }}>₹299</span>
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', marginTop: '0.45rem' }}>
+                Need extra quotes without a monthly plan? Add <strong>25 non-expiring Bid Credits</strong>{' '}
+                to submit commercial proposals with MOQ, delivery timelines, and terms on live Buyer RFQs.
+              </p>
+            </div>
+            <RazorpayCheckoutButton
+              amountInPaise={29900}
+              planType="BID_CREDITS_PACK"
+              planName="NegoBid 25 RFQ Bid Credits Pack"
+              description="One-time top-up of 25 non-expiring RFQ Bid Credits"
+              label="Buy 25 Bid Credits (₹299)"
+              className="btn btn-primary"
+              compactFeedback
+              style={{ width: '100%', justifyContent: 'center', borderRadius: '11px', fontWeight: 800 }}
+            />
+          </div>
+
+          {/* Add-on 2: Single Spotlight Boost */}
+          <div
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border))',
+              borderRadius: '18px',
+              padding: '1.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'inline-block',
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                  padding: '0.22rem 0.65rem',
+                  borderRadius: '999px',
+                  background: 'hsl(220 85% 50% / 0.1)',
+                  color: 'hsl(var(--secondary))',
+                  marginBottom: '0.65rem',
+                }}
+              >
+                INSTANT VISIBILITY
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Product / Urgent RFQ Boost</h3>
+                <span style={{ fontSize: '1.5rem', fontWeight: 900, color: 'hsl(var(--secondary))' }}>₹99</span>
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', marginTop: '0.45rem' }}>
+                Pin a newly posted Seller Product or Urgent Buyer Requirement to the top{' '}
+                <strong>Featured Spotlight</strong> feed and unlock AI Copy &amp; Image Studio for that post.
+              </p>
+            </div>
+            <RazorpayCheckoutButton
+              amountInPaise={9900}
+              planType="POST_AD_BOOST"
+              planName="NegoBid Single Spotlight Boost + AI Studio Pass"
+              description="Pre-paid Featured Spotlight Boost + AI Studio credit for your next post"
+              label="Buy Spotlight Boost Credit (₹99)"
+              className="btn btn-secondary"
+              compactFeedback
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                borderRadius: '11px',
+                fontWeight: 800,
+                borderColor: 'hsl(var(--secondary))',
+                color: 'hsl(var(--secondary))',
+              }}
+            />
+          </div>
+
+          {/* Add-on 3: Business Privacy Shield */}
+          <div
+            style={{
+              background: '#ffffff',
+              border: '1.5px solid hsl(var(--border))',
+              borderRadius: '18px',
+              padding: '1.5rem',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              boxShadow: 'var(--shadow-sm)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'inline-block',
+                  fontSize: '0.74rem',
+                  fontWeight: 800,
+                  padding: '0.22rem 0.65rem',
+                  borderRadius: '999px',
+                  background: 'hsl(145 70% 38% / 0.12)',
+                  color: 'hsl(145 75% 28%)',
+                  marginBottom: '0.65rem',
+                }}
+              >
+                ONE-TIME PRIVACY PASS
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.75rem' }}>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Contact Privacy Shield</h3>
+                <span style={{ fontSize: '1.5rem', fontWeight: 900, color: 'hsl(145 75% 28%)' }}>₹99</span>
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', marginTop: '0.45rem' }}>
+                Keep your direct phone number and street locality hidden on public product listings so
+                buyers negotiate strictly inside NegoBid Deal Chat until you choose to share contact details.
+              </p>
+            </div>
+            <RazorpayCheckoutButton
+              amountInPaise={9900}
+              planType="PRIVACY_SHIELD"
+              planName="NegoBid Contact & Address Privacy Shield"
+              description="One-time Privacy Shield unlock (already included free in Smart, Pro & Business Hub)"
+              label="Unlock Privacy Shield (₹99)"
+              className="btn btn-secondary"
+              compactFeedback
+              style={{ width: '100%', justifyContent: 'center', borderRadius: '11px', fontWeight: 800 }}
+            />
+          </div>
+        </div>
+
+        {/* Dedicated Procurement Buyer Banner */}
+        <div
+          style={{
+            marginTop: '1.75rem',
+            background:
+              'linear-gradient(135deg, hsl(220 85% 98%) 0%, #ffffff 50%, hsl(28 95% 97%) 100%)',
+            border: '1.5px solid hsl(var(--border-strong))',
+            borderRadius: '20px',
+            padding: 'clamp(1.35rem, 3vw, 2rem)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '1.25rem',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <div style={{ maxWidth: '780px' }}>
+            <div
+              style={{
+                fontSize: '0.76rem',
+                fontWeight: 800,
+                color: 'hsl(var(--secondary))',
+                textTransform: 'uppercase',
+                letterSpacing: '0.04em',
+                marginBottom: '0.35rem',
+              }}
+            >
+              🎯 Sourcing Products or Raw Materials as a Buyer?
+            </div>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, marginBottom: '0.35rem' }}>
+              Posting Buyer Requirements (RFQs) &amp; Comparing Bids is ₹0 Free Forever
+            </h3>
+            <p style={{ fontSize: '0.95rem', color: 'hsl(var(--text-secondary))', margin: 0 }}>
+              Specify your target quantity, budget, and delivery city — verified sellers compete with
+              structured quotes while your phone stays masked until you shortlist or award a supplier.
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <Link
+              href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+              className="btn btn-primary"
+              style={{ borderRadius: '12px', padding: '0.8rem 1.35rem', fontWeight: 800 }}
+            >
+              Post a Buyer Requirement Free &rarr;
+            </Link>
+            <Link
+              href="/businesses"
+              className="btn btn-secondary"
+              style={{ borderRadius: '12px', padding: '0.8rem 1.2rem', fontWeight: 700 }}
+            >
+              Browse Verified Sellers
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Full Feature Comparison Matrix */}
+      <section className="container" style={{ marginTop: '3.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', fontWeight: 900, marginBottom: '0.4rem' }}>
+            Side-by-Side Plan Comparison
+          </h2>
+          <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.98rem' }}>
+            Compare Storefront features, Product Catalog limits, and RFQ Bid Credit allowances across every tier.
+          </p>
+        </div>
+
+        <div
+          style={{
+            background: '#ffffff',
+            border: '1.5px solid hsl(var(--border))',
+            borderRadius: '20px',
+            overflowX: 'auto',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <table
+            style={{
+              width: '100%',
+              minWidth: '760px',
+              borderCollapse: 'collapse',
+              textAlign: 'left',
+              fontSize: '0.93rem',
+            }}
+          >
+            <thead>
+              <tr
+                style={{
+                  background: 'hsl(var(--bg-subtle))',
+                  borderBottom: '1.5px solid hsl(var(--border))',
+                }}
+              >
+                <th style={{ padding: '1.05rem 1.25rem', fontWeight: 800 }}>Marketplace Capability</th>
+                <th style={{ padding: '1.05rem 1rem', fontWeight: 800 }}>Starter (₹0)</th>
+                <th style={{ padding: '1.05rem 1rem', fontWeight: 800, color: 'hsl(var(--secondary))' }}>
+                  Smart (₹{isYearly ? '119' : '149'})
+                </th>
+                <th
+                  style={{
+                    padding: '1.05rem 1rem',
+                    fontWeight: 900,
+                    color: 'hsl(20 92% 42%)',
+                    background: 'hsl(25 95% 53% / 0.07)',
+                  }}
+                >
+                  Pro Seller (₹{isYearly ? '239' : '299'})
+                </th>
+                <th style={{ padding: '1.05rem 1rem', fontWeight: 800 }}>
+                  Business Hub (₹{isYearly ? '399' : '499'})
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARISON_ROWS.map((row, idx) => (
+                <tr
+                  key={row.feature}
+                  style={{
+                    borderBottom:
+                      idx === COMPARISON_ROWS.length - 1 ? 'none' : '1px solid hsl(var(--border))',
+                  }}
+                >
+                  <td style={{ padding: '0.95rem 1.25rem', fontWeight: 700, color: 'hsl(var(--text-primary))' }}>
+                    {row.feature}
+                  </td>
+                  <td style={{ padding: '0.95rem 1rem', color: 'hsl(var(--text-secondary))' }}>{row.free}</td>
+                  <td style={{ padding: '0.95rem 1rem', color: 'hsl(var(--text-secondary))', fontWeight: 600 }}>
+                    {row.smart}
+                  </td>
+                  <td
+                    style={{
+                      padding: '0.95rem 1rem',
+                      fontWeight: 700,
+                      color: 'hsl(var(--text-primary))',
+                      background: 'hsl(25 95% 53% / 0.04)',
+                    }}
+                  >
+                    {row.pro}
+                  </td>
+                  <td style={{ padding: '0.95rem 1rem', fontWeight: 700, color: 'hsl(var(--text-primary))' }}>
+                    {row.biz}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
+      <section className="container" style={{ marginTop: '3.5rem' }}>
+        <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2rem)', fontWeight: 900, marginBottom: '0.4rem' }}>
+            Pricing &amp; Bidding FAQs
+          </h2>
+          <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.98rem' }}>
+            Clear answers on Bid Credits, Storefront Catalogs, GST Verification, and 0% commission deals.
+          </p>
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+            gap: '1.15rem',
+          }}
+        >
+          {PRICING_FAQS.map(item => (
+            <div
+              key={item.q}
+              style={{
+                background: '#ffffff',
+                border: '1px solid hsl(var(--border))',
+                borderRadius: '16px',
+                padding: '1.35rem 1.45rem',
+                boxShadow: 'var(--shadow-sm)',
+              }}
+            >
+              <h3
+                style={{
+                  fontSize: '1.03rem',
+                  fontWeight: 800,
+                  marginBottom: '0.5rem',
+                  color: 'hsl(var(--text-primary))',
+                }}
+              >
+                {item.q}
+              </h3>
+              <p
+                style={{
+                  fontSize: '0.92rem',
+                  lineHeight: 1.65,
+                  color: 'hsl(var(--text-secondary))',
+                  margin: 0,
+                }}
+              >
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

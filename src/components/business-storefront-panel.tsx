@@ -137,8 +137,8 @@ export default function BusinessStorefrontPanel({
                 style={{
                     padding: '1.1rem 1.25rem',
                     borderRadius: '16px',
-                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, hsl(var(--bg-surface)) 100%)',
-                    border: '1.5px solid rgba(16, 185, 129, 0.28)',
+                    background: 'linear-gradient(135deg, hsl(25 95% 53% / 0.08) 0%, #ffffff 100%)',
+                    border: '1.5px solid hsl(25 95% 53% / 0.28)',
                 }}
             >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.8rem' }}>
@@ -149,7 +149,7 @@ export default function BusinessStorefrontPanel({
                                 fontWeight: 900,
                                 padding: '0.24rem 0.68rem',
                                 borderRadius: '999px',
-                                background: '#059669',
+                                background: 'hsl(var(--primary))',
                                 color: '#fff',
                             }}
                         >
@@ -258,11 +258,11 @@ export default function BusinessStorefrontPanel({
                                     cursor: 'pointer',
                                     border:
                                         tab === t.id
-                                            ? '1.5px solid #059669'
+                                            ? '1.5px solid hsl(var(--primary))'
                                             : '1px solid hsl(var(--border))',
                                     background:
-                                        tab === t.id ? 'rgba(16, 185, 129, 0.13)' : 'hsl(var(--bg-surface))',
-                                    color: tab === t.id ? '#047857' : 'hsl(var(--text-primary))',
+                                        tab === t.id ? 'hsl(var(--primary) / 0.12)' : 'hsl(var(--bg-surface))',
+                                    color: tab === t.id ? '#c2410c' : 'hsl(var(--text-primary))',
                                 }}
                             >
                                 {t.label}
@@ -302,7 +302,7 @@ export default function BusinessStorefrontPanel({
                             <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>
                                 Sign in to negotiate bulk pricing, ask questions, or request a sample from {companyName || 'this seller'}.
                             </span>
-                            <Link href="/auth/login" className="btn btn-primary btn-sm" style={{ fontWeight: 850, background: '#059669' }}>
+                            <Link href="/auth/login" className="btn btn-primary btn-sm" style={{ fontWeight: 850 }}>
                                 Sign In to Negotiate &rarr;
                             </Link>
                         </div>
@@ -398,7 +398,6 @@ export default function BusinessStorefrontPanel({
                                     fontWeight: 850,
                                     borderRadius: '11px',
                                     padding: '0.68rem 1.35rem',
-                                    background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                                 }}
                             >
                                 {submitting ? '⏳ Sending Offer...' : '🤝 Send Structured Counter-Offer'}
@@ -453,7 +452,7 @@ export default function BusinessStorefrontPanel({
                                             type="submit"
                                             disabled={submitting}
                                             className="btn btn-secondary"
-                                            style={{ fontWeight: 850, borderColor: '#059669', color: '#047857' }}
+                                            style={{ fontWeight: 850, borderColor: 'hsl(var(--primary))', color: '#c2410c' }}
                                         >
                                             Request Sample
                                         </button>

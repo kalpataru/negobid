@@ -71,7 +71,7 @@
 }
 
 .logoBadge {
-  background: linear-gradient(135deg, #1d4ed8, #059669);
+  background: linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%));
   color: white;
   padding: 0.1em 0.4em;
   border-radius: 6px;
@@ -129,7 +129,7 @@
   color: hsl(220 15% 58%);
   transition: color 0.15s;
 }
-.colList a:hover { color: #6ee7b7; }
+.colList a:hover { color: hsl(25 95% 65%); }
 
 /* Newsletter */
 .newsletterDesc {
@@ -156,13 +156,13 @@
 .newsletterInput::placeholder { color: hsl(220 15% 42%) !important; }
 
 .newsletterInput:focus {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+  border-color: hsl(25 95% 53%) !important;
+  box-shadow: 0 0 0 3px hsl(25 95% 53% / 0.15) !important;
 }
 
 .newsletterBtn {
   padding: 0.65rem 1rem;
-  background: linear-gradient(135deg, #1d4ed8, #059669);
+  background: linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%));
   color: white;
   border: none;
   border-radius: 8px;
@@ -193,8 +193,8 @@
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 .socialBtn:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: hsl(25 95% 53%);
+  border-color: hsl(25 95% 53%);
   transform: translateY(-2px);
 }
 

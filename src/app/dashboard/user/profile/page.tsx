@@ -309,7 +309,6 @@ export default async function ProfilePage({
                             borderRadius: '999px',
                             fontWeight: 850,
                             padding: '0.58rem 1.35rem',
-                            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                         }}
                     >
                         🏢 Save Business Details
@@ -643,7 +642,7 @@ export default async function ProfilePage({
                                                 defaultChecked={user.showPhonePublicly ?? true}
                                                 style={{ width: '16px', height: '16px', accentColor: 'hsl(var(--primary))', cursor: 'pointer' }}
                                             />
-                                            <span>Show phone number on my ads &amp; profile (uncheck for chat-only)</span>
+                                            <span>Show phone number on my storefront &amp; product listings (uncheck for chat-only)</span>
                                         </label>
                                     )}
                                 </div>

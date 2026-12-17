@@ -260,8 +260,8 @@ export default function BuyerGuidesIndexPage() {
             Every guide in the NegoBid Consumer Education Hub is written specifically for Indian regulatory systems—covering Parivahan RTO documentation, Department of Telecommunications CEIR mobile verification, NPCI UPI payment safety, and state Leave &amp; Licence tenancy norms. Whenever you buy or sell locally, inspect the item in person at a safe public venue and complete payment only after verifying documents.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <Link href="/ads" className="btn btn-primary btn-sm" style={{ fontWeight: 800 }}>
-              🔍 Browse Verified Classifieds
+            <Link href="/businesses" className="btn btn-primary btn-sm" style={{ fontWeight: 800 }}>
+              🔍 Browse Verified Sellers &amp; Products
             </Link>
             <Link href="/safety" className="btn btn-secondary btn-sm" style={{ fontWeight: 750 }}>
               🛡️ Marketplace Safety Policy

@@ -138,14 +138,15 @@ function LoginForm() {
 
             <div style={{ marginBottom: '1rem' }}>
                 <label htmlFor="email" style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', fontWeight: 600 }}>
-                    Email Address
+                    Email Address or Login ID
                 </label>
                 <input
                     name="email"
                     id="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="john@example.com"
+                    type="text"
+                    inputMode="email"
+                    autoComplete="username"
+                    placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -207,7 +208,7 @@ export default function LoginPage() {
                 Welcome Back
             </h1>
             <p style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: '1.15rem', fontSize: '0.88rem' }}>
-                Sign in to your NegoBid account to post &amp; manage free classified ads
+                Sign in to manage your Business Storefront, Product Catalog, RFQs &amp; Live Deals
             </p>
             <Suspense fallback={<div style={{ padding: '1rem', textAlign: 'center', color: 'var(--muted)' }}>Loading sign-in form...</div>}>
                 <LoginForm />

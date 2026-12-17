@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/navbar";
@@ -23,11 +23,11 @@ const inter = Inter({
   display: "swap",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
-  preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -41,7 +41,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#1d4ed8',
+  themeColor: '#ff6b00',
 };
 
 const baseUrl = BASE_URL;
@@ -185,7 +185,7 @@ export default async function RootLayout({
   const websiteSchema = getWebSiteSchema(baseUrl);
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light">
       <head>
         {/* Preconnect & DNS Prefetch to accelerate CDN assets and tracking */}
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
@@ -247,7 +247,7 @@ export default async function RootLayout({
         {/* RSS Feed for Fast Search Engine Discovery */}
         <link rel="alternate" type="application/rss+xml" title="NegoBid RFQs, Sellers & Products RSS Feed" href="/rss.xml" />
 
-        <meta name="theme-color" content="#1d4ed8" />
+        <meta name="theme-color" content="#ff6b00" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="NegoBid" />
@@ -265,7 +265,7 @@ export default async function RootLayout({
 
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('theme');var p=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=s||(p?'dark':'light');document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`
+            __html: `(function(){try{var s=localStorage.getItem('negobid_ui_theme');var t=(s==='dark')?'dark':'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`
           }}
         />
         {adsenseClientId && (
@@ -276,7 +276,7 @@ export default async function RootLayout({
           <CustomCodeInjector html={layoutSettings.customHeaderCode} location="head" />
         )}
       </head>
-      <body className={`${inter.variable} ${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${inter.variable} ${plusJakarta.variable} ${geistMono.variable}`}>
         <a href="#main-content" className="skip-to-main-link">
           Skip to main content
         </a>

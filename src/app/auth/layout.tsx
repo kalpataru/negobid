@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
     title: 'Account Authentication | NegoBid',
-    description: 'Sign in or register for NegoBid to manage your classified advertisements and messages.',
+    description:
+        'Sign in or register on NegoBid to manage your Seller Business Storefront, Product Catalog, Buyer RFQs, and live B2B negotiations.',
     robots: {
         index: false,
         follow: false,

@@ -2093,15 +2093,15 @@ export default function PostAdPage() {
                                         cursor: 'pointer',
                                         border:
                                             listingType === 'SELLER_BUSINESS'
-                                                ? '2px solid #059669'
+                                                ? '2px solid hsl(var(--primary))'
                                                 : '1px solid hsl(var(--border))',
                                         background:
                                             listingType === 'SELLER_BUSINESS'
-                                                ? 'rgba(16, 185, 129, 0.1)'
+                                                ? 'hsl(var(--primary) / 0.1)'
                                                 : 'hsl(var(--bg-surface))',
                                     }}
                                 >
-                                    <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#047857', marginBottom: '0.2rem' }}>
+                                    <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#c2410c', marginBottom: '0.2rem' }}>
                                         {listingType === 'SELLER_BUSINESS' ? '✓ ' : ''}🏢 Mode 2: Seller Business &amp; Product Listing
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>

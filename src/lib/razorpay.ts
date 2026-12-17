@@ -17,8 +17,9 @@ export const RAZORPAY_PLAN_CATALOG = {
   SMART_SELLER: [14900, 142800], // ₹149/month, ₹119 × 12 = ₹1,428/year (20% annual discount)
   PRO_SELLER: [29900, 286800], // ₹299/month, ₹239 × 12 = ₹2,868/year (20% annual discount)
   BUSINESS_HUB: [49900, 478800], // ₹499/month, ₹399 × 12 = ₹4,788/year (20% annual discount)
-  FEATURED_BOOST: [9900], // ₹99 per-ad featured spotlight
-  POST_AD_BOOST: [9900], // ₹99 pre-paid post boost + AI Photo/Description Studio unlock during ad creation
+  BID_CREDITS_PACK: [29900], // ₹299 one-time top-up pack of 25 RFQ Bid Credits
+  FEATURED_BOOST: [9900], // ₹99 per-listing featured spotlight
+  POST_AD_BOOST: [9900], // ₹99 pre-paid post boost + AI Photo/Description Studio unlock
   UNLOCK_AD_VIEWS: [9900], // ₹99 one-time pass to unlock listing view counts
   PRIVACY_SHIELD: [9900], // ₹99 pass to hide address & personal details from public
 } as const

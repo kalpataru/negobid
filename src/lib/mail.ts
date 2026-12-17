@@ -56,7 +56,7 @@ function buildBrandedEmailHtml({
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 8px 28px rgba(15,23,42,0.06);">
               <!-- Brand Gradient Header -->
               <tr>
-                <td style="background:linear-gradient(135deg,#1d4ed8 0%,#059669 100%);padding:26px 28px;text-align:center;">
+                <td style="background:linear-gradient(135deg,#ff6b00 0%,#e11d48 100%);padding:26px 28px;text-align:center;">
                   <div style="font-size:24px;font-weight:900;letter-spacing:-0.03em;color:#ffffff;margin:0;">NegoBid</div>
                   <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin-top:4px;">${escapeHtml(eyebrow)}</div>
                 </td>
@@ -77,7 +77,7 @@ function buildBrandedEmailHtml({
                 <td style="padding:18px 28px 24px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
                   ${footerNote ? `<p style="margin:0 0 10px;font-size:12px;line-height:1.5;color:#64748b;">${footerNote}</p>` : ''}
                   <p style="margin:0;font-size:12px;color:#94a3b8;">
-                    <a href="${siteUrl}" style="color:#1d4ed8;text-decoration:none;font-weight:700;">negobid.com</a>
+                    <a href="${siteUrl}" style="color:#ea580c;text-decoration:none;font-weight:700;">negobid.com</a>
                     &nbsp;&middot;&nbsp;
                     <a href="${siteUrl}/ads" style="color:#64748b;text-decoration:none;">Explore Sellers & RFQs</a>
                     &nbsp;&middot;&nbsp;
@@ -100,7 +100,7 @@ function buildPrimaryButton(href: string, label: string): string {
   return `
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px auto;">
     <tr>
-      <td align="center" style="border-radius:10px;background:linear-gradient(135deg,#1d4ed8 0%,#059669 100%);box-shadow:0 6px 16px rgba(29,78,216,0.28);">
+      <td align="center" style="border-radius:10px;background:linear-gradient(135deg,#ff6b00 0%,#ea580c 100%);box-shadow:0 6px 16px rgba(255,107,0,0.28);">
         <a href="${href}" target="_blank" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:800;color:#ffffff;text-decoration:none;border-radius:10px;">
           ${label}
         </a>

@@ -106,10 +106,10 @@ export default function PostingGuidelinesPage() {
 
                     <section>
                         <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '0.6rem', color: 'hsl(var(--primary))' }}>
-                            5. Monthly Free Quota (5 Ads/Mo), No Duplicates &amp; 90-Day Lifecycle
+                            5. Free Storefront &amp; RFQ Quotas, No Duplicates &amp; 90-Day Lifecycle
                         </h2>
                         <ul style={{ paddingLeft: '1.25rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                            <li>Every member receives <strong>5 free classified ads per calendar month</strong> (with up to <strong>5 active ads</strong> at a time). Frequent sellers, brokers, and dealerships who need higher quotas, address privacy controls, or top Spotlight visibility can upgrade to <Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>Smart Seller (₹149/mo), Pro Seller (₹299/mo), or Business Hub (₹499/mo)</Link>.</li>
+                            <li>Every member receives a free Business Storefront, <strong>25 Starter RFQ Bid Credits</strong>, and up to <strong>4 concurrent live product/RFQ listings</strong> (2 new posts every rolling 30 days). Growing manufacturers, wholesalers, and exporters who need larger product catalogs, additional Bid Credits, Privacy Shield, or top Spotlight visibility can upgrade to <Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>Smart Seller (₹149/mo), Pro Seller (₹299/mo), or Business Hub (₹499/mo)</Link>.</li>
                             <li>Posting duplicate or near-identical ads for the same item or service is automatically blocked—instead, edit or boost your existing listing.</li>
                             <li>Approved advertisements remain active for <strong>90 days</strong> and can be edited, marked as SOLD, boosted (₹99), or renewed free of charge from your <Link href="/dashboard/user/ads" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>My Listings</Link> dashboard.</li>
                         </ul>

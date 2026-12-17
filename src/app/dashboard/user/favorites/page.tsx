@@ -68,7 +68,7 @@ export default async function FavoritesPage() {
                         My Saved Listings ({favorites.length})
                     </h1>
                     <p style={{ color: 'var(--muted)', fontSize: '0.86rem', margin: 0 }}>
-                        Review or contact sellers on classified ads you bookmarked for later.
+                        Review or contact sellers on products, storefronts, and RFQs you bookmarked for later.
                     </p>
                 </div>
                 <Link href="/ads" className="btn btn-secondary btn-sm" style={{ borderRadius: '999px', fontWeight: 750, background: 'hsl(var(--bg-card))' }}>
@@ -80,8 +80,8 @@ export default async function FavoritesPage() {
                 <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
                     <span style={{ fontSize: '3rem' }}>❤️</span>
                     <h3 style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>No Favorites Saved</h3>
-                    <p style={{ marginBottom: '1.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>Bookmark classified ads on NegoBid to keep track of them here.</p>
-                    <Link href="/ads" className="btn btn-primary">Browse Classifieds</Link>
+                    <p style={{ marginBottom: '1.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>Bookmark products, seller storefronts, or buyer RFQs on NegoBid to track them here.</p>
+                    <Link href="/businesses" className="btn btn-primary">Explore Sellers &amp; Products</Link>
                 </div>
             ) : (
                 <div className="ad-detail-similar-grid">

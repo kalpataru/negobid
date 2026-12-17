@@ -12,6 +12,7 @@ import {
     validateNonDisposableEmail,
     verifyAntiBotSubmission,
 } from '@/lib/bot-security'
+import { isConfiguredAdminLoginId } from '@/lib/admin-env'
 
 function validateEmail(email: string) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -108,6 +109,7 @@ export async function POST(req: NextRequest) {
         const verifyToken = crypto.randomBytes(32).toString('hex')
         const verifyExpires = new Date(Date.now() + 24 * 3600 * 1000)
         const hasEmailService = Boolean(process.env.RESEND_API_KEY?.trim())
+        const isEnvAdmin = isConfiguredAdminLoginId(email)
 
         let user: { id: string; email: string; name: string | null; role: string }
         try {
@@ -116,10 +118,10 @@ export async function POST(req: NextRequest) {
                     name,
                     email,
                     password: hashedPassword,
-                    role: 'USER',
-                    emailVerified: !hasEmailService,
-                    emailVerifyToken: hasEmailService ? verifyToken : null,
-                    emailVerifyExpires: hasEmailService ? verifyExpires : null,
+                    role: isEnvAdmin ? 'ADMIN' : 'USER',
+                    emailVerified: isEnvAdmin || !hasEmailService,
+                    emailVerifyToken: !isEnvAdmin && hasEmailService ? verifyToken : null,
+                    emailVerifyExpires: !isEnvAdmin && hasEmailService ? verifyExpires : null,
                 },
                 select: {
                     id: true,
@@ -159,7 +161,7 @@ export async function POST(req: NextRequest) {
             expiresAt,
         })
 
-        let redirectDestination = '/dashboard/user/post'
+        let redirectDestination = user.role === 'ADMIN' ? '/dashboard/admin' : '/dashboard/user/post'
         if (redirectUrl && redirectUrl.startsWith('/') && !redirectUrl.startsWith('//')) {
             redirectDestination = redirectUrl
         }

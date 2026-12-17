@@ -4,34 +4,34 @@
 ═══════════════════════════════════════════════════ */
 
 :root {
-  /* ── Brand Palette — Royal Deal Indigo + Emerald Bid + Warm Gold ── */
-  --primary: 224 82% 48%;
-  /* Royal Deal Indigo */
-  --primary-dark: 226 85% 36%;
-  --primary-light: 220 100% 96%;
+  /* ── Brand Palette — Warm Saffron + Trustworthy Royal Blue + Coral Accent ── */
+  --primary: 25 95% 53%;
+  /* Saffron orange */
+  --primary-dark: 20 90% 41%;
+  --primary-light: 30 100% 95%;
 
-  --secondary: 158 72% 38%;
-  /* Verified Emerald */
-  --accent: 160 84% 37%;
-  /* Deal Emerald Accent */
+  --secondary: 220 85% 50%;
+  /* Trustworthy blue */
+  --accent: 340 80% 55%;
+  /* Vibrant coral-pink */
 
-  --success: 152 69% 38%;
+  --success: 145 68% 38%;
   --warning: 38 92% 48%;
   --danger: 0 78% 55%;
 
-  /* ── Neutral Surface ── */
-  --bg: 215 33% 98%;
-  /* Clean crisp slate-white */
+  /* ── Clean, Bright, Eye-Friendly Light / White Surface (Default) ── */
+  --bg: 36 25% 98.5%;
+  /* Crisp warm white */
   --bg-card: 0 0% 100%;
-  --bg-surface: 215 28% 96%;
-  --bg-muted: 220 18% 95%;
+  --bg-surface: 220 20% 96.5%;
+  --bg-muted: 220 16% 95%;
 
-  --text-primary: 222 44% 11%;
-  --text-secondary: 220 22% 33%;
-  --text-muted: 220 16% 45%;
+  --text-primary: 222 45% 11%;
+  --text-secondary: 218 22% 29%;
+  --text-muted: 218 15% 44%;
 
-  --border: 218 20% 89%;
-  --border-hover: 221 75% 68%;
+  --border: 220 16% 89%;
+  --border-hover: 25 68% 72%;
 
   /* Direct color aliases for inline styles */
   --muted: hsl(var(--text-muted));
@@ -47,8 +47,8 @@
   --shadow-sm: 0 2px 8px rgba(30, 20, 0, 0.08);
   --shadow-md: 0 6px 20px rgba(30, 20, 0, 0.10);
   --shadow-lg: 0 16px 40px rgba(30, 20, 0, 0.12);
-  --glow-orange: 0 0 20px hsl(160 84% 39% / 0.24);
-  --glow-blue: 0 0 20px hsl(224 82% 48% / 0.22);
+  --glow-orange: 0 0 20px hsl(25 95% 53% / 0.25);
+  --glow-blue: 0 0 20px hsl(220 85% 50% / 0.20);
 
   /* ── Radii ── */
   --radius-xs: 4px;
@@ -63,19 +63,19 @@
   --ease-md: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --ease-bounce: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ── Layout ── */
-  --container-max: 1560px;
+  /* ── Layout (Wider Comfortable Canvas) ── */
+  --container-max: 1720px;
   --nav-h: 68px;
 }
 
 [data-theme="dark"],
 html.dark {
-  --primary: 218 90% 60%;
-  --primary-dark: 220 85% 50%;
-  --primary-light: 220 95% 88%;
+  --primary: 25 95% 53%;
+  --primary-dark: 25 90% 45%;
+  --primary-light: 30 100% 85%;
 
-  --secondary: 158 72% 48%;
-  --accent: 160 78% 46%;
+  --secondary: 215 90% 60%;
+  --accent: 340 85% 65%;
 
   --bg: 222 30% 9%;
   --bg-card: 222 25% 13%;
@@ -87,7 +87,7 @@ html.dark {
   --text-muted: 220 14% 68%;
 
   --border: 222 18% 22%;
-  --border-hover: 218 82% 60%;
+  --border-hover: 25 80% 55%;
 
   /* Direct color aliases for inline styles */
   --muted: hsl(var(--text-muted));
@@ -192,11 +192,14 @@ html {
 }
 
 body {
-  font-family: var(--font-inter), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   background: hsl(var(--bg));
   color: hsl(var(--text-primary));
-  line-height: 1.6;
+  font-size: 15.5px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   min-height: 100%;
   width: 100%;
   max-width: 100vw;
@@ -222,8 +225,8 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse at 10% 20%, hsl(224 82% 48% / 0.055) 0%, transparent 50%),
-    radial-gradient(ellipse at 90% 80%, hsl(160 84% 39% / 0.05) 0%, transparent 50%);
+    radial-gradient(ellipse at 10% 20%, hsl(25 95% 53% / 0.045) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, hsl(220 85% 50% / 0.04) 0%, transparent 50%);
   pointer-events: none;
   z-index: -1;
 }
@@ -235,9 +238,10 @@ h3,
 h4,
 h5,
 h6 {
+  font-family: var(--font-heading), var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
   color: hsl(var(--text-primary));
 }
 
@@ -267,7 +271,7 @@ a {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 clamp(1rem, 2.4vw, 2.25rem);
+  padding: 0 clamp(0.9rem, 1.8vw, 1.85rem);
 }
 
 @media (max-width: 640px) {
@@ -835,7 +839,7 @@ input::placeholder {
 }
 
 [data-theme='dark'] .sidebar-link-active {
-  color: hsl(214 95% 74%) !important;
+  color: hsl(25 95% 66%) !important;
 }
 
 .sidebar-link-active .sidebar-link-icon {
@@ -2234,7 +2238,7 @@ input::placeholder {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8, #059669);
+  background: linear-gradient(135deg, #ff6b00, #e11d48);
   box-shadow: 0 0 0 3px hsl(var(--primary) / 0.18);
 }
 

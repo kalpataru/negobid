@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react'
 
+const THEME_STORAGE_KEY = 'negobid_ui_theme'
+
 export default function ThemeToggle({ className, style }: { className?: string; style?: React.CSSProperties }) {
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
   const [mounted, setMounted] = useState(false)
@@ -17,20 +19,16 @@ export default function ThemeToggle({ className, style }: { className?: string; 
 
   useEffect(() => {
     setMounted(true)
-    const saved = localStorage.getItem('theme') as 'light' | 'dark' | null
-    if (saved) {
-      setTheme(saved)
-      applyTheme(saved)
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      setTheme('dark')
-      applyTheme('dark')
-    }
+    const saved = localStorage.getItem(THEME_STORAGE_KEY)
+    const initial: 'light' | 'dark' = saved === 'dark' ? 'dark' : 'light'
+    setTheme(initial)
+    applyTheme(initial)
   }, [])
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light'
     setTheme(next)
-    localStorage.setItem('theme', next)
+    localStorage.setItem(THEME_STORAGE_KEY, next)
     applyTheme(next)
   }
 
@@ -41,7 +39,7 @@ export default function ThemeToggle({ className, style }: { className?: string; 
       type="button"
       onClick={toggleTheme}
       className={className}
-      aria-label="Toggle Dark / Light Theme"
+      aria-label="Toggle Light / Dark Theme"
       title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
       style={{
         background: 'hsl(var(--bg-surface))',
@@ -55,7 +53,7 @@ export default function ThemeToggle({ className, style }: { className?: string; 
         justifyContent: 'center',
         color: 'hsl(var(--text-primary))',
         transition: 'transform 0.15s ease',
-        ...style
+        ...style,
       }}
     >
       {theme === 'dark' ? '☀️' : '🌙'}

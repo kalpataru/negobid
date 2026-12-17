@@ -958,18 +958,18 @@ export default async function AdsPage({
                     textDecoration: 'none',
                     border: isTabActive
                       ? tab.val === 'BUYER_REQUIREMENT'
-                        ? '1.5px solid #1d4ed8'
-                        : '1.5px solid #059669'
+                        ? '1.5px solid hsl(var(--secondary))'
+                        : '1.5px solid hsl(var(--primary))'
                       : '1px solid hsl(var(--border))',
                     background: isTabActive
                       ? tab.val === 'BUYER_REQUIREMENT'
-                        ? 'rgba(29, 78, 216, 0.12)'
-                        : 'rgba(5, 150, 105, 0.12)'
+                        ? 'hsl(220 85% 50% / 0.11)'
+                        : 'hsl(25 95% 53% / 0.12)'
                       : 'hsl(var(--bg-card))',
                     color: isTabActive
                       ? tab.val === 'BUYER_REQUIREMENT'
-                        ? '#1d4ed8'
-                        : '#047857'
+                        ? 'hsl(var(--secondary))'
+                        : '#c2410c'
                       : 'hsl(var(--text-secondary))',
                   }}
                 >

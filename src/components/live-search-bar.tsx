@@ -477,8 +477,8 @@ export default function LiveSearchBar({
         <div role="tablist" aria-label="Search Mode" className={styles.searchModeTabs}>
           {[
             { id: 'SELLER_BUSINESS' as const, label: 'Sellers & Products' },
-            { id: 'BUYER_REQUIREMENT' as const, label: 'Buyer RFQs (To Bid)' },
-            { id: 'ALL' as const, label: 'All Listings' },
+            { id: 'BUYER_REQUIREMENT' as const, label: 'Buyer RFQs' },
+            { id: 'ALL' as const, label: 'All' },
           ].map(tab => {
             const active = searchMode === tab.id
             const activeClass = active
@@ -511,7 +511,12 @@ export default function LiveSearchBar({
         >
         {/* 1. Keyword Input */}
         <div className={styles.searchBox}>
-          <span className={styles.searchIcon} aria-hidden="true">🔍</span>
+          <span className={styles.searchIcon} aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
           <input
             name="search"
             type="text"
@@ -522,10 +527,10 @@ export default function LiveSearchBar({
             }}
             placeholder={
               searchMode === 'BUYER_REQUIREMENT'
-                ? 'Search buyer requirements (corrugated boxes, bulk t-shirts, software, steel)...'
+                ? 'Search open buyer RFQs (boxes, machinery, fabric...)'
                 : searchMode === 'SELLER_BUSINESS'
-                  ? 'Search sellers, manufacturers, products, packaging, machinery, agencies...'
-                  : 'Search verified sellers, products, or open buyer RFQs...'
+                  ? 'Search products, suppliers, packaging, machinery...'
+                  : 'Search verified suppliers, products, or RFQs...'
             }
             className={styles.searchInput}
             autoComplete="off"
@@ -553,10 +558,9 @@ export default function LiveSearchBar({
             <option value="">All Categories</option>
             {categories.map(c => {
               const name = typeof c === 'string' ? c : c.name
-              const icon = typeof c === 'string' ? '' : `${c.icon} `
               return (
                 <option key={name} value={name}>
-                  {icon}{name}
+                  {name}
                 </option>
               )
             })}
@@ -573,7 +577,7 @@ export default function LiveSearchBar({
               className={styles.searchLocationSelect}
               aria-label="Select State"
             >
-              <option value="">🇮🇳 All States</option>
+              <option value="">All States</option>
               {states.map(s => (
                 <option key={s.name} value={s.name}>
                   {s.name}
@@ -629,7 +633,7 @@ export default function LiveSearchBar({
                 aria-label="Select City or Locality"
               >
                 <option value="">
-                  {selectedState ? `📍 All in ${selectedState}` : '📍 City / Locality'}
+                  {selectedState ? `All in ${selectedState}` : 'City / Area'}
                 </option>
 
                 {detectedNearbyArea && (
@@ -672,11 +676,19 @@ export default function LiveSearchBar({
             <button
               type="button"
               onClick={handleDetectLocation}
-              title="Auto-Detect My State, City & Locality"
-              aria-label="Auto-detect my city and locality"
+              title="Detect My City"
+              aria-label="Auto-detect my city"
               className={`${styles.gpsDetectBtn} ${isDetectingLocation ? styles.gpsDetectBtnActive : ''}`}
             >
-              <span>{isDetectingLocation ? '⏳' : '🎯'}</span>
+              {isDetectingLocation ? (
+                <span style={{ fontSize: '0.78rem', fontWeight: 700 }}>...</span>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  <circle cx="12" cy="12" r="7" />
+                </svg>
+              )}
             </button>
           </div>
         </div>
@@ -684,7 +696,6 @@ export default function LiveSearchBar({
         {/* 3. Search Button */}
         <button type="submit" className={`btn btn-primary btn-lg ${styles.searchBtn}`}>
           <span className={styles.searchBtnText}>Search</span>
-          <span className={styles.searchBtnIcon} aria-hidden="true">🔍</span>
         </button>
       </form>
       </div>

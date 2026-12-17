@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import AdCard from '@/components/ad-card'
-import { CATEGORIES_DATA } from '@/lib/categories-data'
+import { CATEGORIES_DATA, B2B_PRIORITY_SET } from '@/lib/categories-data'
 import { indianStates } from '@/lib/india-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
 import { BASE_URL } from '@/lib/seo'
+import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
 
 export const metadata: Metadata = {
     title: 'Live Buyer Requirements (RFQs) Open for Bidding',
@@ -50,6 +51,7 @@ export default async function BuyerRequirementsBoardPage({
     let rfqs: any[] = []
     let totalCount = 0
     try {
+        await ensureMarketplaceDemoSeed()
         const [rows, count] = await Promise.all([
             prisma.ad.findMany({
                 where: whereClause,
@@ -76,8 +78,8 @@ export default async function BuyerRequirementsBoardPage({
                     padding: 'clamp(1.4rem, 3vw, 2.2rem)',
                     borderRadius: '20px',
                     background:
-                        'linear-gradient(135deg, rgba(29, 78, 216, 0.1) 0%, hsl(var(--bg-card)) 60%, rgba(15, 118, 110, 0.08) 100%)',
-                    border: '1.5px solid rgba(37, 99, 235, 0.28)',
+                        'linear-gradient(135deg, hsl(220 85% 50% / 0.08) 0%, #ffffff 58%, hsl(25 95% 53% / 0.06) 100%)',
+                    border: '1.5px solid hsl(220 85% 50% / 0.25)',
                     marginBottom: '1.5rem',
                     display: 'flex',
                     flexWrap: 'wrap',
@@ -86,22 +88,23 @@ export default async function BuyerRequirementsBoardPage({
                     gap: '1.25rem',
                 }}
             >
-                <div style={{ maxWidth: '680px' }}>
+                <div style={{ maxWidth: '720px' }}>
                     <span
                         style={{
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '0.4rem',
-                            fontSize: '0.75rem',
+                            fontSize: '0.74rem',
                             fontWeight: 850,
-                            padding: '0.28rem 0.75rem',
+                            padding: '0.28rem 0.78rem',
                             borderRadius: '999px',
-                            background: 'rgba(37, 99, 235, 0.14)',
-                            color: '#1d4ed8',
+                            background: 'hsl(220 85% 50% / 0.12)',
+                            color: 'hsl(var(--secondary))',
+                            letterSpacing: '0.03em',
                             marginBottom: '0.6rem',
                         }}
                     >
-                        🎯 Reverse Bidding Board · Zero Spam Leads
+                        LIVE PROCUREMENT BOARD · MASKED BUYER PRIVACY
                     </span>
                     <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', fontWeight: 900, margin: '0 0 0.45rem' }}>
                         Live Buyer Requirements &amp; Procurement RFQs

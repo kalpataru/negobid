@@ -40,6 +40,7 @@ import AdCard from '@/components/ad-card'
 import RfqBiddingWorkspace from '@/components/rfq-bidding-workspace'
 import BusinessStorefrontPanel from '@/components/business-storefront-panel'
 import { formatBudgetRange, formatDealMoney } from '@/lib/negobid-meta'
+import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
 import { cache } from 'react'
 
 const AUTOMATED_CRAWLER_UA_REGEX =
@@ -50,12 +51,21 @@ export const dynamic = 'force-dynamic'
 const getAd = cache(async (id: string) => {
     for (let attempt = 0; attempt < 2; attempt++) {
         try {
-            const ad = await prisma.ad.findFirst({
+            let ad = await prisma.ad.findFirst({
                 where: {
                     OR: [{ id }, { slug: id }],
                 },
                 include: { user: true },
             })
+            if (!ad) {
+                await ensureMarketplaceDemoSeed()
+                ad = await prisma.ad.findFirst({
+                    where: {
+                        OR: [{ id }, { slug: id }],
+                    },
+                    include: { user: true },
+                })
+            }
             return { ad, isDbError: false }
         } catch (e) {
             console.error(`Error in getAd (attempt ${attempt + 1}):`, e)

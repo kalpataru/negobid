@@ -964,17 +964,61 @@ export const HOT_BROWSE_TOPICS: HotBrowseTopic[] = [
 
 export const SIDEBAR_CATEGORY_LABELS: Record<string, string> = {
     'Packaging, Printing & Branding': 'Packaging & Printing',
-    'Industrial, Machinery & Raw Materials': 'Industrial & Machinery',
+    'Industrial, Machinery & Raw Materials': 'Industrial & Raw Materials',
     'Wholesale, Apparel & FMCG': 'Wholesale, Apparel & FMCG',
-    'B2B Services, IT & Agencies': 'B2B Services & IT Agencies',
-    Business: 'Commercial & Franchises',
+    'B2B Services, IT & Agencies': 'IT, Software & B2B Agencies',
+    'Construction Materials & Tools': 'Construction & Steel',
+    'Solar & Energy Equipment': 'Solar & Clean Energy',
+    'Commercial Equipment': 'Commercial & Hotel Gear',
+    'Industrial & Heavy Machinery': 'Heavy Machinery & CNC',
+    'Medical & Healthcare Equipment': 'Medical & Lab Supplies',
+    'Agriculture & Farming': 'Agro & Food Processing',
+    'Commercial & Office Furniture': 'Office & Commercial Setup',
+    'Computers, Laptops & Peripherals': 'Enterprise IT & Hardware',
+    'Security, Surveillance & CCTV': 'Security & Access Control',
+    'Packers, Movers & Transport': 'Freight, Cargo & Logistics',
+    Business: 'Distributorship & Franchises',
 }
+
+/**
+ * Curated B2B & Commercial Sourcing categories shown in NegoBid's primary
+ * Industry Grid, Left Sourcing Sidebar, and Search Category Picker.
+ * Excludes consumer classified categories (Matrimony, Pets, Kids, Bikes, etc.).
+ */
+export const B2B_PRIORITY_CATEGORIES: string[] = [
+    'Packaging, Printing & Branding',
+    'Industrial, Machinery & Raw Materials',
+    'Wholesale, Apparel & FMCG',
+    'B2B Services, IT & Agencies',
+    'Construction Materials & Tools',
+    'Solar & Energy Equipment',
+    'Commercial Equipment',
+    'Industrial & Heavy Machinery',
+    'Agriculture & Farming',
+    'Food, Catering & Produce',
+    'Medical & Healthcare Equipment',
+    'Commercial & Office Furniture',
+    'Computers, Laptops & Peripherals',
+    'Security, Surveillance & CCTV',
+    'Automobile Spare Parts & Accessories',
+    'Commercial Vehicles, Autos & Tractors',
+    'Packers, Movers & Transport',
+    'Electronics',
+    'Business',
+    'Services',
+]
+
+export const B2B_PRIORITY_SET = new Set(
+    B2B_PRIORITY_CATEGORIES.map(n => n.toLowerCase())
+)
 
 export const PINNED_HOT_CATEGORIES = new Set([
     'packaging, printing & branding',
     'industrial, machinery & raw materials',
     'wholesale, apparel & fmcg',
     'b2b services, it & agencies',
+    'construction materials & tools',
+    'solar & energy equipment',
 ])
 
 export interface RankedSidebarCategory {
@@ -997,11 +1041,15 @@ export function rankCategoriesByAdsAndDemand(
     countByLowerName: Map<string, number>
 ): RankedSidebarCategory[] {
     const demandPriority = new Map<string, number>()
-    CATEGORIES_DATA.forEach((c, idx) => {
-        demandPriority.set(c.name.trim().toLowerCase(), idx)
+    B2B_PRIORITY_CATEGORIES.forEach((name, idx) => {
+        demandPriority.set(name.trim().toLowerCase(), idx)
     })
-    // Boost Business right behind Mobiles so Shops/Restaurants/Franchises surface prominently
-    demandPriority.set('business', 5)
+    CATEGORIES_DATA.forEach((c, idx) => {
+        const key = c.name.trim().toLowerCase()
+        if (!demandPriority.has(key)) {
+            demandPriority.set(key, 100 + idx)
+        }
+    })
 
     const uniqueNames = Array.from(
         new Set([

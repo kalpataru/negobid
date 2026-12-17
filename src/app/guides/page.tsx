@@ -5,9 +5,9 @@ import { BASE_URL, getBreadcrumbSchema, getItemListSchema } from '@/lib/seo'
 import AdPlacement from '@/components/ad-placement'
 
 export const metadata: Metadata = {
-  title: 'Indian Buyer Safety & Pre-Owned Inspection Guides',
+  title: 'B2B Procurement, Supplier Verification & RFQ Negotiation Guides',
   description:
-    'In-depth Indian buyer checklists and safety guides: verify Parivahan used-car RC & challans, check CEIR smartphone IMEIs, avoid UPI QR advance-payment scams, and verify rental flats.',
+    'Actionable Indian & global B2B procurement playbooks: verify supplier GSTIN & MCA filings, write high-response Buyer RFQs, evaluate samples & MOQs, and structure safe commercial payment terms.',
   robots: {
     index: true,
     follow: true,
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     canonical: `${BASE_URL}/guides`,
   },
   openGraph: {
-    title: 'Indian Buyer Safety & Pre-Owned Inspection Guides | NegoBid',
+    title: 'B2B Procurement, Supplier Verification & RFQ Guides | NegoBid',
     description:
-      'Step-by-step checklists for buying used cars, bikes, smartphones, laptops, and renting flats safely across India.',
+      'Step-by-step checklists for verifying Indian suppliers, comparing RFQ quotes, approving pilot samples, and closing zero-brokerage commercial deals.',
     url: `${BASE_URL}/guides`,
     type: 'website',
     siteName: 'NegoBid',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 const guidesBreadcrumbSchema = getBreadcrumbSchema([
   { name: 'Home', item: `${BASE_URL}/` },
-  { name: 'Buyer Safety & Inspection Guides', item: `${BASE_URL}/guides` },
+  { name: 'Procurement & Deal Guides', item: `${BASE_URL}/guides` },
 ])
 
 const guidesListSchema = getItemListSchema(
@@ -83,7 +83,7 @@ export default function BuyerGuidesIndexPage() {
             }}
           >
             <span>📘</span>
-            <span>NegoBid Trust &amp; Consumer Education Hub</span>
+            <span>NegoBid Procurement &amp; Supplier Playbooks</span>
           </div>
 
           <h1
@@ -95,24 +95,24 @@ export default function BuyerGuidesIndexPage() {
               marginBottom: '0.9rem',
             }}
           >
-            Indian Buyer Safety &amp; <span style={{ color: 'hsl(var(--primary))' }}>Inspection Guides</span>
+            B2B Sourcing, RFQ Bidding &amp; <span style={{ color: 'hsl(var(--primary))' }}>Deal Verification Guides</span>
           </h1>
 
           <p
             style={{
               color: 'hsl(var(--text-secondary))',
               fontSize: '1rem',
-              maxWidth: '720px',
+              maxWidth: '760px',
               margin: '0 auto',
               lineHeight: 1.65,
             }}
           >
-            Practical, India-specific field checklists to help you verify government records (Parivahan RC, DoT Sanchar Saathi CEIR, electricity bills, MCA data), inspect pre-owned items in person, and avoid UPI/advance-payment scams.
+            Field-tested checklists for procurement managers, manufacturers, wholesalers, and exporters—covering 15-digit GSTIN &amp; MCA verification, structured RFQ specification writing, pilot sample sign-off, and milestone-linked commercial payment terms.
           </p>
         </div>
       </section>
 
-      <div className="container" style={{ maxWidth: '1080px', padding: '2.75rem 1rem 4.5rem' }}>
+      <div className="container" style={{ maxWidth: '1360px', padding: '2.75rem 1rem 4.5rem' }}>
         <div
           style={{
             display: 'grid',
@@ -247,27 +247,27 @@ export default function BuyerGuidesIndexPage() {
           }}
         >
           <h2 style={{ fontSize: '1.25rem', fontWeight: 850, margin: '0 0 0.6rem 0' }}>
-            🛡️ Our Editorial &amp; Marketplace Safety Standards
+            Commercial Due Diligence &amp; Trade Verification Standards
           </h2>
           <p
             style={{
-              fontSize: '0.9rem',
+              fontSize: '0.92rem',
               color: 'hsl(var(--text-secondary))',
               lineHeight: 1.7,
               margin: '0 0 1.15rem 0',
             }}
           >
-            Every guide in the NegoBid Consumer Education Hub is written specifically for Indian regulatory systems—covering Parivahan RTO documentation, Department of Telecommunications CEIR mobile verification, NPCI UPI payment safety, and state Leave &amp; Licence tenancy norms. Whenever you buy or sell locally, inspect the item in person at a safe public venue and complete payment only after verifying documents.
+            Every playbook in the NegoBid Procurement Hub is tailored for Indian and cross-border B2B commerce—covering official GST Portal taxpayer status checks, MCA corporate registration lookup, pre-production sample approval, mill test certificates (MTC), and staged payment milestones. Always verify GST billing credentials and physical samples before releasing bulk advance payments.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <Link href="/businesses" className="btn btn-primary btn-sm" style={{ fontWeight: 800 }}>
-              🔍 Browse Verified Sellers &amp; Products
+              Browse Verified Suppliers &amp; Products
             </Link>
             <Link href="/safety" className="btn btn-secondary btn-sm" style={{ fontWeight: 750 }}>
-              🛡️ Marketplace Safety Policy
+              Trade Safety Policy
             </Link>
             <Link href="/report-abuse" className="btn btn-secondary btn-sm" style={{ fontWeight: 750 }}>
-              🚩 Report Suspicious Activity
+              Report Suspicious Activity
             </Link>
           </div>
         </section>

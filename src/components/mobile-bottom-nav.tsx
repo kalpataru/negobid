@@ -4,13 +4,50 @@ import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useState, useEffect, Suspense } from 'react'
 
+function NavSvgIcon({ name }: { name: 'home' | 'sellers' | 'plus' | 'rfqs' | 'deals' }) {
+  switch (name) {
+    case 'home':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+        </svg>
+      )
+    case 'sellers':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M7 8h4M7 12h4M7 16h2M15 8h2M15 12h2" />
+        </svg>
+      )
+    case 'plus':
+      return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      )
+    case 'rfqs':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+      )
+    case 'deals':
+      return (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+      )
+  }
+}
+
 function MobileBottomNavContent() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [unreadCount, setUnreadCount] = useState(0)
 
-  // When inside an active 1-on-1 chat conversation on mobile, hide the bottom navigation bar
-  // so the message input and send button sit at the bottom without any obstruction
   const isChatActive = pathname?.startsWith('/dashboard/messages') && !!searchParams?.get('id')
 
   useEffect(() => {
@@ -27,12 +64,18 @@ function MobileBottomNavContent() {
     return null
   }
 
-  const navItems = [
-    { href: '/', label: 'Home', icon: '🏠' },
-    { href: '/businesses', label: 'Sellers', icon: '🏢' },
-    { href: '/dashboard/user/post', label: 'Post', icon: '➕', isCta: true },
-    { href: '/requirements', label: 'RFQs', icon: '🎯' },
-    { href: '/dashboard/messages', label: 'Deals', icon: '💬', badge: unreadCount },
+  const navItems: Array<{
+    href: string
+    label: string
+    icon: 'home' | 'sellers' | 'plus' | 'rfqs' | 'deals'
+    isCta?: boolean
+    badge?: number
+  }> = [
+    { href: '/', label: 'Home', icon: 'home' },
+    { href: '/businesses', label: 'Sellers', icon: 'sellers' },
+    { href: '/post-free-ad', label: 'Post', icon: 'plus', isCta: true },
+    { href: '/requirements', label: 'RFQs', icon: 'rfqs' },
+    { href: '/dashboard/messages', label: 'Deals', icon: 'deals', badge: unreadCount },
   ]
 
   return (
@@ -44,51 +87,45 @@ function MobileBottomNavContent() {
         left: 0,
         right: 0,
         zIndex: 90,
-        background: 'hsl(var(--bg-card) / 0.95)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        background: 'hsl(var(--bg-card) / 0.96)',
+        backdropFilter: 'blur(18px)',
+        WebkitBackdropFilter: 'blur(18px)',
         borderTop: '1px solid hsl(var(--border))',
-        boxShadow: '0 -4px 20px rgba(0, 0, 0, 0.08)',
+        boxShadow: '0 -4px 20px rgba(15, 23, 42, 0.08)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-around',
-        padding: '0.4rem 0.5rem max(0.4rem, env(safe-area-inset-bottom))',
-        height: '62px'
+        padding: '0.35rem 0.5rem max(0.35rem, env(safe-area-inset-bottom))',
+        height: '62px',
       }}
       className="show-only-on-mobile"
     >
-      {navItems.map((item) => {
-        const isActive =
-          item.href === '/dashboard'
-            ? pathname?.startsWith('/dashboard') &&
-              !pathname.startsWith('/dashboard/user/post') &&
-              !pathname.startsWith('/dashboard/messages')
-            : pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))
+      {navItems.map(item => {
+        const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href))
 
         if (item.isCta) {
           return (
             <Link
               key={item.href}
               href={item.href}
-              rel={item.href.startsWith('/dashboard') ? 'nofollow' : undefined}
+              aria-label="Post Buyer RFQ or List Seller Product"
               style={{
                 display: 'flex',
-                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 textDecoration: 'none',
-                color: 'white',
-                background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
-                width: '46px',
-                height: '46px',
-                borderRadius: '50%',
-                boxShadow: '0 4px 14px hsl(25 95% 53% / 0.4)',
-                transform: 'translateY(-8px)',
-                transition: 'transform 0.15s ease'
+                color: '#ffffff',
+                background: 'linear-gradient(135deg, #FF6B00 0%, #EA580C 55%, #E11D48 100%)',
+                width: '44px',
+                height: '44px',
+                borderRadius: '14px',
+                boxShadow: '0 6px 16px rgba(255, 107, 0, 0.36)',
+                transform: 'translateY(-4px)',
+                transition: 'transform 0.15s ease',
               }}
               title={item.label}
             >
-              <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>{item.icon}</span>
+              <NavSvgIcon name="plus" />
             </Link>
           )
         }
@@ -106,32 +143,32 @@ function MobileBottomNavContent() {
               justifyContent: 'center',
               textDecoration: 'none',
               color: isActive ? 'hsl(var(--primary))' : 'hsl(var(--text-muted))',
-              fontSize: '0.7rem',
+              fontSize: '0.69rem',
               fontWeight: isActive ? 800 : 600,
-              gap: '2px',
-              padding: '0.2rem 0.6rem',
+              gap: '3px',
+              padding: '0.2rem 0.55rem',
               borderRadius: '8px',
-              transition: 'color 0.15s ease'
+              transition: 'color 0.15s ease',
             }}
           >
-            <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>{item.icon}</span>
+            <NavSvgIcon name={item.icon} />
             <span>{item.label}</span>
             {item.badge && item.badge > 0 ? (
               <span
                 style={{
                   position: 'absolute',
-                  top: '0px',
-                  right: '6px',
+                  top: '-1px',
+                  right: '4px',
                   background: 'hsl(var(--danger))',
                   color: 'white',
-                  fontSize: '0.62rem',
+                  fontSize: '0.6rem',
                   fontWeight: 900,
                   width: '16px',
                   height: '16px',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'center'
+                  justifyContent: 'center',
                 }}
               >
                 {item.badge}

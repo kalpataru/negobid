@@ -2,11 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import AdCard from '@/components/ad-card'
-import { CATEGORIES_DATA } from '@/lib/categories-data'
+import { CATEGORIES_DATA, B2B_PRIORITY_SET } from '@/lib/categories-data'
 import { indianStates } from '@/lib/india-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
 import { BUSINESS_TYPES, getBusinessTypeLabel, maskGstinForPublic } from '@/lib/negobid-meta'
 import { BASE_URL, getCanonicalSellerHandle } from '@/lib/seo'
+import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
 
 export const metadata: Metadata = {
     title: 'Search Verified Sellers, Businesses & Product Catalogs',
@@ -67,6 +68,7 @@ export default async function VerifiedBusinessesDirectoryPage({
     let businesses: any[] = []
     let totalCount = 0
     try {
+        await ensureMarketplaceDemoSeed()
         const [rows, count] = await Promise.all([
             prisma.ad.findMany({
                 where: whereClause,
@@ -278,9 +280,9 @@ export default async function VerifiedBusinessesDirectoryPage({
                         style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '10px', border: '1px solid hsl(var(--border))' }}
                     >
                         <option value="">All Categories</option>
-                        {CATEGORIES_DATA.map(c => (
+                        {CATEGORIES_DATA.filter(c => B2B_PRIORITY_SET.has(c.name.toLowerCase())).map(c => (
                             <option key={c.name} value={c.name}>
-                                {c.icon} {c.name}
+                                {c.name}
                             </option>
                         ))}
                     </select>

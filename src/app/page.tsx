@@ -14,11 +14,14 @@ import AdCard from '@/components/ad-card'
 import HomeFeaturedListings from '@/components/home-featured-listings'
 import {
   CATEGORIES_DATA,
+  B2B_PRIORITY_CATEGORIES,
+  B2B_PRIORITY_SET,
   PUBLIC_AD_COUNT_THRESHOLD,
   rankCategoriesByAdsAndDemand,
 } from '@/lib/categories-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
 import { BUYER_GUIDES } from '@/lib/buyer-guides-data'
+import { ensureMarketplaceDemoSeed, STATIC_FALLBACK_ADS } from '@/lib/demo-marketplace-seed'
 
 const CATEGORIES = CATEGORIES_DATA
 
@@ -172,8 +175,9 @@ export default async function Home() {
   let cityCounts: { city: string; count: number }[] = []
 
   try {
+    await ensureMarketplaceDemoSeed()
     const cachedData = await getOrSetCache<HomeFeedCachePayload>(
-      'home:feed-v11',
+      'home:feed-v15',
       60,
       async () => {
         let lastErr: unknown = null
@@ -293,6 +297,11 @@ export default async function Home() {
     }
   }
 
+  if (featuredAds.length === 0) {
+    featuredAds = STATIC_FALLBACK_ADS
+    totalAds = STATIC_FALLBACK_ADS.length
+  }
+
   const countMap = new Map<string, number>()
   for (const item of categoryCounts) {
     if (item.category) {
@@ -300,11 +309,11 @@ export default async function Home() {
     }
   }
 
-  // Order categories by active ad counts first + flagship Indian categories (Real Estate, Cars/Vehicles, Jobs) at top
+  // Strictly showcase authentic B2B & commercial verticals on the homepage
   const sortedCategories = rankCategoriesByAdsAndDemand(
-    CATEGORIES_DATA.map(c => c.name),
+    B2B_PRIORITY_CATEGORIES,
     countMap
-  )
+  ).filter(c => B2B_PRIORITY_SET.has(c.name.toLowerCase()))
 
   const stateCountMap = new Map<string, number>()
   for (const item of stateCounts) {
@@ -409,19 +418,27 @@ export default async function Home() {
           <div className={styles.heroInner}>
             <div className={`${styles.heroPill} animate-slide-up`}>
               <span className={styles.heroLiveDot} aria-hidden />
-              <span>🇮🇳 NegoBid · Verified Seller Storefronts &amp; Buyer RFQ Bidding</span>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true" style={{ borderRadius: '2px', flexShrink: 0, boxShadow: '0 0 0 1px rgba(15,23,42,0.12)' }}>
+                <rect width="15" height="3.67" fill="#FF9933" />
+                <rect y="3.67" width="15" height="3.67" fill="#FFFFFF" />
+                <rect y="7.33" width="15" height="3.67" fill="#138808" />
+                <circle cx="7.5" cy="5.5" r="1.25" stroke="#1E3A8A" strokeWidth="0.8" />
+              </svg>
+              <span>India&apos;s Verified B2B Supplier Catalog &amp; Buyer RFQ Marketplace</span>
             </div>
             <h1 className={`${styles.heroTitle} animate-slide-up`}>
-              List Businesses &amp; Products.{' '}
-              <span className="text-gradient">Source, Bid &amp; Negotiate.</span>
+              Find Verified Suppliers.{' '}
+              <span className="text-gradient">Invite Bids &amp; Close Deals.</span>
             </h1>
             <p className={`${styles.heroSub} animate-slide-up`}>
-              Verified sellers showcase company details, GSTIN &amp; negotiable product catalogs—and bid on live buyer RFQs. Buyers search suppliers directly or post requirements with masked phone privacy.
+              Manufacturers, wholesalers, and agencies publish GST-verified product catalogs and bid on live procurement requirements—while buyers compare structured quotes without spam calls.
             </p>
 
             {/* Live Search Bar — Positioned high above the fold with clean pill geometry */}
             <div className={styles.filterFormContainer}>
-              <LiveSearchBar />
+              <LiveSearchBar
+                categories={CATEGORIES_DATA.filter(c => B2B_PRIORITY_SET.has(c.name.toLowerCase()))}
+              />
 
               <div className={styles.quickChipsBar}>
                 <Link
@@ -455,22 +472,22 @@ export default async function Home() {
 
             <div className={styles.trustStrip}>
               <span className={styles.trustItem}>
-                <strong>🔒 Masked Phone</strong> Buyer RFQs
+                <strong>Masked-Phone</strong> Buyer RFQs
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>✅ GST Verified</strong> Seller Catalogs
+                <strong>GST-Verified</strong> Supplier Storefronts
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>🤝 0% Commission</strong> Direct Deals
+                <strong>0% Brokerage</strong> Direct Settlement
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 1A. Compact Two-Way Action Strip (Sits Cleanly Below Hero Without Bloating Top Panel) ── */}
+      {/* ── 1A. Compact Two-Way Action Strip ── */}
       <section style={{ padding: '1.35rem 0 0.25rem' }}>
         <div className="container">
           <div
@@ -484,7 +501,7 @@ export default async function Home() {
               href="/dashboard/user/post?type=SELLER_BUSINESS"
               className="card"
               style={{
-                padding: '1.05rem 1.35rem',
+                padding: '1.1rem 1.35rem',
                 borderRadius: '16px',
                 borderLeft: '4px solid hsl(var(--primary))',
                 textDecoration: 'none',
@@ -495,20 +512,20 @@ export default async function Home() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: '#c2410c', letterSpacing: '0.04em', marginBottom: '0.2rem' }}>
-                  FOR BUSINESS OWNERS &amp; SELLERS
+                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: '#c2410c', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
+                  FOR MANUFACTURERS, WHOLESALERS &amp; AGENCIES
                 </div>
                 <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                  List Business &amp; Product Catalog + Bid on Live RFQs
+                  Publish Your Product Catalog &amp; Quote Live RFQs
                 </div>
-                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.15rem' }}>
-                  Showcase GSTIN, MOQ &amp; products; receive inquiries, sample requests &amp; counter-offers.
+                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.18rem' }}>
+                  Display your GSTIN, MOQ, and dispatch lead times; receive direct inquiries and counter-offers.
                 </div>
               </div>
               <span
                 style={{
                   flexShrink: 0,
-                  padding: '0.45rem 0.9rem',
+                  padding: '0.45rem 0.92rem',
                   borderRadius: '999px',
                   background: 'hsl(var(--primary) / 0.11)',
                   color: '#c2410c',
@@ -524,7 +541,7 @@ export default async function Home() {
               href="/dashboard/user/post?type=BUYER_REQUIREMENT"
               className="card"
               style={{
-                padding: '1.05rem 1.35rem',
+                padding: '1.1rem 1.35rem',
                 borderRadius: '16px',
                 borderLeft: '4px solid hsl(var(--secondary))',
                 textDecoration: 'none',
@@ -535,20 +552,20 @@ export default async function Home() {
               }}
             >
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: 'hsl(var(--secondary))', letterSpacing: '0.04em', marginBottom: '0.2rem' }}>
-                  FOR BUYERS &amp; PROCUREMENT
+                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: 'hsl(var(--secondary))', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
+                  FOR PROCUREMENT &amp; BUSINESS BUYERS
                 </div>
                 <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                  Post Buyer Requirement (RFQ) &amp; Compare Supplier Bids
+                  Post a Sourcing Requirement &amp; Compare Bids
                 </div>
-                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.15rem' }}>
-                  Zero spam calls with masked phone privacy until you shortlist or award a supplier.
+                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.18rem' }}>
+                  Your phone number stays hidden until you shortlist a supplier quote that meets your budget.
                 </div>
               </div>
               <span
                 style={{
                   flexShrink: 0,
-                  padding: '0.45rem 0.9rem',
+                  padding: '0.45rem 0.92rem',
                   borderRadius: '999px',
                   background: 'hsl(220 85% 50% / 0.1)',
                   color: 'hsl(var(--secondary))',
@@ -568,18 +585,18 @@ export default async function Home() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow} style={{ color: '#1d4ed8' }}>🎯 Engine 01 · Reverse Bidding</span>
-              <h2 className={styles.sectionTitle}>Live Buyer Requirements Open for Bids</h2>
+              <span className={styles.sectionEyebrow} style={{ color: 'hsl(var(--secondary))' }}>LIVE PROCUREMENT BOARD</span>
+              <h2 className={styles.sectionTitle}>Open Buyer Requirements Accepting Bids</h2>
               <p className={styles.sectionSub}>
-                Verified procurement requirements where sellers compete with structured price, MOQ &amp; delivery quotes
+                Active commercial purchase requirements where verified suppliers submit unit rates, MOQ, and delivery timelines
               </p>
             </div>
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className="btn btn-primary btn-sm" style={{ borderRadius: '999px', fontWeight: 800 }}>
                 + Post Requirement
               </Link>
               <Link href="/requirements" className={styles.sectionActionLink}>
-                All Buyer RFQs &rarr;
+                View All RFQs &rarr;
               </Link>
             </div>
           </div>
@@ -625,14 +642,14 @@ export default async function Home() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow}>✦ Sourcing &amp; Industry Verticals</span>
-              <h2 className={styles.sectionTitle}>Explore Sellers &amp; RFQs by Industry</h2>
+              <span className={styles.sectionEyebrow}>COMMERCIAL SECTORS</span>
+              <h2 className={styles.sectionTitle}>Browse Suppliers &amp; RFQs by Industry</h2>
               <p className={styles.sectionSub}>
-                Find verified manufacturers, wholesalers, agencies, and active buyer requirements across {CATEGORIES_DATA.length} commercial categories
+                Direct factory, wholesale, and agency sourcing across {sortedCategories.length} core commercial &amp; industrial verticals
               </p>
             </div>
-            <Link href="/ads" className={styles.sectionActionLink}>
-              All Categories &rarr;
+            <Link href="/businesses" className={styles.sectionActionLink}>
+              Supplier Directory &rarr;
             </Link>
           </div>
 
@@ -643,22 +660,25 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 3. Latest & Featured Listings (Promoted Directly Below Categories for Immediate Buyer Engagement) ── */}
+      {/* ── 3. Latest & Featured Supplier Catalogs & Active Deals ── */}
       <section className={styles.featuredSection}>
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow}>🏢 Engine 02 · Interactive Storefronts &amp; Active Deals</span>
-              <h2 className={styles.sectionTitle}>Verified Businesses &amp; Active Listings</h2>
-              <p className={styles.sectionSub}>Explore manufacturers, wholesalers, exporters, agencies &amp; buyer RFQs across India</p>
+              <span className={styles.sectionEyebrow}>VERIFIED SUPPLIER CATALOGS</span>
+              <h2 className={styles.sectionTitle}>Featured Products, Manufacturers &amp; Active RFQs</h2>
+              <p className={styles.sectionSub}>Compare verified business offerings, request trial samples, or negotiate bulk pricing directly</p>
             </div>
             <Link href="/businesses" className={styles.sectionActionLink}>
-              Business Directory &rarr;
+              All Suppliers &amp; Products &rarr;
             </Link>
           </div>
 
           <HomeFeaturedListings
-            ads={featuredAds}
+            ads={[
+              ...featuredAds.filter(a => a.listingType !== 'BUYER_REQUIREMENT'),
+              ...featuredAds.filter(a => a.listingType === 'BUYER_REQUIREMENT'),
+            ]}
             categories={sortedCategories}
             totalAds={totalAds}
           />
@@ -676,14 +696,14 @@ export default async function Home() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow}>🗺️ Regional Industrial &amp; Sourcing Hubs</span>
-              <h2 className={styles.sectionTitle}>Find Sellers &amp; Buyer RFQs by State &amp; City</h2>
+              <span className={styles.sectionEyebrow}>REGIONAL TRADE CORRIDORS</span>
+              <h2 className={styles.sectionTitle}>Source by Industrial State &amp; Commercial City</h2>
               <p className={styles.sectionSub}>
-                Connect with suppliers and procurement buyers across all 36 Indian States &amp; UTs and {sortedMajorCities.length} commercial city hubs
+                Filter manufacturers, distributors, and procurement RFQs across all 36 States &amp; UTs and {sortedMajorCities.length} major industrial hubs
               </p>
             </div>
             <Link href="/businesses" className={styles.sectionActionLink}>
-              All India Sellers &rarr;
+              Pan-India Directory &rarr;
             </Link>
           </div>
 
@@ -711,16 +731,16 @@ export default async function Home() {
           <div className={styles.howShowcaseShell}>
             <div className={styles.howTopRow}>
               <div className={styles.howHeaderCopy}>
-                <span className={styles.sectionEyebrow}>⚡ Two-Way Seller Catalogs · Buyer Bidding · Live Counter-Offers</span>
-                <h2 className={styles.sectionTitle}>How NegoBid Works for Sellers &amp; Buyers</h2>
+                <span className={styles.sectionEyebrow}>TRANSPARENT B2B DEAL WORKFLOW</span>
+                <h2 className={styles.sectionTitle}>How NegoBid Replaces Noisy Lead Portals</h2>
                 <p className={styles.sectionSub}>
-                  Built to replace spam buy-leads and static brochures with verified seller product storefronts, competitive RFQ bidding, and structured deal negotiation
+                  Instead of selling one buyer&apos;s phone number to ten cold-callers, NegoBid structures every inquiry, quote, and counter-offer around real commercial specs
                 </p>
               </div>
               <div className={styles.howHeaderActions}>
-                <span className={styles.howGuaranteePill}>🔒 Masked Phone Privacy</span>
+                <span className={styles.howGuaranteePill}>Masked Phone Privacy</span>
                 <Link href="/post-free-ad" className={styles.howPostBtn}>
-                  <span>+ List Business or Post RFQ</span>
+                  <span>Get Started Free</span>
                   <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
@@ -820,18 +840,18 @@ export default async function Home() {
           <div className={styles.ctaCard}>
             <div className={styles.ctaInner}>
               <div className={styles.ctaText}>
-                <span className={styles.ctaBadge}>🤝 NegoBid Two-Way Deal Network</span>
-                <h2 className={styles.ctaTitle}>Ready to list your business products or get seller bids?</h2>
+                <span className={styles.ctaBadge}>Zero Brokerage · Direct B2B Settlement</span>
+                <h2 className={styles.ctaTitle}>Grow your supplier catalog or source your next bulk order</h2>
                 <p className={styles.ctaSub}>
-                  Join Indian &amp; global manufacturers, wholesalers, agencies, and procurement buyers closing deals with zero middleman brokerage.
+                  Launch a free GST-badged storefront with 25 complimentary RFQ Bid Credits, or post a buyer requirement in under two minutes.
                 </p>
               </div>
               <div className={styles.ctaActions}>
                 <Link href="/dashboard/user/post?type=SELLER_BUSINESS" className={`btn btn-xl ${styles.ctaBtn}`}>
-                  🏢 List Business &amp; Products
+                  List Business &amp; Products
                 </Link>
                 <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className={`btn btn-lg ${styles.ctaSecondaryBtn}`}>
-                  🎯 Post Requirement for Bids
+                  Post Buyer Requirement
                 </Link>
               </div>
             </div>

@@ -4,8 +4,9 @@ import { FAQ_DATA } from '@/lib/faq-data'
 import { getFaqSchema, getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: 'FAQ – Frequently Asked Questions',
-    description: 'Find fast answers to FAQs on NegoBid. Learn how to post free ads, contact sellers safely, manage listings, and buy used items across India.',
+    title: 'FAQ – Seller Storefronts, Buyer RFQs & Deal Negotiation Help',
+    description:
+        'Clear answers on using NegoBid: how to list your business & product catalog, post masked-phone Buyer Requirements (RFQs), compare supplier bids, use Bid Credits, and close 0% commission B2B deals.',
     robots: {
         index: true,
         follow: true,

@@ -11,13 +11,13 @@
 /* ── 1. Unified Warm-Pearl Light Hero & Midnight Aurora Dark Hero ── */
 .hero {
   position: relative;
-  padding: 1.95rem 0 1.75rem;
+  padding: 2.15rem 0 1.95rem;
   overflow: visible;
   background:
     linear-gradient(180deg,
       #ffffff 0%,
-      #fff8f3 54%,
-      #f8fafc 100%);
+      #fff8f2 52%,
+      #f6f9fe 100%);
   border-bottom: 1px solid hsl(var(--border));
 }
 
@@ -103,7 +103,7 @@
 }
 
 .heroTitle {
-  font-size: clamp(1.9rem, 3.45vw, 2.95rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.7rem);
   font-weight: 900;
   line-height: 1.14;
   color: hsl(var(--text-primary));
@@ -137,18 +137,20 @@
 
 .searchModeTabs {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 0.22rem;
   padding: 0.24rem;
   border-radius: 999px;
   background: #ffffff;
-  border: 1px solid hsl(var(--border-strong));
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  max-width: 100%;
 }
 
 :global([data-theme='dark']) .searchModeTabs {
-  background: rgba(15, 23, 42, 0.62);
+  background: rgba(15, 23, 42, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: none;
 }
@@ -156,13 +158,21 @@
 .searchModeTab {
   border: none;
   cursor: pointer;
-  padding: 0.36rem 0.92rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 999px;
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   font-weight: 800;
+  white-space: nowrap;
   transition: all 0.15s ease;
   background: transparent;
   color: hsl(var(--text-secondary));
+}
+
+@media (max-width: 480px) {
+  .searchModeTab {
+    padding: 0.36rem 0.68rem;
+    font-size: 0.73rem;
+  }
 }
 
 :global([data-theme='dark']) .searchModeTab {
@@ -295,18 +305,21 @@
   min-width: 0;
   height: 48px;
   border: none !important;
-  background: transparent !important;
+  background-color: transparent !important;
   font-size: 0.85rem !important;
   font-weight: 650 !important;
+  line-height: 1.25 !important;
   outline: none !important;
   box-shadow: none !important;
-  padding: 0 0.6rem !important;
+  padding: 0 1.85rem 0 0.65rem !important;
   cursor: pointer;
   color: hsl(var(--text-primary)) !important;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .searchWrap input.searchCustomAreaInput {
+  padding: 0 0.65rem !important;
   cursor: text;
 }
 
@@ -416,10 +429,14 @@
   .searchWrap {
     flex-direction: column;
     border-radius: 18px;
-    padding: 0.72rem;
+    padding: 0.75rem;
     gap: 0.5rem;
     background: hsl(var(--bg-card));
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+    box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12), 0 0 0 1px hsl(var(--border));
+  }
+
+  :global([data-theme='dark']) .searchWrap {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
   }
 
   .searchBox {
@@ -458,12 +475,17 @@
   .searchWrap select.searchCitySelect,
   .searchWrap input.searchCustomAreaInput {
     width: 100%;
-    height: 41px;
-    background: hsl(var(--bg-surface)) !important;
+    height: 42px;
+    background-color: hsl(var(--bg-surface)) !important;
     border: 1px solid hsl(var(--border)) !important;
     border-radius: 10px;
-    padding: 0 0.55rem !important;
-    font-size: 0.8rem !important;
+    padding: 0 1.95rem 0 0.7rem !important;
+    font-size: 0.84rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .searchWrap input.searchCustomAreaInput {
+    padding: 0 0.7rem !important;
   }
 
   .searchStateCell {
@@ -496,6 +518,7 @@
     font-size: 0.92rem !important;
     font-weight: 800 !important;
     justify-content: center;
+    box-shadow: 0 4px 12px hsl(25 95% 53% / 0.25) !important;
   }
 
   .searchBtnText {
@@ -1057,11 +1080,11 @@
 .statesGrid,
 .citiesGrid {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .statesGrid,
   .citiesGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1069,11 +1092,11 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .statesGrid,
   .citiesGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.45rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 }
 
@@ -1380,11 +1403,12 @@
 }
 
 .homeHotTopicsTitle {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: hsl(var(--primary));
+  white-space: nowrap;
 }
 
 .homeHotTopicsSub {
@@ -1394,6 +1418,7 @@
   border-radius: 999px;
   background: hsl(var(--primary) / 0.14);
   color: hsl(var(--primary));
+  white-space: nowrap;
 }
 
 .homeHotTopicsWrap {

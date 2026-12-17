@@ -12,7 +12,7 @@ export default function NewsletterForm() {
     e.preventDefault()
     if (!email || !email.includes('@')) {
       setStatus('error')
-      setMessage('Please enter a valid email address.')
+      setMessage('Please enter a valid business email.')
       return
     }
 
@@ -24,12 +24,12 @@ export default function NewsletterForm() {
         setMessage(res.error)
       } else {
         setStatus('success')
-        setMessage('🎉 Thank you! You have subscribed successfully.')
+        setMessage('Subscribed! You will receive weekly RFQ & supplier digests.')
         setEmail('')
       }
-    } catch (err) {
+    } catch {
       setStatus('error')
-      setMessage('Failed to subscribe. Please try again later.')
+      setMessage('Could not subscribe right now. Please try again.')
     }
   }
 
@@ -39,26 +39,28 @@ export default function NewsletterForm() {
         onSubmit={handleSubmit}
         style={{
           display: 'flex',
-          gap: '0.5rem',
+          flexDirection: 'column',
+          gap: '0.55rem',
           width: '100%',
         }}
       >
         <input
           type="email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="your@email.com"
+          onChange={e => setEmail(e.target.value)}
+          placeholder="Enter your business email"
           required
           disabled={status === 'loading'}
-          aria-label="Email for newsletter"
+          aria-label="Business email for RFQ alerts"
           style={{
-            flex: 1,
-            padding: '0.65rem 1rem',
-            border: '1px solid var(--border)',
-            borderRadius: 'var(--radius-sm)',
-            fontSize: '0.9rem',
-            background: 'white',
-            color: 'var(--text-primary)',
+            width: '100%',
+            minWidth: 0,
+            padding: '0.68rem 0.9rem',
+            border: '1px solid rgba(148, 163, 184, 0.26)',
+            borderRadius: '10px',
+            fontSize: '0.86rem',
+            backgroundColor: '#111a2e',
+            color: '#f8fafc',
             outline: 'none',
           }}
         />
@@ -66,35 +68,31 @@ export default function NewsletterForm() {
           type="submit"
           disabled={status === 'loading'}
           style={{
-            padding: '0.65rem 1.25rem',
-            background: 'hsl(var(--primary))',
-            color: 'white',
+            width: '100%',
+            padding: '0.66rem 1rem',
+            background: 'linear-gradient(135deg, #FF6B00 0%, #EA580C 60%, #E11D48 100%)',
+            color: '#ffffff',
             border: 'none',
-            borderRadius: 'var(--radius-sm)',
-            fontWeight: 700,
+            borderRadius: '10px',
+            fontWeight: 800,
             fontSize: '0.85rem',
-            cursor: 'pointer',
-            transition: 'background var(--ease-fast)',
+            cursor: status === 'loading' ? 'wait' : 'pointer',
+            boxShadow: '0 4px 14px rgba(255, 107, 0, 0.25)',
             whiteSpace: 'nowrap',
           }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = 'hsl(var(--primary-dark))'
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = 'hsl(var(--primary))'
-          }}
         >
-          {status === 'loading' ? 'Subscribing...' : 'Subscribe →'}
+          {status === 'loading' ? 'Subscribing...' : 'Subscribe to RFQ Alerts →'}
         </button>
       </form>
 
       {status !== 'idle' && (
         <p
           style={{
-            fontSize: '0.8rem',
+            fontSize: '0.78rem',
             marginTop: '0.5rem',
-            fontWeight: 650,
-            color: status === 'success' ? 'hsl(var(--success))' : status === 'error' ? 'hsl(var(--danger))' : 'var(--text-muted)',
+            marginBottom: 0,
+            fontWeight: 700,
+            color: status === 'success' ? '#4ade80' : '#f87171',
             lineHeight: 1.4,
           }}
         >

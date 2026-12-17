@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="580" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+  </defs>
+  <rect width="580" height="380" fill="url(#bg)"/>
+  <circle cx="490" cy="60" r="110" fill="#EA580C" fill-opacity="0.07"/>
+  <circle cx="90" cy="320" r="95" fill="#EA580C" fill-opacity="0.06"/>
+  <path d="M218 128L290 92L362 128V212L290 248L218 212V128Z" fill="#FDBA74" stroke="#C2410C" stroke-width="5"/><path d="M218 128L290 164L362 128M290 164V248M254 110L326 146" stroke="#9A3412" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="108" y="278" width="364" height="62" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <text x="290" y="305" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#7C2D12">Printed Corrugated Cartons</text>
+  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">BF 22-28 · Flexo &amp; Offset Branding</text>
+</svg>

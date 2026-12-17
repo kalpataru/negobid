@@ -139,7 +139,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
             <Logo size="small" />
           </Link>
 
-          {/* Desktop links — Clean, balanced, emoji-free horizontal row */}
+          {/* Desktop links — Clean, airy 6-item primary navigation */}
           <div className={styles.desktopLinks}>
             <Link
               href="/businesses"
@@ -152,24 +152,6 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
               className={`${styles.navLink} ${pathname.startsWith('/requirements') ? styles.navLinkActive : ''}`}
             >
               Buyer RFQs
-            </Link>
-            <Link
-              href="/ads"
-              className={`${styles.navLink} ${pathname === '/ads' ? styles.navLinkActive : ''}`}
-            >
-              Marketplace
-            </Link>
-            <Link
-              href="/ads/category/packaging-printing-branding"
-              className={`${styles.navLink} ${styles.hideOnCompactLaptop} ${pathname.includes('/packaging-printing-branding') ? styles.navLinkActive : ''}`}
-            >
-              Packaging
-            </Link>
-            <Link
-              href="/ads/category/industrial-machinery-raw-materials"
-              className={`${styles.navLink} ${styles.hideOnCompactLaptop} ${pathname.includes('/industrial-machinery-raw-materials') ? styles.navLinkActive : ''}`}
-            >
-              Industrial
             </Link>
             {isLoggedIn && (
               <Link
@@ -256,6 +238,13 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
             </div>
 
             <Link
+              href="/pricing"
+              className={`${styles.navLink} ${pathname.startsWith('/pricing') ? styles.navLinkActive : ''}`}
+            >
+              Pricing
+            </Link>
+
+            <Link
               href="/guides"
               className={`${styles.navLink} ${pathname.startsWith('/guides') ? styles.navLinkActive : ''}`}
             >
@@ -263,10 +252,10 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
             </Link>
 
             <Link
-              href="/pricing"
-              className={`${styles.navLink} ${pathname.startsWith('/pricing') ? styles.navLinkActive : ''}`}
+              href="/about"
+              className={`${styles.navLink} ${styles.hideOnCompactLaptop} ${pathname.startsWith('/about') ? styles.navLinkActive : ''}`}
             >
-              Pricing
+              About
             </Link>
           </div>
 

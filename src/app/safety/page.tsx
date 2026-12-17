@@ -3,9 +3,9 @@ import type { Metadata } from 'next'
 import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: 'Buyer & Seller Safety Guidelines',
+    title: 'B2B Trade Verification & Payment Safety Guidelines',
     description:
-        'Stay safe while buying and selling on NegoBid. Learn how to avoid UPI QR code scams, advance payment fraud, impersonation links, and inspect vehicles, electronics, and property safely.',
+        'Commercial safety best practices on NegoBid: verify 15-digit supplier GSTINs, approve pilot samples before bulk production, avoid UPI collect-request fraud, and structure safe milestone settlements.',
     alternates: {
         canonical: `${BASE_URL}/safety`,
     },
@@ -40,10 +40,10 @@ export default function SafetyGuidelinesPage() {
             >
                 <div className="container" style={{ maxWidth: '850px' }}>
                     <h1 style={{ fontSize: 'clamp(1.9rem, 4.5vw, 2.75rem)', fontWeight: 900, letterSpacing: '-0.03em', marginBottom: '0.6rem' }}>
-                        Buyer &amp; Seller <span style={{ color: 'hsl(var(--primary))' }}>Safety Guidelines</span>
+                        B2B Trade &amp; Payment <span style={{ color: 'hsl(var(--primary))' }}>Safety Guidelines</span>
                     </h1>
                     <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.95rem', margin: 0 }}>
-                        Essential rules to protect yourself from online fraud and complete local transactions safely across India
+                        Practical commercial due-diligence rules for procurement buyers, manufacturers, wholesalers, and agencies
                     </p>
                 </div>
             </section>
@@ -79,13 +79,13 @@ export default function SafetyGuidelinesPage() {
 
                     <section>
                         <h2 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '0.6rem', color: 'hsl(var(--primary))' }}>
-                            1. Safety Tips for Buyers
+                            1. Due Diligence Checklist for Procurement Buyers
                         </h2>
                         <ul style={{ paddingLeft: '1.25rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                            <li><strong>Meet in a Safe Public Location:</strong> Always meet the seller during daylight hours in a busy, well-lit public venue such as a shopping mall, café, metro station, or bank branch.</li>
-                            <li><strong>Inspect Before Paying:</strong> Physically inspect the item, test all features (IMEI, battery health, engine/RC papers, property title), and verify original invoices before paying.</li>
-                            <li><strong>Reject Courier / Token Deposit Stories:</strong> Never pay &quot;booking tokens&quot;, &quot;airport customs clearance charges&quot;, or &quot;CISF/army transfer courier fees&quot; for goods you have not inspected in person.</li>
-                            <li><strong>Job Seekers:</strong> Legitimate employers never demand registration fees, interview deposits, or laptop security charges. Report any job ad asking for money immediately.</li>
+                            <li><strong>Verify Active GSTIN &amp; Legal Entity:</strong> Match the supplier&apos;s 15-digit GSTIN legal trade name on the official GST Portal with their bank current-account beneficiary name before releasing any advance.</li>
+                            <li><strong>Approve a Pilot Sample First:</strong> For custom packaging, CNC parts, bulk garments, or raw materials, request a physical sample or mill test certificate (MTC) via NegoBid before committing to full-lot production.</li>
+                            <li><strong>Use Milestone-Linked Commercial Terms:</strong> Structure high-value orders using staged milestones (e.g., 30% against proforma PO, balance post pre-dispatch inspection or lorry receipt verification).</li>
+                            <li><strong>Keep Deal Terms Recorded in NegoBid Chat:</strong> Use NegoBid Counter-Offer Deal Cards and Proforma PO memos so agreed unit rates, GST%, MOQ, and delivery dates are documented clearly.</li>
                         </ul>
                     </section>
 

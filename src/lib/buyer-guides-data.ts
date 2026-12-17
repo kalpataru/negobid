@@ -184,6 +184,92 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
     ],
   },
   {
+    slug: 'custom-packaging-oem-private-label-sourcing-india',
+    title: 'Custom Packaging & Private-Label OEM Manufacturing Checklist: GSM, Tooling, Cylinder Costs & QC Sign-Off',
+    shortTitle: 'Custom Packaging & OEM Sourcing Guide',
+    category: 'Packaging, Printing & Branding',
+    categorySlug: 'packaging-printing-branding',
+    icon: '📦',
+    readTimeMinutes: 6,
+    updatedDate: '2026-12-10',
+    excerpt:
+      'How D2C brands, FMCG distributors, and exporters specify Burst Factor (BF), micron thickness, rotogravure cylinder ownership, and golden-sample tolerances before awarding bulk OEM contracts.',
+    seoDescription:
+      'Complete custom packaging and private-label OEM sourcing checklist for Indian buyers: specify GSM, Burst Factor, micron barrier films, cylinder ownership, and golden-sample QC.',
+    keyTakeaways: [
+      'Specify Virgin vs Recycled Kraft GSM and Burst Factor (BF 22–28) explicitly in your Packaging RFQ so quotes are apples-to-apples.',
+      'Clarify one-time rotogravure cylinder or die-plate tooling ownership upfront in NegoBid Deal Chat.',
+      'Retain a signed golden master sample from the pilot lot to benchmark color ΔE and seal integrity on repeat runs.',
+    ],
+    sections: [
+      {
+        heading: '1. Writing Apples-to-Apples Packaging & OEM Specifications',
+        paragraphs: [
+          'Ambiguous specs like "good quality 5-ply box" produce wildly different supplier quotes. Always state outer/inner dimensions (L × W × H in mm), ply count, paper GSM per flute/liner, Burst Factor (BF), and print finish (Flexo, Offset laminated, or Matte BOPP).',
+        ],
+        checklist: [
+          'Exact dimensions, tolerances (±2 mm), and target box payload weight in kg',
+          'Food-contact or FSSAI barrier film compliance for pouches & containers',
+          'Separate line items for unit price, tooling/cylinder fee, and freight to destination PIN code',
+        ],
+      },
+    ],
+    redFlags: [
+      'Supplier refuses to state paper Burst Factor (BF) or film micron thickness in writing on the quote.',
+      'Demanding 100% upfront bulk payment before dispatching a physical die-cut or pouch pilot sample.',
+    ],
+    faqs: [
+      {
+        q: 'Who owns custom printing cylinders or moulds in an OEM order?',
+        a: 'When you pay a separate one-time cylinder or mould fee, document in your NegoBid Counter-Offer or Proforma PO that the tooling remains buyer property reserved exclusively for your brand.',
+      },
+    ],
+  },
+  {
+    slug: 'export-incoterms-multi-currency-b2b-quotation-guide',
+    title: 'Cross-Border & Multi-Currency B2B Quotations: EXW, FOB, CIF, Packing Lists & Export Compliance',
+    shortTitle: 'Export Quotes & Incoterms Guide',
+    category: 'Industrial, Machinery & Raw Materials',
+    categorySlug: 'industrial-machinery-raw-materials',
+    icon: '🌍',
+    readTimeMinutes: 7,
+    updatedDate: '2026-12-12',
+    excerpt:
+      'A practical reference for Indian exporters and international buyers negotiating multi-currency quotes (INR, USD, AED, EUR, GBP), Incoterms 2020 responsibilities, and pre-shipment inspection.',
+    seoDescription:
+      'Learn how to structure cross-border B2B quotations on NegoBid using EXW, FOB, and CIF Incoterms, multi-currency pricing, IEC verification, and pre-shipment inspection.',
+    keyTakeaways: [
+      'Always pair multi-currency unit rates (USD/AED/EUR) with an explicit Incoterm (EXW Factory, FOB Nhava Sheva/Chennai, or CIF Destination Port).',
+      'Verify IEC (Import Export Code), AD Code registration, and HS-code classification before finalizing export Proforma Invoices.',
+      'Use third-party pre-shipment inspection (SGS, Bureau Veritas, Intertek) for container-load cross-border orders.',
+    ],
+    sections: [
+      {
+        heading: '1. Choosing the Right Incoterm in Seller Bids & Counter-Offers',
+        paragraphs: [
+          'When quoting global buyers on NegoBid, specify whether your price is Ex-Works (EXW), Free On Board (FOB Indian Port) inclusive of origin customs & THC, or CIF (Cost, Insurance & Freight) to the buyer port.',
+        ],
+        checklist: [
+          'Confirm 6-digit / 8-digit HS Code, palletization specs (ISPM-15 fumigated pallets), and net/gross carton weights',
+          'Agree on payment instrument: Irrevocable LC at Sight, TT split against Bill of Lading scan, or ECGC-backed terms',
+        ],
+      },
+    ],
+    redFlags: [
+      'Quoting export USD/EUR rates without stating whether freight, origin customs, or marine insurance (EXW vs FOB vs CIF) are included.',
+      'Requesting wire remittance to an unverified personal bank account instead of an AD-Code registered corporate current account.',
+    ],
+    faqs: [
+      {
+        q: 'Which currencies are supported on NegoBid RFQs and Business Listings?',
+        a: 'NegoBid supports INR (₹), USD ($), AED, EUR (€), and GBP (£) across both Seller Product Catalogs and Buyer Requirement RFQs.',
+      },
+    ],
+  },
+]
+
+const LEGACY_GUIDES_ARCHIVE: BuyerGuideArticle[] = [
+  {
     slug: 'used-car-rc-challan-inspection-checklist-india',
     title: 'Used Car Buying & RC Transfer Inspection Checklist in India: Parivahan, Hypothecation & Mechanical Verification',
     shortTitle: 'Used Car & RC Inspection Guide',
@@ -620,5 +706,5 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
 ]
 
 export function getBuyerGuideBySlug(slug: string): BuyerGuideArticle | undefined {
-  return BUYER_GUIDES.find(g => g.slug === slug)
+  return BUYER_GUIDES.find(g => g.slug === slug) || LEGACY_GUIDES_ARCHIVE.find(g => g.slug === slug)
 }

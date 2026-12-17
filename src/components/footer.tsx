@@ -4,123 +4,195 @@ import Logo from '@/components/logo'
 import NewsletterForm from '@/components/newsletter-form'
 import InstallAppBtn from '@/components/install-app-btn'
 import CookieTriggerBtn from '@/components/cookie-trigger-btn'
-import { slugify } from '@/lib/seo'
 
 export default function Footer() {
+  const year = new Date().getFullYear()
+
   return (
     <footer className={styles.footer}>
       <div className={`${styles.footerTop} container`}>
         <div className={styles.grid}>
-          {/* Brand */}
+          {/* 1. Brand & Operating Entity */}
           <div className={styles.brand}>
-            <Link href="/" style={{ textDecoration: 'none', display: 'inline-flex' }}>
+            <Link href="/" className={styles.brandLogoLink} aria-label="NegoBid Home">
               <Logo size="medium" lightText />
             </Link>
+
             <p className={styles.brandDesc}>
-              Two-way B2B &amp; commercial negotiation marketplace. Sellers list verified business details &amp; product catalogs and bid on buyer RFQs; buyers search sellers/products, invite competitive bids, and negotiate live.
+              Two-way B2B supplier discovery and reverse-bidding marketplace. Verified businesses publish product catalogs and quote live RFQs; procurement buyers compare bids with masked phone privacy.
             </p>
-            <div style={{ fontSize: '0.8rem', color: 'hsl(220 15% 74%)', lineHeight: 1.55, marginTop: '0.65rem', display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
-              <div>🏢 Owned &amp; operated by <strong style={{ color: '#fff' }}>Biraja Infotech Pvt. Ltd.</strong></div>
-              <div>📍 Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003</div>
-              <div>
-                ✉️ <a href="mailto:support@negobid.com" style={{ color: 'inherit', textDecoration: 'none' }}>support@negobid.com</a>
+
+            <div className={styles.companyBox}>
+              <div className={styles.companyRow}>
+                <strong className={styles.companyHighlight}>Biraja Infotech Pvt. Ltd.</strong>
+              </div>
+              <div className={styles.companyRow}>
+                Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar – 751003, Odisha
+              </div>
+              <div className={styles.companyRow}>
+                <a href="mailto:support@negobid.com" className={styles.companyEmail}>
+                  support@negobid.com
+                </a>
               </div>
             </div>
+
             <div className={styles.trustBadges}>
-              <span className={styles.trustBadge}>🎯 Masked RFQ Bidding</span>
-              <span className={styles.trustBadge}>🏢 Verified Businesses</span>
-              <span className={styles.trustBadge}>🇮🇳 India + 🌍 Global</span>
+              <span className={styles.trustBadge}>Masked-Phone RFQs</span>
+              <span className={styles.trustBadge}>GST-Verified Suppliers</span>
+              <span className={styles.trustBadge}>0% Commission</span>
             </div>
           </div>
 
-          {/* Two-Way Marketplace */}
+          {/* 2. Marketplace Actions (2x2 Grid Slot 1 on Mobile) */}
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Marketplace</h4>
             <ul className={styles.colList}>
-              <li><Link href="/businesses">🏢 Search Sellers &amp; Products</Link></li>
-              <li><Link href="/requirements">🎯 Live Buyer Requirements (RFQs)</Link></li>
-              <li><Link href="/dashboard/user/post?type=SELLER_BUSINESS">📦 List Business &amp; Products</Link></li>
-              <li><Link href="/dashboard/user/post?type=BUYER_REQUIREMENT">🔨 Post Requirement for Bids</Link></li>
-              {['Packaging, Printing & Branding', 'Industrial, Machinery & Raw Materials', 'Wholesale, Apparel & FMCG', 'B2B Services, IT & Agencies'].map(cat => (
-                <li key={cat}>
-                  <Link href={`/ads/category/${slugify(cat)}`}>{cat}</Link>
-                </li>
-              ))}
+              <li><Link href="/businesses">Search Suppliers</Link></li>
+              <li><Link href="/businesses?view=sellers">Verified Storefronts</Link></li>
+              <li><Link href="/requirements">Live Buyer RFQs</Link></li>
+              <li><Link href="/dashboard/user/post?type=SELLER_BUSINESS">List Your Products</Link></li>
+              <li><Link href="/dashboard/user/post?type=BUYER_REQUIREMENT">Post Buyer RFQ</Link></li>
+              <li><Link href="/pricing">Pricing &amp; Bid Credits</Link></li>
             </ul>
           </div>
 
-          {/* Company & Guidelines (Column 1 of split) */}
+          {/* 3. Top B2B Sectors (2x2 Grid Slot 2 on Mobile) */}
+          <div className={styles.col}>
+            <h4 className={styles.colTitle}>Top Sectors</h4>
+            <ul className={styles.colList}>
+              <li><Link href="/ads/category/packaging-printing-branding">Packaging &amp; Print</Link></li>
+              <li><Link href="/ads/category/industrial-machinery-raw-materials">Industrial &amp; CNC</Link></li>
+              <li><Link href="/ads/category/wholesale-apparel-fmcg">Wholesale &amp; Apparel</Link></li>
+              <li><Link href="/ads/category/construction-materials-and-tools">Steel &amp; Construction</Link></li>
+              <li><Link href="/ads/category/solar-and-energy-equipment">Solar &amp; Clean Energy</Link></li>
+              <li><Link href="/ads/category/b2b-services-it-agencies">IT &amp; B2B Agencies</Link></li>
+            </ul>
+          </div>
+
+          {/* 4. Company & Legal (2x2 Grid Slot 3 & 4 Combined Cleanly on Desktop / Balanced on Mobile) */}
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Company &amp; Help</h4>
             <ul className={styles.colList}>
-              <li><Link href="/post-free-ad">How Two-Way Posting Works</Link></li>
-              <li><Link href="/guides">Procurement &amp; Verification Guides</Link></li>
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/contact">Contact Us</Link></li>
-              <li><Link href="/pricing">Pricing Plans</Link></li>
-              <li><Link href="/faq">FAQ</Link></li>
-              <li><Link href="/guidelines">Posting Guidelines</Link></li>
-              <li><Link href="/safety">Safety Guidelines</Link></li>
-              <li><Link href="/report-abuse">Report Abuse Policy</Link></li>
+              <li><Link href="/about">About NegoBid</Link></li>
+              <li><Link href="/post-free-ad">How Posting Works</Link></li>
+              <li><Link href="/guides">Procurement Guides</Link></li>
+              <li><Link href="/faq">Help &amp; FAQ</Link></li>
+              <li><Link href="/contact">Contact Support</Link></li>
+              <li><Link href="/safety">Trade Safety Rules</Link></li>
             </ul>
           </div>
 
-          {/* Policies & Legal (Column 2 of split) */}
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Policies &amp; Legal</h4>
             <ul className={styles.colList}>
-              <li><Link href="/prohibited-items">Prohibited Items Policy</Link></li>
-              <li><Link href="/moderation-policy">Content Moderation Policy</Link></li>
-              <li><Link href="/refund-policy">Refund Policy</Link></li>
               <li><Link href="/privacy">Privacy Policy</Link></li>
-              <li><Link href="/cookie-policy">Cookie Policy</Link></li>
               <li><Link href="/terms">Terms &amp; Conditions</Link></li>
-              <li><CookieTriggerBtn label="Cookie Preferences" /></li>
+              <li><Link href="/refund-policy">Refund Policy</Link></li>
+              <li><Link href="/guidelines">Listing Guidelines</Link></li>
+              <li><Link href="/moderation-policy">Moderation Policy</Link></li>
+              <li><CookieTriggerBtn label="Cookie Settings" /></li>
             </ul>
           </div>
 
-          {/* Stay Updated (Newsletter + Social + Install Mobile App Button) */}
+          {/* 5. Newsletter & App Card */}
           <div className={`${styles.col} ${styles.newsletterCol}`}>
-            <h4 className={styles.colTitle}>Stay Updated</h4>
-            <p className={styles.newsletterDesc}>
-              Get live RFQ alerts, verified supplier launches, and B2B deal updates in your inbox.
-            </p>
-            <NewsletterForm />
-            <div className={styles.socialRow}>
-              <a href="https://facebook.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Facebook">📘</a>
-              <a href="https://instagram.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Instagram">📸</a>
-              <a href="mailto:support@negobid.com" className={styles.socialBtn} aria-label="Email Us">✉️</a>
-              <a href="https://x.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Twitter/X">🐦</a>
-            </div>
-            <div style={{ marginTop: '0.85rem' }}>
-              <InstallAppBtn
-                style={{
-                  background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
-                  color: 'white',
-                  border: 'none',
-                  padding: '0.5rem 0.95rem',
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(255, 107, 0, 0.3)',
-                  width: '100%',
-                  justifyContent: 'center',
-                }}
-              />
+            <div className={styles.newsletterCard}>
+              <h4 className={styles.colTitle}>RFQ &amp; Deal Digest</h4>
+              <p className={styles.newsletterDesc}>
+                Weekly summary of verified buyer requirements and new manufacturer storefronts.
+              </p>
+              <NewsletterForm />
+
+              <div className={styles.socialAndAppRow}>
+                <div className={styles.socialRow}>
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialBtn}
+                    aria-label="NegoBid on LinkedIn"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://x.com/NegoBid"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialBtn}
+                    aria-label="NegoBid on X"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                      <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://instagram.com/NegoBid"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialBtn}
+                    aria-label="NegoBid on Instagram"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    href="mailto:support@negobid.com"
+                    className={styles.socialBtn}
+                    aria-label="Email NegoBid Support"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </a>
+                </div>
+
+                <InstallAppBtn
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.08)',
+                    color: '#f8fafc',
+                    border: '1px solid rgba(255, 255, 255, 0.16)',
+                    padding: '0.46rem 0.85rem',
+                    borderRadius: '9px',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    justifyContent: 'center',
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom Legal & Copyright Bar */}
       <div className={styles.footerBottom}>
-        <div className={`${styles.bottomInner} container`} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-            <p style={{ margin: 0, fontSize: '0.76rem', color: 'hsl(220 15% 68%)', lineHeight: 1.5, textAlign: 'left' }}>
-              <strong>Disclaimer:</strong> NegoBid (owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong>) is an independent two-way requirement bidding and business negotiation platform connecting buyers and sellers. NegoBid does not take custody of goods or guarantee third-party performance; parties should verify GSTIN, samples, and commercial terms before payment.
+        <div className={`${styles.bottomInner} container`}>
+          <p className={styles.disclaimerText}>
+            <strong>Disclaimer:</strong> NegoBid (owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong>) is an independent B2B requirement bidding and supplier negotiation venue. NegoBid does not take custody of goods or escrow trade payments; buyers and suppliers should verify GSTIN credentials, pilot samples, and commercial terms prior to settlement.
+          </p>
+
+          <div className={styles.copyrightRow}>
+            <p className={styles.copyrightText}>
+              © {year} NegoBid (negobid.com) · Operated by <strong>Biraja Infotech Pvt. Ltd.</strong> All rights reserved.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', width: '100%' }}>
-              <p style={{ margin: 0 }}>© {new Date().getFullYear()} NegoBid (negobid.com) · A venture of <strong>Biraja Infotech Pvt. Ltd.</strong> All rights reserved.</p>
-            <p className={styles.bottomRight} style={{ margin: 0 }}>
-              Built in India 🇮🇳 for Global Business 🌍
-            </p>
+            <div className={styles.originBadge}>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" aria-hidden="true" style={{ borderRadius: '2px', flexShrink: 0 }}>
+                <rect width="15" height="3.67" fill="#FF9933" />
+                <rect y="3.67" width="15" height="3.67" fill="#FFFFFF" />
+                <rect y="7.33" width="15" height="3.67" fill="#138808" />
+                <circle cx="7.5" cy="5.5" r="1.2" stroke="#1E3A8A" strokeWidth="0.8" />
+              </svg>
+              <span>Built in India for Global Commerce</span>
+            </div>
           </div>
         </div>
       </div>

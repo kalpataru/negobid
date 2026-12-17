@@ -38,9 +38,27 @@ const INDIAN_STATES = indianStates.map(s => s.name)
 const AD_CARD_SELECT = {
   id: true,
   slug: true,
+  listingType: true,
   title: true,
   description: true,
   price: true,
+  currencyCode: true,
+  countryCode: true,
+  quantity: true,
+  unit: true,
+  budgetMin: true,
+  budgetMax: true,
+  deliveryTimeline: true,
+  rfqPrivacyMode: true,
+  requireGstSeller: true,
+  awardedBidId: true,
+  bidCount: true,
+  companyName: true,
+  businessType: true,
+  gstin: true,
+  moq: true,
+  moqUnit: true,
+  serviceCoverage: true,
   category: true,
   images: true,
   city: true,
@@ -55,6 +73,8 @@ const AD_CARD_SELECT = {
       id: true,
       name: true,
       role: true,
+      companyName: true,
+      gstVerified: true,
     },
   },
 }
@@ -126,9 +146,13 @@ function buildActiveWhereClause(params: {
   sub?: string
   minPrice?: string
   maxPrice?: string
+  listingType?: string
 }) {
-  const { categoryName, topicSlug, stateName, city, area, search, sub, minPrice, maxPrice } = params
+  const { categoryName, topicSlug, stateName, city, area, search, sub, minPrice, maxPrice, listingType } = params
   const where: any = getActiveAdWhere()
+  if (listingType === 'SELLER_BUSINESS' || listingType === 'BUYER_REQUIREMENT') {
+    where.listingType = listingType
+  }
   const matchedTopic = topicSlug ? getCuratedTopicBySlug(topicSlug) : undefined
 
   if (matchedTopic?.slug === 'restaurants-cafes') {
@@ -166,12 +190,15 @@ function buildActiveWhereClause(params: {
     andConditions.push({
       OR: [
         { title: { contains: search, mode: 'insensitive' as const } },
+        { companyName: { contains: search, mode: 'insensitive' as const } },
         { description: { contains: search, mode: 'insensitive' as const } },
         { category: { contains: search, mode: 'insensitive' as const } },
         { customCategory: { contains: search, mode: 'insensitive' as const } },
         { location: { contains: search, mode: 'insensitive' as const } },
         { district: { contains: search, mode: 'insensitive' as const } },
         { locality: { contains: search, mode: 'insensitive' as const } },
+        { user: { companyName: { contains: search, mode: 'insensitive' as const } } },
+        { user: { name: { contains: search, mode: 'insensitive' as const } } },
       ],
     })
   }
@@ -298,9 +325,9 @@ export async function generateMetadata({
     const keywords = generateKeywords(validCategory, validState, search, validCity)
     const baseUrl = BASE_URL
 
-    let title = 'Free Ads & Classifieds in India – Find Local Ads in Your City | MyAdsIndia'
+    let title = 'Verified Sellers, Products & Buyer Requirements (RFQs) | NegoBid'
     let description =
-      'Browse free ads and local classifieds in your city across India on MyAdsIndia (My Ads). Find free ads for house rent, used cars, bikes, mobiles, electronics, furniture, and jobs.'
+      'Search verified sellers, manufacturers, wholesale products, and live buyer requirements (RFQs) on NegoBid. Compare structured bids, request samples, and negotiate directly.'
 
     const locDisplay =
       area && validCity
@@ -310,32 +337,32 @@ export async function generateMetadata({
           : validCity || validState
 
     if (validTopic && locDisplay) {
-      title = `${validTopic.h1Title} in ${locDisplay} – Free Classifieds | MyAdsIndia`
-      description = `Browse verified ${validTopic.h1Title.toLowerCase()} in ${locDisplay} on MyAdsIndia. Connect directly with property owners, dealers, and local sellers with zero brokerage.`
+      title = `${validTopic.h1Title} in ${locDisplay} – Sellers & RFQs | NegoBid`
+      description = `Find verified ${validTopic.h1Title.toLowerCase()} suppliers and buyer requirements in ${locDisplay} on NegoBid. Send counter-offers or submit competitive bids.`
     } else if (validTopic) {
       title = validTopic.seoTitle
       description = validTopic.seoDescription
     } else if (validCategory && locDisplay) {
       const catMeta = getCategoryMeta(validCategory)
-      title = `${validCategory} in ${locDisplay} – Free Classifieds & Local Deals | MyAdsIndia`
-      const desc = `Browse active ${validCategory.toLowerCase()} listings in ${locDisplay} on MyAdsIndia. ${catMeta.description}. Compare prices and connect directly with local sellers.`
+      title = `${validCategory} Sellers, Products & RFQs in ${locDisplay} | NegoBid`
+      const desc = `Explore verified ${validCategory.toLowerCase()} businesses, products, and buyer requirements in ${locDisplay} on NegoBid. ${catMeta.description}.`
       description = desc.length > 160 ? desc.slice(0, 157) + '...' : desc
     } else if (validCategory) {
       const catMeta = getCategoryMeta(validCategory)
       if (sub) {
-        title = `${sub} – ${validCategory} Classifieds in India | MyAdsIndia`
-        description = `Browse ${sub} under ${validCategory} across India on MyAdsIndia. Compare prices, inspect locally, and connect directly with sellers.`
+        title = `${sub} – ${validCategory} Sellers & RFQs | NegoBid`
+        description = `Source ${sub} under ${validCategory} on NegoBid. Compare seller pricing, MOQ, and lead time or post a buyer requirement to invite bids.`
       } else {
         title = catMeta.seoTitle
         description = catMeta.seoDescription
       }
     } else if (locDisplay) {
-      title = `Free Ads in ${locDisplay} – Local Classified Site & Post Ads Free | MyAdsIndia`
-      description = `Browse free local classified ads in ${locDisplay} on MyAdsIndia (My Ads). Post free ads for house rent, property, cars, bikes, mobiles, electronics, furniture, and jobs in ${locDisplay}.`
+      title = `Sellers, Products & Buyer RFQs in ${locDisplay} | NegoBid`
+      description = `Discover verified businesses, manufacturers, products, and live buyer requirements in ${locDisplay} on NegoBid. Post RFQs or negotiate directly with sellers.`
     } else if (search) {
       const s = search.length > 45 ? search.slice(0, 42) + '...' : search
-      title = `${s} – Classified Ads in India | MyAdsIndia`
-      description = `Explore active classified listings matching "${s}" on MyAdsIndia. Compare local deals and connect directly with buyers and sellers.`
+      title = `${s} – Sellers, Products & RFQs | NegoBid`
+      description = `Explore verified sellers, products, and buyer requirements matching "${s}" on NegoBid. Compare quotes and negotiate live.`
     }
 
     const pageNumber = page ? parseInt(page, 10) : 1
@@ -421,13 +448,13 @@ export async function generateMetadata({
         description,
         url: canonicalUrl,
         type: 'website',
-        siteName: 'MyAdsIndia',
+        siteName: 'NegoBid',
         locale: 'en_IN',
         images: [
           {
             url: `${baseUrl}/logo-icon.png`,
-            width: 1024,
-            height: 1024,
+            width: 512,
+            height: 512,
             alt: title,
           },
         ],
@@ -441,9 +468,9 @@ export async function generateMetadata({
     }
   } catch {
     return {
-      title: 'Browse Classified Ads | MyAdsIndia',
+      title: 'Explore Sellers, Products & Buyer RFQs | NegoBid',
       description:
-        'Browse free classified ads across India on MyAdsIndia. Buy and sell real estate, vehicles, jobs, electronics, and more.',
+        'Search verified sellers, products, and live buyer requirements across India & globally on NegoBid.',
     }
   }
 }
@@ -464,6 +491,7 @@ export default async function AdsPage({
     maxPrice?: string
     sort?: string
     page?: string
+    type?: string
   }>
 }) {
   const resolvedParams = await params
@@ -479,7 +507,10 @@ export default async function AdsPage({
     area,
     sub,
     page: pageParam,
+    type: typeParam,
   } = resolvedSearchParams
+  const activeType =
+    typeParam === 'SELLER_BUSINESS' || typeParam === 'BUYER_REQUIREMENT' ? typeParam : undefined
   const slugArray = resolvedParams.slug || []
 
   const {
@@ -549,6 +580,7 @@ export default async function AdsPage({
     sub,
     minPrice,
     maxPrice,
+    listingType: activeType,
   })
 
   const PAGE_SIZE = 24
@@ -568,8 +600,8 @@ export default async function AdsPage({
   let activeLocalitiesInCity: string[] = []
 
   const isCacheableBrowseQuery =
-    !search && !area && !sub && !minPrice && !maxPrice && sort === 'newest' && page <= 3
-  const browseCacheKey = `home:ads_browse:v2:${pvPath}:p${page}`
+    !search && !area && !sub && !minPrice && !maxPrice && !activeType && sort === 'newest' && page <= 3
+  const browseCacheKey = `home:ads_browse:v3:${pvPath}:p${page}`
 
   try {
     const [sidebarData, adsResult] = await Promise.all([
@@ -658,6 +690,7 @@ export default async function AdsPage({
     const currentMin = overrides.hasOwnProperty('minPrice') ? overrides.minPrice : minPrice
     const currentMax = overrides.hasOwnProperty('maxPrice') ? overrides.maxPrice : maxPrice
     const currentSort = overrides.hasOwnProperty('sort') ? overrides.sort : sort
+    const currentType = overrides.hasOwnProperty('type') ? overrides.type : activeType
     const currentPage = overrides.hasOwnProperty('page') ? overrides.page : undefined
 
     if (currentSearch) p.set('search', currentSearch)
@@ -665,6 +698,7 @@ export default async function AdsPage({
     if (currentSub) p.set('sub', currentSub)
     if (currentMin) p.set('minPrice', currentMin)
     if (currentMax) p.set('maxPrice', currentMax)
+    if (currentType) p.set('type', currentType)
     if (currentSort && currentSort !== 'newest') p.set('sort', currentSort)
     if (currentPage && currentPage !== '1') p.set('page', currentPage)
 
@@ -755,21 +789,21 @@ export default async function AdsPage({
       : activeCategory
         ? `${activeCategory} in India`
         : locationDisplay
-          ? `Classified Ads in ${locationDisplay}`
-          : 'Free Classified Ads in India'
+          ? `Sellers, Products & RFQs in ${locationDisplay}`
+          : 'Verified Sellers, Products & Buyer Requirements'
 
   const dynamicFaqs = [
     {
-      q: `How do I post a free ad for ${activeCategory || 'items and services'} ${locationDisplay ? `in ${locationDisplay}` : 'on MyAdsIndia'}?`,
-      a: `Click "Post Free Ad" on MyAdsIndia, select ${activeCategory || 'your category'}, choose ${activeCity || (activeState ? `your city in ${activeState} (such as ${stateMajorCities.slice(0, 4).join(', ')})` : 'your city in India')}, upload clear photos, add a helpful description, and publish for free.`,
+      q: `How do I source or post a requirement for ${activeCategory || 'products and B2B services'} ${locationDisplay ? `in ${locationDisplay}` : 'on NegoBid'}?`,
+      a: `Click "+ Post RFQ / Business" on NegoBid, select Buyer Requirement (RFQ), specify your required quantity, specs, and target budget in ${activeCity || (activeState ? activeState : 'India')}, and compare structured seller bids with masked phone privacy.`,
     },
     {
-      q: `How can I contact sellers for ${targetSubject}?`,
-      a: `Open any active advertisement to connect directly with the seller via WhatsApp, direct phone call, or in-app messaging with no middleman commission.`,
+      q: `How can I negotiate with sellers or list my products in ${targetSubject}?`,
+      a: `Open any Seller Business or Product listing to send a structured Counter-Offer (target price, quantity, delivery days, payment terms), ask questions, or request a trial sample—or list your own business & products for free.`,
     },
     {
-      q: `What safety precautions should I follow when buying ${activeCategory ? activeCategory.toLowerCase() : 'locally'}?`,
-      a: `Meet the seller in a safe public place ${locationDisplay ? `in ${locationDisplay}` : 'near you'}, inspect the item and relevant documents in person, and never transfer advance money before inspecting the product.`,
+      q: `How does NegoBid protect buyers from spam calls and verify sellers?`,
+      a: `Buyer phone numbers remain masked on RFQs until the buyer shortlists a seller's bid. Sellers can display 15-digit GSTIN verification badges and business roles (Manufacturer, Wholesaler, Exporter, Service Agency).`,
     },
   ]
   const pageFaqSchema = getFaqSchema(dynamicFaqs)
@@ -904,38 +938,83 @@ export default async function AdsPage({
             )}
           </nav>
 
+          {/* Two-Way Listing Type Filter Tabs (All | Sellers & Products | Buyer RFQs) */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.75rem' }}>
+            {[
+              { val: undefined, label: '⚡ All Marketplace' },
+              { val: 'SELLER_BUSINESS', label: '🏢 Sellers & Products' },
+              { val: 'BUYER_REQUIREMENT', label: '🎯 Buyer Requirements (RFQs)' },
+            ].map(tab => {
+              const isTabActive = activeType === tab.val
+              return (
+                <Link
+                  key={tab.label}
+                  href={buildUrl({ type: tab.val, page: undefined })}
+                  style={{
+                    padding: '0.42rem 0.9rem',
+                    borderRadius: '999px',
+                    fontSize: '0.78rem',
+                    fontWeight: 850,
+                    textDecoration: 'none',
+                    border: isTabActive
+                      ? tab.val === 'BUYER_REQUIREMENT'
+                        ? '1.5px solid #1d4ed8'
+                        : '1.5px solid #059669'
+                      : '1px solid hsl(var(--border))',
+                    background: isTabActive
+                      ? tab.val === 'BUYER_REQUIREMENT'
+                        ? 'rgba(29, 78, 216, 0.12)'
+                        : 'rgba(5, 150, 105, 0.12)'
+                      : 'hsl(var(--bg-card))',
+                    color: isTabActive
+                      ? tab.val === 'BUYER_REQUIREMENT'
+                        ? '#1d4ed8'
+                        : '#047857'
+                      : 'hsl(var(--text-secondary))',
+                  }}
+                >
+                  {tab.label}
+                </Link>
+              )
+            })}
+          </div>
+
           {/* Main Header + Sorting Bar (Contains the page's primary H1 heading for strict H1 -> H2 -> H3 hierarchy) */}
           <div className={styles.mainHeader}>
             <div>
               <h1 className={styles.mainTitle} style={{ fontWeight: 800, margin: '0 0 0.35rem 0' }}>
                 {activeTopic
-                  ? `${activeTopic.h1Title}${locationDisplay ? ` in ${locationDisplay}` : ' in India'}`
+                  ? `${activeTopic.h1Title}${locationDisplay ? ` in ${locationDisplay}` : ''}`
                   : sub && activeCategory
                     ? `${sub} – ${activeCategory}${locationDisplay ? ` in ${locationDisplay}` : ''}`
                     : activeCategory && locationDisplay
-                      ? `${activeCategory} in ${locationDisplay}`
+                      ? `${activeCategory} Sellers & RFQs in ${locationDisplay}`
                       : activeCategory
-                        ? `${activeCategory} Classifieds in India`
+                        ? `${activeCategory} – Sellers, Products & Buyer RFQs`
                         : locationDisplay
-                          ? `Classified Ads in ${locationDisplay}`
+                          ? `Sellers, Products & Buyer RFQs in ${locationDisplay}`
                           : search
                             ? `Search Results for "${search}"`
-                            : 'All Classified Advertisements in India'}
+                            : activeType === 'BUYER_REQUIREMENT'
+                              ? 'Live Buyer Requirements (RFQs) Open for Bids'
+                              : activeType === 'SELLER_BUSINESS'
+                                ? 'Verified Sellers, Businesses & Product Catalogs'
+                                : 'All Sellers, Products & Buyer Requirements'}
               </h1>
               <p className={styles.mainCount}>
                 {totalMarketplaceAds >= PUBLIC_AD_COUNT_THRESHOLD ? (
                   <>
                     <strong>{totalCount.toLocaleString('en-IN')}</strong> active{' '}
-                    {totalCount === 1 ? 'advertisement' : 'advertisements'}
+                    {totalCount === 1 ? 'listing' : 'listings'}
                     {sub ? ` in "${sub}"` : ''}
                     {locationDisplay ? ` in ${locationDisplay}` : ''}
                     {totalCount > 0 ? ` (Showing ${startIdx}–${endIdx})` : ''}
                   </>
                 ) : (
                   <>
-                    Verified local classifieds
+                    Two-way B2B &amp; commercial marketplace
                     {activeTopic ? ` for ${activeTopic.label}` : sub ? ` in "${sub}"` : ''}
-                    {locationDisplay ? ` in ${locationDisplay}` : ' across India'} · Direct buyer &amp; seller contact
+                    {locationDisplay ? ` in ${locationDisplay}` : ' across India & global hubs'} · Live bidding &amp; negotiation
                   </>
                 )}
               </p>
@@ -1143,11 +1222,11 @@ export default async function AdsPage({
           }}
         >
           <h2 style={{ fontSize: '1.2rem', fontWeight: 850, marginBottom: '0.75rem' }}>
-            Buying &amp; Selling {targetSubject} on MyAdsIndia
+            Sourcing, Bidding &amp; Negotiating {targetSubject} on NegoBid
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: '1.25rem' }}>
             {activeCategoryMeta ? `${activeCategoryMeta.longDescription} ` : ''}
-            MyAdsIndia connects local buyers and sellers across <strong>{stateMajorCities.slice(0, 10).join(', ')}</strong> with free ad posting and direct communication. Compare prices, inspect items in person, and contact sellers via WhatsApp, phone, or in-app chat.
+            NegoBid connects verified buyers, manufacturers, wholesalers, exporters, and service agencies across <strong>{stateMajorCities.slice(0, 10).join(', ')}</strong>. Post buyer requirements for privacy-protected reverse bidding or negotiate directly on seller product listings.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem', marginTop: '1rem' }}>

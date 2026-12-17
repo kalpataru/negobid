@@ -6,13 +6,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Cookie Policy',
     description:
-        'Read the MyAdsIndia Cookie Policy. Understand how we use essential, Razorpay payment security, analytics, and Google AdSense cookies, and manage your consent preferences.',
+        'Read the NegoBid Cookie Policy. Understand how we use essential, Razorpay payment security, analytics, and Google AdSense cookies, and manage your consent preferences.',
     alternates: {
         canonical: `${BASE_URL}/cookie-policy`,
     },
     openGraph: {
-        title: 'Cookie Policy | MyAdsIndia',
-        description: 'Transparent information about cookies, local storage, payment security, analytics, and Google AdSense technologies used on MyAdsIndia.',
+        title: 'Cookie Policy | NegoBid',
+        description: 'Transparent information about cookies, local storage, payment security, analytics, and Google AdSense technologies used on NegoBid.',
         url: `${BASE_URL}/cookie-policy`,
         type: 'website',
     },
@@ -67,7 +67,7 @@ export default function CookiePolicyPage() {
                             1. What Are Cookies &amp; Local Storage?
                         </h2>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            Cookies are small text files stored by your browser when you visit a website. Browser <code>localStorage</code> saves non-sensitive interface preferences (such as dark/light theme, recently viewed ads, and your cookie consent status) directly on your device. MyAdsIndia uses these technologies to keep your account secure, process optional upgrades safely, remember your preferences, and measure website performance.
+                            Cookies are small text files stored by your browser when you visit a website. Browser <code>localStorage</code> saves non-sensitive interface preferences (such as dark/light theme, recently viewed ads, and your cookie consent status) directly on your device. NegoBid uses these technologies to keep your account secure, process optional upgrades safely, remember your preferences, and measure website performance.
                         </p>
                     </section>
 
@@ -117,7 +117,7 @@ export default function CookiePolicyPage() {
                                     🎯 Third-Party Advertising Cookies (Google AdSense &amp; DoubleClick)
                                 </h3>
                                 <p style={{ margin: 0, fontSize: '0.88rem', color: 'hsl(var(--text-secondary))' }}>
-                                    Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user&apos;s prior visits to MyAdsIndia or other websites on the internet. Google&apos;s use of advertising cookies enables it and its partners to serve relevant ads while keeping our standard classifieds free. You may opt out of personalized advertising at any time by choosing &quot;Essential Only&quot; below, visiting{' '}
+                                    Third-party vendors, including Google, use cookies (such as the DoubleClick DART cookie) to serve ads based on a user&apos;s prior visits to NegoBid or other websites on the internet. Google&apos;s use of advertising cookies enables it and its partners to serve relevant ads while keeping our standard classifieds free. You may opt out of personalized advertising at any time by choosing &quot;Essential Only&quot; below, visiting{' '}
                                     <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>
                                         Google Ads Settings
                                     </a>,{' '}
@@ -137,7 +137,7 @@ export default function CookiePolicyPage() {
                             3. Managing Your Cookie Consent Preferences
                         </h2>
                         <p style={{ margin: '0 0 1rem 0', color: 'hsl(var(--text-secondary))' }}>
-                            You can review, grant, or withdraw your optional cookie consent on MyAdsIndia at any time using the button below (or via the &quot;Cookie Preferences&quot; link in our website footer), or by clearing cookies in your browser settings.
+                            You can review, grant, or withdraw your optional cookie consent on NegoBid at any time using the button below (or via the &quot;Cookie Preferences&quot; link in our website footer), or by clearing cookies in your browser settings.
                         </p>
                         <CookieTriggerBtn
                             label="🍪 Open Cookie Consent Preferences"
@@ -157,13 +157,13 @@ export default function CookiePolicyPage() {
                     <section style={{ padding: '1.5rem', borderRadius: 'var(--radius-lg)', background: 'hsl(var(--bg-surface))', border: '1px solid hsl(var(--border))' }}>
                         <h2 style={{ fontSize: '1.1rem', fontWeight: 850, margin: '0 0 0.5rem 0' }}>Contact Our Privacy &amp; Grievance Team</h2>
                         <p style={{ fontSize: '0.86rem', color: 'hsl(var(--text-secondary))', margin: '0 0 0.75rem 0' }}>
-                            If you have questions about how cookies, consent signals, or local storage are used on MyAdsIndia, contact us:
+                            If you have questions about how cookies, consent signals, or local storage are used on NegoBid, contact us:
                         </p>
                         <div style={{ fontSize: '0.86rem', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating MyAdsIndia – myadsindia.com)</div>
+                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating NegoBid – negobid.com)</div>
                             <div>📍 <strong>Registered Office:</strong> Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003, Odisha, India</div>
                             <div>📞 <strong>Phone:</strong> <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))' }}>0674 356 5833</a></div>
-                            <div>📧 <strong>Email:</strong> <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))' }}>info@myadsindia.com</a></div>
+                            <div>📧 <strong>Email:</strong> <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))' }}>support@negobid.com</a></div>
                         </div>
                     </section>
 

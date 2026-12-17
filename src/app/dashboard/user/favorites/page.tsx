@@ -80,7 +80,7 @@ export default async function FavoritesPage() {
                 <div className="card" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
                     <span style={{ fontSize: '3rem' }}>❤️</span>
                     <h3 style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>No Favorites Saved</h3>
-                    <p style={{ marginBottom: '1.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>Bookmark classified ads on MyAdsIndia to keep track of them here.</p>
+                    <p style={{ marginBottom: '1.5rem', color: 'var(--muted)', fontSize: '0.95rem' }}>Bookmark classified ads on NegoBid to keep track of them here.</p>
                     <Link href="/ads" className="btn btn-primary">Browse Classifieds</Link>
                 </div>
             ) : (

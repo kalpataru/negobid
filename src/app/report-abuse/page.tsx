@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Report Abuse & Grievance Redressal Policy',
     description:
-        'Learn how to report fraudulent listings, prohibited items, copyright infringement, or user abuse on MyAdsIndia, and review our Grievance Officer details.',
+        'Learn how to report fraudulent listings, prohibited items, copyright infringement, or user abuse on NegoBid, and review our Grievance Officer details.',
     alternates: {
         canonical: `${BASE_URL}/report-abuse`,
     },
     openGraph: {
-        title: 'Report Abuse & Grievance Policy | MyAdsIndia',
-        description: 'Report suspicious advertisements or policy violations to the MyAdsIndia Trust & Safety team.',
+        title: 'Report Abuse & Grievance Policy | NegoBid',
+        description: 'Report suspicious advertisements or policy violations to the NegoBid Trust & Safety team.',
         url: `${BASE_URL}/report-abuse`,
         type: 'website',
     },
@@ -66,7 +66,7 @@ export default function ReportAbusePage() {
                             1. How to Flag a Listing Immediately
                         </h2>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            Every advertisement detail page on MyAdsIndia features a <strong>&quot;🚩 Report This Advertisement&quot;</strong> button in the seller sidebar. Sign in to your account, select the violation category (Scam/Fraud, Duplicate Ad, Prohibited Item, Misleading Price, Already Sold, or Offensive Content), add optional details, and submit. Listings that receive multiple community reports are automatically paused pending human moderator inspection.
+                            Every advertisement detail page on NegoBid features a <strong>&quot;🚩 Report This Advertisement&quot;</strong> button in the seller sidebar. Sign in to your account, select the violation category (Scam/Fraud, Duplicate Ad, Prohibited Item, Misleading Price, Already Sold, or Offensive Content), add optional details, and submit. Listings that receive multiple community reports are automatically paused pending human moderator inspection.
                         </p>
                     </section>
 
@@ -75,7 +75,7 @@ export default function ReportAbusePage() {
                             2. Reporting Intellectual Property or Copyright Infringement
                         </h2>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            If you are a brand owner or copyright holder and believe a listing on MyAdsIndia infringes your intellectual property rights, email a takedown notice to <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>info@myadsindia.com</a> including the exact URL of the advertisement, proof of ownership or authorization, and your contact details.
+                            If you are a brand owner or copyright holder and believe a listing on NegoBid infringes your intellectual property rights, email a takedown notice to <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>support@negobid.com</a> including the exact URL of the advertisement, proof of ownership or authorization, and your contact details.
                         </p>
                     </section>
 
@@ -84,7 +84,7 @@ export default function ReportAbusePage() {
                             3. Law Enforcement &amp; Regulatory Cooperation
                         </h2>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            MyAdsIndia cooperates fully with Indian law enforcement agencies and cyber crime cells in accordance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
+                            NegoBid cooperates fully with Indian law enforcement agencies and cyber crime cells in accordance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021.
                         </p>
                     </section>
 
@@ -96,10 +96,10 @@ export default function ReportAbusePage() {
                             In accordance with Rule 3(2) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 and the Digital Personal Data Protection Act, 2023, formal abuse reports, IP notices, or unresolved complaints may be addressed to:
                         </p>
                         <div style={{ fontSize: '0.88rem', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating MyAdsIndia – myadsindia.com)</div>
+                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating NegoBid – negobid.com)</div>
                             <div>📍 <strong>Registered Office:</strong> Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003, Odisha, India</div>
                             <div>📞 <strong>Telephone:</strong> <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))' }}>0674 356 5833</a> (Mon–Sat, 9 AM – 6 PM IST)</div>
-                            <div>📧 <strong>Grievance Email:</strong> <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))' }}>info@myadsindia.com</a></div>
+                            <div>📧 <strong>Grievance Email:</strong> <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))' }}>support@negobid.com</a></div>
                             <div>⏱️ <strong>Statutory SLA:</strong> Acknowledgment within 24 hours; resolution within 15 days (within 24–36 hours for emergency legal or non-consensual content takedowns under IT Rules).</div>
                             <div>🚨 <strong>National Cyber Fraud Emergency:</strong> Dial <strong>1930</strong> or file at <strong>cybercrime.gov.in</strong> for banking/UPI fraud.</div>
                         </div>

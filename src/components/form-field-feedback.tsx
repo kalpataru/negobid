@@ -138,7 +138,7 @@ export function BottomActionStatusBanner({
     id = 'bottom-action-feedback',
     isSavingDraft,
     isPublishing,
-    publishingText = 'Publishing your advertisement on MyAdsIndia — please wait a moment...',
+    publishingText = 'Publishing your advertisement on NegoBid — please wait a moment...',
     savingDraftText = 'Saving your draft — keeping your title, location, photos & description safe...',
     feedback,
     onDismiss,

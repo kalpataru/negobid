@@ -173,7 +173,7 @@ export default function FaqClient() {
                         fontSize: '1rem',
                         marginBottom: '1.75rem',
                     }}>
-                        {totalQuestions} comprehensive answers to guide your buying and selling journey on MyAdsIndia
+                        {totalQuestions} comprehensive answers to guide your buying and selling journey on NegoBid
                     </p>
 
                     {/* Search */}
@@ -343,7 +343,7 @@ export default function FaqClient() {
                         Ready to Start Buying &amp; Selling?
                     </h3>
                     <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.95rem', maxWidth: '550px', margin: '0 auto 1.75rem', lineHeight: 1.6 }}>
-                        Join thousands of verified Indians trading everyday on MyAdsIndia — 100% free with no commissions.
+                        Join thousands of verified Indians trading everyday on NegoBid — 100% free with no commissions.
                     </p>
                     <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                         <Link href="/dashboard/user/post" rel="nofollow" className="btn btn-primary btn-lg">🚀 Post a Free Ad</Link>

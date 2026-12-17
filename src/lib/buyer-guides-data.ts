@@ -28,6 +28,162 @@ export interface BuyerGuideArticle {
 
 export const BUYER_GUIDES: BuyerGuideArticle[] = [
   {
+    slug: 'gstin-supplier-verification-b2b-procurement-checklist',
+    title: 'How to Verify Indian Manufacturers, Wholesalers & 15-Digit GSTIN Before Placing Bulk B2B Orders',
+    shortTitle: 'GSTIN & Supplier Verification Guide',
+    category: 'B2B Trust & GST',
+    categorySlug: 'packaging-printing-branding',
+    icon: '✅',
+    readTimeMinutes: 5,
+    updatedDate: '2026-12-17',
+    excerpt:
+      'Step-by-step B2B checklist to verify a seller’s active GSTIN status, legal trade name, business role (Manufacturer vs. Trader), and bank account match before releasing advance payment.',
+    seoDescription:
+      'Verify Indian B2B suppliers and manufacturers using 15-digit GSTIN lookup, trade name bank account matching, and sample inspection on NegoBid.',
+    keyTakeaways: [
+      'Match the seller’s 15-digit GSTIN legal/trade name on services.gst.gov.in against the company bank account beneficiary name.',
+      'Check HSN/SAC filing regularity and Principal Place of Business before approving high-value manufacturing orders.',
+      'Differentiate direct Manufacturers from Wholesalers and Traders using NegoBid’s Business Role tags and sample dispatch checks.',
+      'Keep all counter-offers, delivery lead times, and GST percentages documented inside NegoBid Deal Cards and Proforma Memos.',
+    ],
+    sections: [
+      {
+        heading: '1. Verify 15-Digit GSTIN Active Status & Filing Track Record',
+        paragraphs: [
+          'Before releasing a purchase advance to a new manufacturer or wholesale supplier, look up their 15-character GSTIN on the official GST Portal (Search Taxpayer). Confirm that the GSTIN status is Active, check the Constitution of Business (Proprietorship, Partnership, Pvt. Ltd., LLP), and review the GSTR-1 / GSTR-3B filing table to ensure returns are filed consistently.',
+          'Ensure the Principal Nature of Business (Factory / Manufacturing, Wholesale Business, or Works Contract) aligns with what the seller claims on their NegoBid Business Storefront.',
+        ],
+        checklist: [
+          'GSTIN status is Active (not Suspended or Cancelled suo-motu).',
+          'Legal Name or Trade Name matches the Proforma Invoice / Deal Memo.',
+          'Current account beneficiary name matches the registered Trade Name.',
+        ],
+      },
+      {
+        heading: '2. Request Trial Samples & Lock Specs via Counter-Offer Cards',
+        paragraphs: [
+          'For custom packaging, textiles, raw materials, or industrial components, use NegoBid’s Sample Request tab to inspect physical GSM, dimensions, print finish, or tolerance before committing to full MOQ production.',
+        ],
+      },
+    ],
+    redFlags: [
+      'Seller asks for NEFT/UPI transfer into an unrelated personal savings account instead of the company current account.',
+      'Refuses to issue a proper GST tax invoice with valid HSN/SAC code.',
+    ],
+    faqs: [
+      {
+        q: 'Why does NegoBid mask part of a seller’s GSTIN publicly?',
+        a: 'Publicly masking middle characters prevents automated scraping while showing verified state code and checksum badge; full GST details are exchanged inside your unlocked Deal Room and Proforma PO.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-write-buyer-rfq-compare-seller-bids',
+    title: 'How to Post High-Response Buyer Requirements (RFQs) & Compare Seller Bids Without Spam Calls',
+    shortTitle: 'Buyer RFQ & Bid Comparison Guide',
+    category: 'Buyer RFQs',
+    categorySlug: 'industrial-machinery-raw-materials',
+    icon: '🎯',
+    readTimeMinutes: 5,
+    updatedDate: '2026-12-17',
+    excerpt:
+      'Learn how to structure procurement specs, target quantity, delivery timelines, and masked phone privacy on NegoBid to attract 3–8 accurate seller bids.',
+    seoDescription:
+      'How to post B2B buyer requirements (RFQs) on NegoBid with masked phone privacy and compare seller unit prices, MOQ, GST, and delivery timelines.',
+    keyTakeaways: [
+      'Specify exact material grade, dimensions, required quantity + unit, and delivery PIN/city so sellers quote accurate landed rates.',
+      'Keep Masked Phone Privacy ON so sellers submit structured bids first instead of making 20 unscheduled calls.',
+      'Compare bids side-by-side by Lowest Unit Price and Fastest Delivery Days before unlocking chat with your top 2–3 bidders.',
+    ],
+    sections: [
+      {
+        heading: '1. Include Clear Commercial & Technical Specifications',
+        paragraphs: [
+          'Sellers give their sharpest factory pricing when your RFQ eliminates guesswork. Mention exact quantity (e.g., 5,000 Boxes or 500 T-Shirts), material grade/GSM, printing or customization requirements, and expected delivery city.',
+        ],
+      },
+    ],
+    redFlags: [
+      'Vague one-word titles without quantity or city that force sellers to Pad quotes with safety margins.',
+    ],
+    faqs: [
+      {
+        q: 'When can a bidding seller see my phone number?',
+        a: 'Only after you click "Shortlist & Unlock Chat" or "Award Deal" on that specific seller’s bid.',
+      },
+    ],
+  },
+  {
+    slug: 'sample-approval-moq-counter-offer-negotiation-guide',
+    title: 'Mastering B2B Price, MOQ & Lead-Time Negotiation Using Structured Counter-Offer Cards',
+    shortTitle: 'MOQ & Counter-Offer Negotiation',
+    category: 'Deal Negotiation',
+    categorySlug: 'wholesale-apparel-fmcg',
+    icon: '🤝',
+    readTimeMinutes: 4,
+    updatedDate: '2026-12-17',
+    excerpt:
+      'How buyers and sellers negotiate unit rates, volume slabs, dispatch timelines, and 30/70 milestone payment terms cleanly inside NegoBid Deal Chat.',
+    seoDescription:
+      'Negotiate B2B bulk pricing, MOQ, dispatch lead time, and payment terms using structured counter-offer deal cards on NegoBid.',
+    keyTakeaways: [
+      'Propose realistic target unit prices tied to higher order quantity or repeat monthly volume.',
+      'Use NegoBid’s in-chat Counter-Offer Deal Card to lock Rate, Quantity, Dispatch Days, and Payment Terms in a single click.',
+    ],
+    sections: [
+      {
+        heading: '1. Trade Volume & Payment Clarity for Better Unit Pricing',
+        paragraphs: [
+          'Manufacturers often reduce unit rates by 6%–15% when buyers step up from minimum MOQ to standard batch sizes or offer clean milestone payment terms (e.g., 30% Advance, 70% Before Dispatch upon video/photo inspection).',
+        ],
+      },
+    ],
+    redFlags: [
+      'Verbal-only price promises outside the Deal Card without clarifying whether 18% GST and freight are included.',
+    ],
+    faqs: [
+      {
+        q: 'Can both buyers and sellers send counter-offers inside chat?',
+        a: 'Yes! Click the "🤝 Offer" button inside any NegoBid conversation to propose or revise price, quantity, delivery days, and payment terms.',
+      },
+    ],
+  },
+  {
+    slug: 'proforma-invoice-payment-terms-b2b-deal-safety',
+    title: 'Proforma Deal Memos, Milestone Payments & Safe B2B Settlement Practices',
+    shortTitle: 'Proforma PO & Payment Safety',
+    category: 'B2B Payments',
+    categorySlug: 'b2b-services-it-agencies',
+    icon: '📄',
+    readTimeMinutes: 5,
+    updatedDate: '2026-12-17',
+    excerpt:
+      'Best practices for awarding RFQ deals, generating your NegoBid Proforma Purchase Order, and structuring safe milestone payments.',
+    seoDescription:
+      'Generate printable Proforma Purchase Orders on NegoBid and structure safe B2B milestone payments with verified Indian and global suppliers.',
+    keyTakeaways: [
+      'Click "Award Deal" on the winning bid to generate a timestamped Proforma Deal Memo / Purchase Order PDF.',
+      'Use milestone-based B2B payment terms (e.g., 30% with PO, 70% against pre-dispatch inspection / LR copy) for first-time suppliers.',
+    ],
+    sections: [
+      {
+        heading: '1. Lock Commercial Terms in a Printable Proforma PO',
+        paragraphs: [
+          'Once commercial terms are agreed, awarding the bid on NegoBid automatically compiles buyer details, seller GSTIN, unit rate, GST breakdown, delivery days, and payment terms into a printable Proforma Deal Memo.',
+        ],
+      },
+    ],
+    redFlags: [
+      'Requests to scan a UPI QR code or enter a UPI PIN to "receive" a refund or sample deposit.',
+    ],
+    faqs: [
+      {
+        q: 'Does NegoBid charge any brokerage when I generate a Proforma PO?',
+        a: 'Zero. Proforma Deal Memo generation is included at 0% transaction commission.',
+      },
+    ],
+  },
+  {
     slug: 'used-car-rc-challan-inspection-checklist-india',
     title: 'Used Car Buying & RC Transfer Inspection Checklist in India: Parivahan, Hypothecation & Mechanical Verification',
     shortTitle: 'Used Car & RC Inspection Guide',
@@ -122,7 +278,7 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
     keyTakeaways: [
       'You NEVER need to scan a QR code or enter your UPI PIN to RECEIVE money into your bank account.',
       'Never pay advance "token", "gate-pass", "army canteen", or "courier insurance" fees before inspecting an item face-to-face.',
-      'Keep initial negotiations inside MyAdsIndia secure in-app chat so suspicious accounts can be flagged and blocked.',
+      'Keep initial negotiations inside NegoBid secure in-app chat so suspicious accounts can be flagged and blocked.',
       'Report cyber fraud immediately on the Government of India National Cyber Crime Helpline 1930 or cybercrime.gov.in.',
     ],
     sections: [
@@ -160,7 +316,7 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
       {
         heading: '4. What to Do Immediately If You Suspect or Encounter Cyber Fraud',
         paragraphs: [
-          'If you spot a suspicious listing or message on MyAdsIndia, click the "Report Ad" or "Report Seller" button immediately so our moderation team can freeze the account. If money has already been transferred to a fraudulent account, time is critical: call the Government of India Cyber Crime Helpline at 1930 within the "Golden Hour" (first 1–2 hours) so nodal bank officers can place a lien freeze on the recipient bank layer before cash withdrawal, and file an official complaint at cybercrime.gov.in.',
+          'If you spot a suspicious listing or message on NegoBid, click the "Report Ad" or "Report Seller" button immediately so our moderation team can freeze the account. If money has already been transferred to a fraudulent account, time is critical: call the Government of India Cyber Crime Helpline at 1930 within the "Golden Hour" (first 1–2 hours) so nodal bank officers can place a lien freeze on the recipient bank layer before cash withdrawal, and file an official complaint at cybercrime.gov.in.',
         ],
       },
     ],
@@ -176,7 +332,7 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
         a: 'Sharing your UPI VPA (e.g., name@okaxis) or bank account + IFSC after inspecting the item in person is safe for receiving funds—as long as you never enter your UPI PIN, never approve a "Collect/Pay" request, and never share any OTP.',
       },
       {
-        q: 'Why does MyAdsIndia hide free sellers’ public phone numbers by default?',
+        q: 'Why does NegoBid hide free sellers’ public phone numbers by default?',
         a: 'Keeping phone numbers and external links hidden on standard free listings protects everyday Indian users from automated WhatsApp QR-scam bots and spam callers, letting you screen genuine buyers safely inside in-app chat first.',
       },
     ],
@@ -387,7 +543,7 @@ export const BUYER_GUIDES: BuyerGuideArticle[] = [
         a: 'No. Retaining original educational certificates to force employee retention has been repeatedly held unlawful by authorities and courts; employers may only verify originals in person and keep self-attested photocopies.',
       },
       {
-        q: 'How do I report a fake job ad on MyAdsIndia?',
+        q: 'How do I report a fake job ad on NegoBid?',
         a: 'Open the listing and click "Report Ad", mentioning whether the poster asked for money or registration fees. Our Trust & Safety moderators permanently ban fee-charging job accounts.',
       },
     ],

@@ -24,7 +24,7 @@ export const SELLER_BADGE_MAP: Record<Exclude<SellerIdentityTier, 'FREE'>, Selle
     shortLabel: 'Official Admin',
     fullLabel: 'Official Admin · Verified',
     icon: '👑',
-    tagline: 'Verified Official MyAdsIndia Administrator',
+    tagline: 'Verified Official NegoBid Administrator',
     pillBg: 'linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(234, 88, 12, 0.16) 100%)',
     pillBorder: 'rgba(245, 158, 11, 0.5)',
     pillColor: '#b45309',

@@ -194,7 +194,7 @@ export async function generateDescriptionFromPhotoAction(input: {
     const enabledSlots = aiConfig.slots.filter(s => s.enabled && s.apiKey?.trim())
 
     const locationStr = [input.locality?.trim(), input.city?.trim()].filter(Boolean).join(', ')
-    const systemPrompt = `You are helping a real individual seller in India write an authentic classified ad on MyAdsIndia.
+    const systemPrompt = `You are helping a real individual seller in India write an authentic classified ad on NegoBid.
 Look closely at the uploaded photo (and any optional title/category/location hints) and write a natural, believable, human-written ad description.
 
 STRICT HUMAN WRITING RULES:

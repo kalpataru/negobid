@@ -376,7 +376,7 @@ export default function AdminAnalyticsClient({
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
-        a.download = `myadsindia_visitor_logs_${data.range}_${new Date().toISOString().slice(0, 10)}.csv`
+        a.download = `negobid_visitor_logs_${data.range}_${new Date().toISOString().slice(0, 10)}.csv`
         a.click()
         URL.revokeObjectURL(url)
     }
@@ -388,7 +388,7 @@ export default function AdminAnalyticsClient({
         const url = URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = url
-        a.download = `myadsindia_newsletter_subscribers_${new Date().toISOString().slice(0, 10)}.csv`
+        a.download = `negobid_newsletter_subscribers_${new Date().toISOString().slice(0, 10)}.csv`
         a.click()
         URL.revokeObjectURL(url)
     }
@@ -2942,7 +2942,7 @@ export default function AdminAnalyticsClient({
                                     type="email"
                                     defaultValue={data.systemSettings.contactEmail}
                                     required
-                                    placeholder="info@myadsindia.com"
+                                    placeholder="support@negobid.com"
                                     style={{ flex: 1, minWidth: 0, padding: '0.48rem 0.7rem', fontSize: '0.82rem', borderRadius: '10px' }}
                                 />
                                 <button type="submit" className="btn btn-primary btn-sm" style={{ padding: '0.48rem 0.9rem', borderRadius: '10px', fontWeight: 800 }}>Save</button>

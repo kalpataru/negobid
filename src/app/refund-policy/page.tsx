@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Refund & Cancellation Policy',
     description:
-        'Read the MyAdsIndia Refund and Cancellation Policy for optional paid services processed via Razorpay, including ₹99 Featured Spotlight Boosts, ₹99 Privacy Shield, ₹149/mo Smart Seller, ₹299/mo Pro Seller, and ₹499/mo Business Hub plans.',
+        'Read the NegoBid Refund and Cancellation Policy for optional paid services processed via Razorpay, including ₹99 Featured Spotlight Boosts, ₹99 Privacy Shield, ₹149/mo Smart Seller, ₹299/mo Pro Seller, and ₹499/mo Business Hub plans.',
     alternates: {
         canonical: `${BASE_URL}/refund-policy`,
     },
     openGraph: {
-        title: 'Refund & Cancellation Policy | MyAdsIndia',
-        description: 'Refund eligibility, Razorpay payment reversal timelines (5–7 business days), and subscription cancellation terms on MyAdsIndia.',
+        title: 'Refund & Cancellation Policy | NegoBid',
+        description: 'Refund eligibility, Razorpay payment reversal timelines (5–7 business days), and subscription cancellation terms on NegoBid.',
         url: `${BASE_URL}/refund-policy`,
         type: 'website',
     },
@@ -66,10 +66,10 @@ export default function RefundPolicyPage() {
                             1. Scope of Services &amp; Free Marketplace Tier
                         </h2>
                         <p style={{ margin: '0 0 0.65rem 0', color: 'hsl(var(--text-secondary))' }}>
-                            <strong>MyAdsIndia</strong> (<a href="https://myadsindia.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>myadsindia.com</a>) is owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> Standard classified browsing, buyer–seller messaging, and posting up to <strong>2 classified ads every 30 days (up to 4 live listings)</strong> are completely free of charge on MyAdsIndia. Because MyAdsIndia acts strictly as an online classifieds venue and never collects or escrows money for physical goods sold between users, peer-to-peer offline transactions between buyers and sellers are outside the scope of platform refunds.
+                            <strong>NegoBid</strong> (<a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>) is owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> Standard classified browsing, buyer–seller messaging, and posting up to <strong>2 classified ads every 30 days (up to 4 live listings)</strong> are completely free of charge on NegoBid. Because NegoBid acts strictly as an online classifieds venue and never collects or escrows money for physical goods sold between users, peer-to-peer offline transactions between buyers and sellers are outside the scope of platform refunds.
                         </p>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            This Refund &amp; Cancellation Policy applies to optional digital visibility services billed in Indian Rupees (INR) via <strong>Razorpay Standard Checkout</strong> on <Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>myadsindia.com/pricing</Link> and Seller Dashboard cards:
+                            This Refund &amp; Cancellation Policy applies to optional digital visibility services billed in Indian Rupees (INR) via <strong>Razorpay Standard Checkout</strong> on <Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>negobid.com/pricing</Link> and Seller Dashboard cards:
                         </p>
                         <ul style={{ paddingLeft: '1.25rem', marginTop: '0.5rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                             <li><strong>Single-Ad Featured Spotlight Boost:</strong> ₹99 per listing (one-time digital promotion)</li>
@@ -109,7 +109,7 @@ export default function RefundPolicyPage() {
                             4. Plan Cancellation &amp; Razorpay Refund Timeline (5–7 Business Days)
                         </h2>
                         <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                            You may cancel a Pro Seller or Business Hub membership at any time before the next renewal date from your account settings or by emailing <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>info@myadsindia.com</a>; upon cancellation, your current paid period remains active until its scheduled expiry with zero cancellation penalty. All approved refunds are initiated via <strong>Razorpay</strong> with zero deduction and credited directly back to your <strong>original payment source</strong> (UPI ID, Bank Account, or Credit/Debit Card) within <strong>5 to 7 business days</strong> depending on your issuing bank&apos;s settlement schedule.
+                            You may cancel a Pro Seller or Business Hub membership at any time before the next renewal date from your account settings or by emailing <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>support@negobid.com</a>; upon cancellation, your current paid period remains active until its scheduled expiry with zero cancellation penalty. All approved refunds are initiated via <strong>Razorpay</strong> with zero deduction and credited directly back to your <strong>original payment source</strong> (UPI ID, Bank Account, or Credit/Debit Card) within <strong>5 to 7 business days</strong> depending on your issuing bank&apos;s settlement schedule.
                         </p>
                     </section>
 
@@ -121,10 +121,10 @@ export default function RefundPolicyPage() {
                             To request a refund or billing review within 7 days of transaction, contact us with your registered email address and Razorpay Payment/Order ID (e.g., <code>pay_...</code> or <code>order_...</code>):
                         </p>
                         <div style={{ fontSize: '0.86rem', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '0.3rem', marginBottom: '1rem' }}>
-                            <div>🏢 <strong>Merchant Legal Entity:</strong> Biraja Infotech Pvt. Ltd. (operating MyAdsIndia – myadsindia.com)</div>
+                            <div>🏢 <strong>Merchant Legal Entity:</strong> Biraja Infotech Pvt. Ltd. (operating NegoBid – negobid.com)</div>
                             <div>📍 <strong>Registered Office:</strong> Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003, Odisha, India</div>
                             <div>📞 <strong>Phone:</strong> <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))' }}>0674 356 5833</a> (Mon–Sat, 9 AM – 6 PM IST)</div>
-                            <div>📧 <strong>Email:</strong> <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))' }}>info@myadsindia.com</a> (24-Hour Acknowledgment)</div>
+                            <div>📧 <strong>Email:</strong> <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))' }}>support@negobid.com</a> (24-Hour Acknowledgment)</div>
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                             <Link href="/pricing" className="btn btn-secondary btn-sm">💎 View Pricing Plans</Link>

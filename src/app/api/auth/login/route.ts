@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
 
         if (banRow?.value && user.role !== 'ADMIN') {
             return NextResponse.json(
-                { error: 'Your account has been suspended by an administrator. Please contact info@myadsindia.com for assistance.' },
+                { error: 'Your account has been suspended by an administrator. Please contact support@negobid.com for assistance.' },
                 { status: 403 }
             )
         }

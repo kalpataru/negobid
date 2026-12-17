@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: 'Forgot Password – Reset Account Access | MyAdsIndia',
-    description: 'Reset your MyAdsIndia account password securely. Enter your registered email address to receive an instant password recovery link.',
+    title: 'Forgot Password – Reset Account Access | NegoBid',
+    description: 'Reset your NegoBid account password securely. Enter your registered email address to receive an instant password recovery link.',
     alternates: {
-        canonical: 'https://myadsindia.com/auth/forgot-password',
+        canonical: 'https://negobid.com/auth/forgot-password',
     },
     robots: {
         index: true,
@@ -18,15 +18,15 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Forgot Password | MyAdsIndia',
-        description: 'Reset your MyAdsIndia account password securely.',
-        url: 'https://myadsindia.com/auth/forgot-password',
+        title: 'Forgot Password | NegoBid',
+        description: 'Reset your NegoBid account password securely.',
+        url: 'https://negobid.com/auth/forgot-password',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Forgot Password | MyAdsIndia',
-        description: 'Reset your MyAdsIndia account password securely.',
+        title: 'Forgot Password | NegoBid',
+        description: 'Reset your NegoBid account password securely.',
     },
 }
 

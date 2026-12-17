@@ -1,5 +1,5 @@
 /**
- * Anti-Fraud, Scam, Short-URL & Prohibited/Illegal Content Detection Engine for MyAdsIndia
+ * Anti-Fraud, Scam, Short-URL & Prohibited/Illegal Content Detection Engine for NegoBid
  * Runs identically on both Client (instant responsive popup feedback) and Server Actions (tamper-proof enforcement).
  */
 
@@ -90,7 +90,7 @@ const HIGH_RISK_PATTERNS: { regex: RegExp; weight: number; reason: string }[] = 
     {
         regex: /\b(guest\s*post|do-?follow\s*backlink|buy\s*backlinks?|link\s*building\s*package|pbn\s*links?|echallan\s+payment\s+online|driving\s+licen[cs]e\s+apply\s+online|udyam\s+registration\s+portal|people\s+often\s+ask,?\s+who\s+is\s+the\s+best)\b/i,
         weight: 100,
-        reason: 'SEO guest-post articles, backlink spam, and government portal impersonation are not permitted on MyAdsIndia.',
+        reason: 'SEO guest-post articles, backlink spam, and government portal impersonation are not permitted on NegoBid.',
     },
 ]
 

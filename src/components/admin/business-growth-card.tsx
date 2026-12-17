@@ -69,7 +69,7 @@ export default function BusinessGrowthCard({ report }: { report: BusinessGrowthR
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', `myadsindia-business-growth-${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute('download', `negobid-business-growth-${new Date().toISOString().slice(0, 10)}.csv`)
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -339,7 +339,7 @@ export default function BusinessGrowthCard({ report }: { report: BusinessGrowthR
             ⚡ Meaningful Marketplace Events (Current Month vs. 6-Month Cumulative)
           </h3>
           <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0 0' }}>
-            Server-side and client-side event counters tracked simultaneously in GA4 (`gtag`) and MyAdsIndia first-party BI counters.
+            Server-side and client-side event counters tracked simultaneously in GA4 (`gtag`) and NegoBid first-party BI counters.
           </p>
         </div>
 

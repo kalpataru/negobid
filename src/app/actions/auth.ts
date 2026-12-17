@@ -201,7 +201,7 @@ export async function login(currentState: any, formData: FormData) {
         }
 
         if (banRow?.value && user.role !== 'ADMIN') {
-            return { error: 'Your account has been suspended by an administrator. Please contact info@myadsindia.com for assistance.' }
+            return { error: 'Your account has been suspended by an administrator. Please contact support@negobid.com for assistance.' }
         }
 
         after(() => {

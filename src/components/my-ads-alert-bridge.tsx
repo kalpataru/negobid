@@ -45,7 +45,7 @@ export default function MyAdsAlertBridge({
             setFlash({
                 tone: 'success',
                 title: 'Ad Posted & Live Successfully!',
-                message: `${cleanTitle} is now live on MyAdsIndia and visible to buyers.`,
+                message: `${cleanTitle} is now live on NegoBid and visible to buyers.`,
             })
         } else if (popup === 'updated_live') {
             setFlash({

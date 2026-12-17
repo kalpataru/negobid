@@ -3,10 +3,10 @@ import { BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: {
-        absolute: 'Create Free Account & Post Classified Ads in India | MyAdsIndia',
+        absolute: 'Create Free Account & Post Classified Ads in India | NegoBid',
     },
     description:
-        'Create your free MyAdsIndia account to post classified ads and buy or sell used cars, bikes, mobiles, electronics, flats, furniture, and jobs across India.',
+        'Create your free NegoBid account to post classified ads and buy or sell used cars, bikes, mobiles, electronics, flats, furniture, and jobs across India.',
     alternates: {
         canonical: `${BASE_URL}/auth/signup`,
     },
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Create Free Account & Post Classified Ads in India | MyAdsIndia',
+        title: 'Create Free Account & Post Classified Ads in India | NegoBid',
         description:
-            'Join MyAdsIndia for free to post classified ads and connect directly with local buyers and sellers across 36 Indian states.',
+            'Join NegoBid for free to post classified ads and connect directly with local buyers and sellers across 36 Indian states.',
         url: `${BASE_URL}/auth/signup`,
-        siteName: 'MyAdsIndia',
+        siteName: 'NegoBid',
         locale: 'en_IN',
         type: 'website',
         images: [
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
                 url: `${BASE_URL}/logo-icon.png`,
                 width: 1024,
                 height: 1024,
-                alt: 'Create Free Account on MyAdsIndia',
+                alt: 'Create Free Account on NegoBid',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Create Free Account & Post Classified Ads in India | MyAdsIndia',
-        description: 'Join MyAdsIndia to post free classified ads across India.',
+        title: 'Create Free Account & Post Classified Ads in India | NegoBid',
+        description: 'Join NegoBid to post free classified ads across India.',
         images: [`${BASE_URL}/logo-icon.png`],
     },
 }

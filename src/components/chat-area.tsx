@@ -3,8 +3,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { playChatSound, isSoundEnabled } from '@/lib/sound'
-import { respondToOffer, unsendMessage } from '@/app/actions/chat'
+import { respondToOffer, sendCounterOfferInChat, unsendMessage } from '@/app/actions/chat'
 import { formatPrice } from '@/lib/formatters'
+import { PAYMENT_TERMS_PRESETS, QUANTITY_UNITS } from '@/lib/negobid-meta'
 import { uploadImage } from '@/app/actions/upload'
 import { compressImage } from '@/lib/image-compressor'
 
@@ -23,7 +24,12 @@ interface Message {
     delivered?: boolean
     read?: boolean
     reactions?: string | null
+    inquiryType?: string | null
     offerPrice?: number | null
+    offerQuantity?: number | null
+    offerUnit?: string | null
+    offerDeliveryDays?: number | null
+    offerPaymentTerms?: string | null
     offerStatus?: 'PENDING' | 'ACCEPTED' | 'DECLINED' | null
     offerAdId?: string | null
 }
@@ -45,14 +51,14 @@ interface ChatAreaProps {
 }
 
 const SUGGESTED_QUICK_TEXTS = [
-    'Is this still available?',
-    'What is the final price?',
-    'Where is the exact location?',
-    'Please share more photos',
-    'When can I visit to check?',
-    "I'm interested, let's connect",
-    'Yes, it is available',
-    'Price is slightly negotiable',
+    'Can you share your best bulk rate?',
+    'Is trial sample dispatch available?',
+    'Please confirm GST % & dispatch lead time',
+    'Sending a revised counter-offer',
+    'Can we do 30% advance & 70% before dispatch?',
+    'We accept — please share GST / Proforma details',
+    'Ready in stock for immediate dispatch',
+    'Price is negotiable based on order quantity',
 ]
 
 const REACTION_EMOJIS = ['❤️', '👍', '😂', '🙏', '🔥', '😮', '👏', '🤝']
@@ -67,6 +73,14 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
     const [content, setContent] = useState('')
     const [sending, setSending] = useState(false)
     const [showEmojiPicker, setShowEmojiPicker] = useState(false)
+    const [showOfferDrawer, setShowOfferDrawer] = useState(false)
+    const [counterPrice, setCounterPrice] = useState('')
+    const [counterQty, setCounterQty] = useState('100')
+    const [counterUnit, setCounterUnit] = useState('Pieces')
+    const [counterDays, setCounterDays] = useState('7')
+    const [counterTerms, setCounterTerms] = useState<string>(PAYMENT_TERMS_PRESETS[1])
+    const [counterNote, setCounterNote] = useState('')
+    const [sendingOffer, setSendingOffer] = useState(false)
     const [hoveredMessageId, setHoveredMessageId] = useState<string | null>(null)
     const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null)
     const [presence, setPresence] = useState<RecipientPresence>({
@@ -226,6 +240,37 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
     }
 
     const [respondingOfferId, setRespondingOfferId] = useState<string | null>(null)
+
+    const handleSendCounterOffer = async (e: React.FormEvent) => {
+        e.preventDefault()
+        const priceNum = parseFloat(counterPrice)
+        if (!priceNum || isNaN(priceNum) || priceNum <= 0 || sendingOffer) return
+        setSendingOffer(true)
+        try {
+            const res = await sendCounterOfferInChat({
+                conversationId,
+                offerPrice: priceNum,
+                offerQuantity: parseFloat(counterQty) || null,
+                offerUnit: counterUnit,
+                offerDeliveryDays: parseInt(counterDays, 10) || null,
+                offerPaymentTerms: counterTerms,
+                note: counterNote,
+            })
+            if (res?.success && res.message) {
+                shouldScrollRef.current = true
+                setMessages(prev => [...prev, res.message as any])
+                setShowOfferDrawer(false)
+                setCounterPrice('')
+                setCounterNote('')
+            } else if (res?.error) {
+                alert(res.error)
+            }
+        } catch (err) {
+            console.error('Counter-offer error:', err)
+        } finally {
+            setSendingOffer(false)
+        }
+    }
 
     // Handle accepting or declining buyer price offer
     const handleRespondOffer = async (messageId: string, response: 'ACCEPTED' | 'DECLINED') => {
@@ -824,34 +869,78 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
                                     )}
 
                                     {msg.offerPrice ? (
-                                        <div style={{ padding: '0.2rem 0' }}>
+                                        <div style={{ padding: '0.25rem 0', minWidth: 'min(265px, 68vw)' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                                                <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.9 }}>
-                                                    💰 Price Offer
+                                                <span style={{ fontSize: '0.73rem', fontWeight: 850, textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.92 }}>
+                                                    🤝 Counter-Offer Deal Card
                                                 </span>
                                                 <span style={{
-                                                    fontSize: '0.7rem',
-                                                    fontWeight: 800,
-                                                    padding: '0.12rem 0.45rem',
+                                                    fontSize: '0.69rem',
+                                                    fontWeight: 850,
+                                                    padding: '0.14rem 0.48rem',
                                                     borderRadius: '6px',
-                                                    background: msg.offerStatus === 'ACCEPTED' ? 'hsl(140 70% 45%)' : msg.offerStatus === 'DECLINED' ? 'hsl(var(--danger))' : 'hsl(var(--accent))',
+                                                    background: msg.offerStatus === 'ACCEPTED' ? '#059669' : msg.offerStatus === 'DECLINED' ? 'hsl(var(--danger))' : '#1d4ed8',
                                                     color: 'white'
                                                 }}>
-                                                    {msg.offerStatus === 'ACCEPTED' ? '✓ Accepted' : msg.offerStatus === 'DECLINED' ? '✕ Declined' : '⏳ Pending'}
+                                                    {msg.offerStatus === 'ACCEPTED' ? '✓ Deal Accepted' : msg.offerStatus === 'DECLINED' ? '✕ Declined' : '⏳ Awaiting Reply'}
                                                 </span>
                                             </div>
-                                            
-                                            <div style={{ fontSize: '1.25rem', fontWeight: 900, marginBottom: '0.35rem', color: isMe ? '#ffffff' : 'hsl(var(--primary))' }}>
+
+                                            <div style={{ fontSize: '1.28rem', fontWeight: 900, marginBottom: '0.35rem', color: isMe ? '#ffffff' : 'hsl(var(--primary))' }}>
                                                 {formatPrice(msg.offerPrice)}
+                                                {msg.offerUnit ? <span style={{ fontSize: '0.78rem', fontWeight: 750, opacity: 0.85 }}> / {msg.offerUnit.replace(/s$/i, '')}</span> : null}
                                             </div>
 
-                                            <div style={{ fontSize: '0.86rem', opacity: 0.95, whiteSpace: 'pre-wrap' }}>
+                                            {(msg.offerQuantity || msg.offerDeliveryDays || msg.offerPaymentTerms) && (
+                                                <div style={{
+                                                    display: 'flex',
+                                                    flexWrap: 'wrap',
+                                                    gap: '0.32rem',
+                                                    marginBottom: '0.45rem',
+                                                }}>
+                                                    {msg.offerQuantity ? (
+                                                        <span style={{
+                                                            fontSize: '0.7rem',
+                                                            fontWeight: 800,
+                                                            padding: '0.14rem 0.45rem',
+                                                            borderRadius: '6px',
+                                                            background: isMe ? 'rgba(255,255,255,0.18)' : 'hsl(var(--bg-surface))',
+                                                        }}>
+                                                            📦 Qty: {msg.offerQuantity} {msg.offerUnit || 'Units'}
+                                                        </span>
+                                                    ) : null}
+                                                    {msg.offerDeliveryDays ? (
+                                                        <span style={{
+                                                            fontSize: '0.7rem',
+                                                            fontWeight: 800,
+                                                            padding: '0.14rem 0.45rem',
+                                                            borderRadius: '6px',
+                                                            background: isMe ? 'rgba(255,255,255,0.18)' : 'hsl(var(--bg-surface))',
+                                                        }}>
+                                                            🚚 {msg.offerDeliveryDays} Days
+                                                        </span>
+                                                    ) : null}
+                                                    {msg.offerPaymentTerms ? (
+                                                        <span style={{
+                                                            fontSize: '0.7rem',
+                                                            fontWeight: 750,
+                                                            padding: '0.14rem 0.45rem',
+                                                            borderRadius: '6px',
+                                                            background: isMe ? 'rgba(255,255,255,0.18)' : 'hsl(var(--bg-surface))',
+                                                        }}>
+                                                            💳 {msg.offerPaymentTerms}
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                            )}
+
+                                            <div style={{ fontSize: '0.84rem', opacity: 0.95, whiteSpace: 'pre-wrap' }}>
                                                 {msg.content}
                                             </div>
 
-                                            {/* Action buttons for seller on pending offer */}
+                                            {/* Action buttons for recipient on pending counter-offer */}
                                             {!isMe && msg.offerStatus === 'PENDING' && (
-                                                <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid ' + (isMe ? 'rgba(255,255,255,0.2)' : 'hsl(var(--border))') }}>
+                                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.75rem', paddingTop: '0.5rem', borderTop: '1px solid ' + (isMe ? 'rgba(255,255,255,0.2)' : 'hsl(var(--border))') }}>
                                                     <button
                                                         type="button"
                                                         disabled={respondingOfferId === msg.id}
@@ -860,9 +949,25 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
                                                             handleRespondOffer(msg.id, 'ACCEPTED')
                                                         }}
                                                         className="btn btn-sm"
-                                                        style={{ background: 'hsl(140 70% 45%)', color: 'white', fontWeight: 800, padding: '0.35rem 0.75rem', fontSize: '0.78rem', borderRadius: 'var(--radius-md)', border: 'none' }}
+                                                        style={{ background: '#059669', color: 'white', fontWeight: 850, padding: '0.35rem 0.72rem', fontSize: '0.76rem', borderRadius: 'var(--radius-md)', border: 'none' }}
                                                     >
-                                                        Accept Offer ✓
+                                                        ✓ Accept
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation()
+                                                            setCounterPrice(String(msg.offerPrice || ''))
+                                                            if (msg.offerQuantity) setCounterQty(String(msg.offerQuantity))
+                                                            if (msg.offerUnit) setCounterUnit(msg.offerUnit)
+                                                            if (msg.offerDeliveryDays) setCounterDays(String(msg.offerDeliveryDays))
+                                                            if (msg.offerPaymentTerms) setCounterTerms(msg.offerPaymentTerms)
+                                                            setShowOfferDrawer(true)
+                                                        }}
+                                                        className="btn btn-secondary btn-sm"
+                                                        style={{ fontWeight: 800, padding: '0.35rem 0.68rem', fontSize: '0.76rem', borderRadius: 'var(--radius-md)' }}
+                                                    >
+                                                        🤝 Counter
                                                     </button>
                                                     <button
                                                         type="button"
@@ -872,7 +977,7 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
                                                             handleRespondOffer(msg.id, 'DECLINED')
                                                         }}
                                                         className="btn btn-ghost btn-sm"
-                                                        style={{ background: 'hsl(var(--danger) / 0.1)', color: 'hsl(var(--danger))', fontWeight: 800, padding: '0.35rem 0.65rem', fontSize: '0.78rem', borderRadius: 'var(--radius-md)' }}
+                                                        style={{ background: 'hsl(var(--danger) / 0.1)', color: 'hsl(var(--danger))', fontWeight: 800, padding: '0.35rem 0.6rem', fontSize: '0.76rem', borderRadius: 'var(--radius-md)' }}
                                                     >
                                                         Decline
                                                     </button>
@@ -1071,6 +1176,101 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
                 </div>
             )}
 
+            {/* ── Structured Two-Way Counter-Offer Drawer ── */}
+            {showOfferDrawer && (
+                <form
+                    onSubmit={handleSendCounterOffer}
+                    style={{
+                        padding: '0.75rem 0.85rem',
+                        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, hsl(var(--bg-card)) 100%)',
+                        borderTop: '1.5px solid rgba(5, 150, 105, 0.35)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.55rem',
+                        flexShrink: 0,
+                    }}
+                >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#047857' }}>
+                            🤝 Send Structured Counter-Offer Card
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => setShowOfferDrawer(false)}
+                            style={{ background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 800, fontSize: '0.85rem', color: 'var(--muted)' }}
+                        >
+                            ✕ Close
+                        </button>
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.45rem' }}>
+                        <input
+                            type="number"
+                            required
+                            min="1"
+                            step="any"
+                            value={counterPrice}
+                            onChange={e => setCounterPrice(e.target.value)}
+                            placeholder="Offer Rate (₹) *"
+                            style={{ padding: '0.45rem 0.65rem', fontSize: '0.82rem', borderRadius: '8px' }}
+                        />
+                        <div style={{ display: 'flex', gap: '0.25rem' }}>
+                            <input
+                                type="number"
+                                min="1"
+                                step="any"
+                                value={counterQty}
+                                onChange={e => setCounterQty(e.target.value)}
+                                placeholder="Qty"
+                                style={{ padding: '0.45rem 0.55rem', fontSize: '0.82rem', borderRadius: '8px', flex: 1 }}
+                            />
+                            <select
+                                value={counterUnit}
+                                onChange={e => setCounterUnit(e.target.value)}
+                                style={{ padding: '0.4rem', fontSize: '0.78rem', borderRadius: '8px', width: '82px' }}
+                            >
+                                {QUANTITY_UNITS.map(u => (
+                                    <option key={u} value={u}>{u}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <input
+                            type="number"
+                            min="1"
+                            value={counterDays}
+                            onChange={e => setCounterDays(e.target.value)}
+                            placeholder="Dispatch Days"
+                            style={{ padding: '0.45rem 0.65rem', fontSize: '0.82rem', borderRadius: '8px' }}
+                        />
+                        <select
+                            value={counterTerms}
+                            onChange={e => setCounterTerms(e.target.value)}
+                            style={{ padding: '0.45rem 0.55rem', fontSize: '0.78rem', borderRadius: '8px' }}
+                        >
+                            {PAYMENT_TERMS_PRESETS.map(pt => (
+                                <option key={pt} value={pt}>{pt}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.45rem' }}>
+                        <input
+                            type="text"
+                            value={counterNote}
+                            onChange={e => setCounterNote(e.target.value)}
+                            placeholder="Optional terms note (GST inclusive, packaging, sample, etc.)"
+                            style={{ flex: 1, padding: '0.45rem 0.65rem', fontSize: '0.82rem', borderRadius: '8px' }}
+                        />
+                        <button
+                            type="submit"
+                            disabled={sendingOffer || !counterPrice}
+                            className="btn btn-primary btn-sm"
+                            style={{ background: '#059669', fontWeight: 850, borderRadius: '8px', padding: '0.45rem 0.95rem' }}
+                        >
+                            {sendingOffer ? 'Sending...' : 'Send Offer →'}
+                        </button>
+                    </div>
+                </form>
+            )}
+
             {/* ── Input Form Footer ── */}
             <div style={{
                 padding: '0.5rem 0.65rem max(0.5rem, env(safe-area-inset-bottom))',
@@ -1169,6 +1369,35 @@ export default function ChatArea({ conversationId, currentUserId, recipientName,
                         title="Attach Photo"
                     >
                         📷
+                    </button>
+
+                    {/* Structured Counter-Offer Toggle Button */}
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setShowOfferDrawer(prev => !prev)
+                            setShowEmojiPicker(false)
+                        }}
+                        style={{
+                            background: showOfferDrawer ? 'rgba(16, 185, 129, 0.16)' : 'hsl(var(--bg-surface))',
+                            border: showOfferDrawer ? '1.5px solid #059669' : '1.5px solid hsl(var(--border))',
+                            borderRadius: '10px',
+                            padding: '0.58rem 0.68rem',
+                            fontSize: '0.78rem',
+                            fontWeight: 850,
+                            cursor: 'pointer',
+                            color: showOfferDrawer ? '#047857' : 'hsl(var(--text-primary))',
+                            flexShrink: 0,
+                            lineHeight: 1,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.25rem',
+                            transition: 'all 0.15s ease',
+                        }}
+                        title="Send Structured Counter-Offer"
+                    >
+                        <span>🤝</span>
+                        <span className="hide-on-mobile">Offer</span>
                     </button>
 
                     {/* Emoji Toggle Button */}

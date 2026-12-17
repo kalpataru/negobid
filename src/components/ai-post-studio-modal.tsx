@@ -293,7 +293,7 @@ export default function AiBoostUnlockModal({
                 key: orderData.key_id,
                 amount: orderData.amount,
                 currency: orderData.currency || 'INR',
-                name: 'MyAdsIndia',
+                name: 'NegoBid',
                 description:
                     mode === 'phone-or-url'
                         ? '₹99 Ad Upgrade · Display Phone Number & Links + 7-Day Boost'

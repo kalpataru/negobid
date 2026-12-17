@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
                 return NextResponse.json(
                     {
                         success: false,
-                        error: `🚫 Non-Approved Photo Blocked: ${photoSafety.reason || 'This photo violates MyAdsIndia & Google AdSense safety guidelines.'}`,
+                        error: `🚫 Non-Approved Photo Blocked: ${photoSafety.reason || 'This photo violates NegoBid & Google AdSense safety guidelines.'}`,
                     },
                     { status: 400 }
                 )
@@ -78,12 +78,12 @@ export async function POST(req: NextRequest) {
         const uploadOptions: Record<string, unknown> = isCategoryLibraryUpload
             ? {
                   resource_type: 'image',
-                  folder: 'myadsindia_category_library',
+                  folder: 'negobid_category_library',
                   public_id: `cat_lib_upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
               }
             : {
                   resource_type: 'image',
-                  folder: 'myadsindia_uploads',
+                  folder: 'negobid_uploads',
               }
 
         const uploadResult = await new Promise<{ url?: string; error?: string }>((resolve) => {

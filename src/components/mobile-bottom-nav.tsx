@@ -29,10 +29,10 @@ function MobileBottomNavContent() {
 
   const navItems = [
     { href: '/', label: 'Home', icon: '🏠' },
-    { href: '/ads', label: 'Explore', icon: '🔍' },
-    { href: '/dashboard/user/post', label: 'Post Ad', icon: '➕', isCta: true },
-    { href: '/dashboard/messages', label: 'Chat', icon: '💬', badge: unreadCount },
-    { href: '/dashboard', label: 'Account', icon: '👤' },
+    { href: '/businesses', label: 'Sellers', icon: '🏢' },
+    { href: '/dashboard/user/post', label: 'Post', icon: '➕', isCta: true },
+    { href: '/requirements', label: 'RFQs', icon: '🎯' },
+    { href: '/dashboard/messages', label: 'Deals', icon: '💬', badge: unreadCount },
   ]
 
   return (
@@ -78,11 +78,11 @@ function MobileBottomNavContent() {
                 justifyContent: 'center',
                 textDecoration: 'none',
                 color: 'white',
-                background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
+                background: 'linear-gradient(135deg, #1d4ed8, #059669)',
                 width: '46px',
                 height: '46px',
                 borderRadius: '50%',
-                boxShadow: '0 4px 14px hsl(25 95% 53% / 0.4)',
+                boxShadow: '0 4px 14px rgba(29, 78, 216, 0.38)',
                 transform: 'translateY(-8px)',
                 transition: 'transform 0.15s ease'
               }}

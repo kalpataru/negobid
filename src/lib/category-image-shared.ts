@@ -71,7 +71,7 @@ export function isCategoryStockImageUrl(url?: string | null, extraLibraryUrls?: 
     if (!clean) return false
     const lower = clean.toLowerCase()
     if (lower.startsWith('/images/categories/')) return true
-    if (lower.includes('/myadsindia_category_library/')) return true
+    if (lower.includes('/negobid_category_library/')) return true
     if (lower.includes('/cat_lib_')) return true
     if (extraLibraryUrls && extraLibraryUrls.has(clean)) return true
     return false

@@ -417,7 +417,7 @@ export function resolveEffectiveAdPrivacy(params: {
     const hideRealName = Boolean(adPrivacy.hideName || userPrivacy.hideNamePublicly)
     const publicSellerName = hideRealName
         ? adPrivacy.customDisplayName || userPrivacy.publicAlias || 'Private Seller'
-        : userRealName || 'MyAdsIndia Member'
+        : userRealName || 'NegoBid Member'
 
     const hideProfileLink = Boolean(adPrivacy.hideSellerProfile || userPrivacy.hideSellerProfile)
     const isPrivateListing = Boolean(hideAddress || !canShowPhone || hideRealName || hideProfileLink)

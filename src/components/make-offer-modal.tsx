@@ -122,11 +122,11 @@ export default function MakeOfferModal({
   const generateWhatsAppUrl = () => {
     const formattedOffer = formatPrice(parsedAmount)
     const discountText = discountPercent > 0 ? ` (${discountPercent}% Off)` : ''
-    const msg = `🤝 Counter-Offer for your listing on MyAdsIndia:\n\nAd: "${adTitle}"\nListed Asking Price: ${formatPrice(
+    const msg = `🤝 Counter-Offer for your listing on NegoBid:\n\nProduct/Business: "${adTitle}"\nIndicative Rate: ${formatPrice(
       listingPrice
-    )}\nMy Offer: ${formattedOffer}${discountText}\n${
+    )}\nMy Counter-Offer: ${formattedOffer}${discountText}\n${
       note.trim() ? `Note: "${note.trim()}"\n` : ''
-    }Listing URL: https://myadsindia.com/ads/${adSlug || adId}`
+    }Listing URL: https://negobid.com/ads/${adSlug || adId}`
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
   }
 

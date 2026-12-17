@@ -135,8 +135,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${baseUrl}/logo-icon.png`,
-        width: 1024,
-        height: 1024,
+        width: 512,
+        height: 512,
         alt: 'NegoBid Official Marketplace Logo',
       },
     ],
@@ -409,14 +409,14 @@ export default async function Home() {
           <div className={styles.heroInner}>
             <div className={`${styles.heroPill} animate-slide-up`}>
               <span className={styles.heroLiveDot} aria-hidden />
-              <span>🇮🇳 India-First · 🌍 Global-Ready Two-Way Deal &amp; RFQ Marketplace</span>
+              <span>🇮🇳 India-First · 🌍 Global-Ready Two-Way Seller Catalog &amp; Buyer RFQ Bidding</span>
             </div>
             <h1 className={`${styles.heroTitle} animate-slide-up`}>
-              Buyers Post Requirements.{' '}
-              <span className="text-gradient">Sellers Bid &amp; Negotiate.</span>
+              Sellers List Businesses &amp; Products.{' '}
+              <span className="text-gradient">Buyers Source, Invite Bids &amp; Negotiate.</span>
             </h1>
             <p className={`${styles.heroSub} animate-slide-up`}>
-              Zero spam calls. Post structured procurement RFQs to compare seller bids side-by-side—or list your verified business for inquiries, samples &amp; live counter-offers.
+              Business owners showcase company details, GSTIN &amp; negotiable product catalogs—and bid on live buyer requirements. Buyers search verified sellers or post RFQs with masked phone privacy.
             </p>
 
             {/* Dual Engine Quick Launchpad */}
@@ -426,48 +426,19 @@ export default async function Home() {
                 gridTemplateColumns: 'repeat(auto-fit, minmax(275px, 1fr))',
                 gap: '0.9rem',
                 width: '100%',
-                maxWidth: '820px',
+                maxWidth: '860px',
                 margin: '0.5rem auto 1.15rem',
                 textAlign: 'left',
               }}
             >
-              <Link
-                href="/dashboard/user/post?type=BUYER_REQUIREMENT"
-                style={{
-                  padding: '1rem 1.2rem',
-                  borderRadius: '16px',
-                  background: 'hsl(var(--bg-card))',
-                  border: '1.5px solid rgba(37, 99, 235, 0.35)',
-                  boxShadow: '0 8px 24px rgba(29, 78, 216, 0.1)',
-                  textDecoration: 'none',
-                  color: 'inherit',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.3rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.03em' }}>
-                    🎯 FOR BUYERS · REVERSE BIDDING
-                  </span>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8' }}>Post Free &rarr;</span>
-                </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
-                  Post Requirement &amp; Invite Bids
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
-                  Phone stays masked until you shortlist a seller bid. Compare price, MOQ &amp; delivery days.
-                </div>
-              </Link>
-
               <Link
                 href="/dashboard/user/post?type=SELLER_BUSINESS"
                 style={{
                   padding: '1rem 1.2rem',
                   borderRadius: '16px',
                   background: 'hsl(var(--bg-card))',
-                  border: '1.5px solid rgba(5, 150, 105, 0.38)',
-                  boxShadow: '0 8px 24px rgba(5, 150, 105, 0.1)',
+                  border: '1.5px solid rgba(5, 150, 105, 0.4)',
+                  boxShadow: '0 8px 24px rgba(5, 150, 105, 0.12)',
                   textDecoration: 'none',
                   color: 'inherit',
                   display: 'flex',
@@ -477,15 +448,44 @@ export default async function Home() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#047857', letterSpacing: '0.03em' }}>
-                    🏢 FOR SELLERS &amp; AGENCIES
+                    🏢 FOR BUSINESS OWNERS &amp; SELLERS
                   </span>
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#047857' }}>List Free &rarr;</span>
                 </div>
                 <div style={{ fontSize: '1.02rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
-                  List Your Business &amp; Catalog
+                  List Business &amp; Product Details + Bid on RFQs
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
-                  Receive buyer inquiries, sample requests &amp; counter-offers—and bid on live RFQs.
+                  Publish company profile, GSTIN, MOQ &amp; products—receive buyer counter-offers and bid on buyer requirements.
+                </div>
+              </Link>
+
+              <Link
+                href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                style={{
+                  padding: '1rem 1.2rem',
+                  borderRadius: '16px',
+                  background: 'hsl(var(--bg-card))',
+                  border: '1.5px solid rgba(37, 99, 235, 0.38)',
+                  boxShadow: '0 8px 24px rgba(29, 78, 216, 0.12)',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.3rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#1d4ed8', letterSpacing: '0.03em' }}>
+                    🎯 FOR BUYERS &amp; PROCUREMENT
+                  </span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1d4ed8' }}>Post RFQ &rarr;</span>
+                </div>
+                <div style={{ fontSize: '1.02rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
+                  Post Requirement for Bids &amp; Negotiate Live
+                </div>
+                <div style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
+                  Phone stays masked from spam calls. Compare seller quotes side-by-side or negotiate directly on seller products.
                 </div>
               </Link>
             </div>
@@ -497,11 +497,14 @@ export default async function Home() {
               </div>
 
               <div className={styles.quickChipsBar}>
-                <Link href="/requirements" className={styles.quickChip}>
-                  🎯 Live Buyer RFQs
-                </Link>
                 <Link href="/businesses" className={styles.quickChip}>
-                  🏢 Verified Businesses
+                  🏢 Search Sellers &amp; Products
+                </Link>
+                <Link href="/businesses?view=sellers" className={styles.quickChip}>
+                  ✅ Verified Seller Storefronts
+                </Link>
+                <Link href="/requirements" className={styles.quickChip}>
+                  🎯 Live Buyer RFQs (Bid Now)
                 </Link>
                 <Link href="/ads/category/packaging-printing-branding" className={styles.quickChip}>
                   📦 Packaging &amp; Printing
@@ -594,10 +597,10 @@ export default async function Home() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow}>✦ Marketplace Categories</span>
-              <h2 className={styles.sectionTitle}>Browse by Category</h2>
+              <span className={styles.sectionEyebrow}>✦ Sourcing &amp; Industry Verticals</span>
+              <h2 className={styles.sectionTitle}>Explore Sellers &amp; RFQs by Industry</h2>
               <p className={styles.sectionSub}>
-                Explore verified listings across {CATEGORIES_DATA.length} popular Indian classified categories
+                Find verified manufacturers, wholesalers, agencies, and active buyer requirements across {CATEGORIES_DATA.length} commercial categories
               </p>
             </div>
             <Link href="/ads" className={styles.sectionActionLink}>
@@ -645,14 +648,14 @@ export default async function Home() {
         <div className="container">
           <div className={styles.sectionHeader}>
             <div>
-              <span className={styles.sectionEyebrow}>🗺️ Regional &amp; Metro Directory</span>
-              <h2 className={styles.sectionTitle}>Explore Classifieds by State &amp; City</h2>
+              <span className={styles.sectionEyebrow}>🗺️ Regional Industrial &amp; Sourcing Hubs</span>
+              <h2 className={styles.sectionTitle}>Find Sellers &amp; Buyer RFQs by State &amp; City</h2>
               <p className={styles.sectionSub}>
-                Find hyper-local deals across all 36 Indian States &amp; UTs and {sortedMajorCities.length} commercial city hubs
+                Connect with suppliers and procurement buyers across all 36 Indian States &amp; UTs and {sortedMajorCities.length} commercial city hubs
               </p>
             </div>
-            <Link href="/ads" className={styles.sectionActionLink}>
-              All India Ads &rarr;
+            <Link href="/businesses" className={styles.sectionActionLink}>
+              All India Sellers &rarr;
             </Link>
           </div>
 
@@ -674,22 +677,22 @@ export default async function Home() {
         <AdPlacement type="horizontal" label="Featured Partner Advertisement" hasContent={featuredAds.length > 0} />
       </div>
 
-      {/* ── 5. Beautified 4-Box Architectural "How MyAdsIndia Works" Showcase ── */}
+      {/* ── 5. 4-Box Architectural "How NegoBid Works" Two-Way Deal Showcase ── */}
       <section className={styles.howSection}>
         <div className="container">
           <div className={styles.howShowcaseShell}>
             <div className={styles.howTopRow}>
               <div className={styles.howHeaderCopy}>
-                <span className={styles.sectionEyebrow}>⚡ Transparent, Privacy-First &amp; Structured</span>
-                <h2 className={styles.sectionTitle}>How NegoBid Works</h2>
+                <span className={styles.sectionEyebrow}>⚡ Two-Way Seller Catalogs · Buyer Bidding · Live Counter-Offers</span>
+                <h2 className={styles.sectionTitle}>How NegoBid Works for Sellers &amp; Buyers</h2>
                 <p className={styles.sectionSub}>
-                  Built by business owners to eliminate spam buy-leads and bring structured bidding + negotiation into one network
+                  Built to replace spam buy-leads and static brochures with verified seller product storefronts, competitive RFQ bidding, and structured deal negotiation
                 </p>
               </div>
               <div className={styles.howHeaderActions}>
                 <span className={styles.howGuaranteePill}>🔒 Masked Phone Privacy</span>
                 <Link href="/post-free-ad" className={styles.howPostBtn}>
-                  <span>+ Post RFQ or Business</span>
+                  <span>+ List Business or Post RFQ</span>
                   <span aria-hidden="true">&rarr;</span>
                 </Link>
               </div>
@@ -697,22 +700,23 @@ export default async function Home() {
 
             <div className={styles.howGrid}>
               {/* Box 01 */}
-              <div className={styles.howCard} data-accent="orange">
+              <div className={styles.howCard} data-accent="green">
                 <div className={styles.howCardTop}>
-                  <span className={`${styles.howIconOrb} ${styles.howOrbOrange}`}>
+                  <span className={`${styles.howIconOrb} ${styles.howOrbGreen}`}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                      <circle cx="12" cy="13" r="3" />
+                      <path d="M3 21h18" />
+                      <path d="M5 21V7l8-4v18" />
+                      <path d="M19 21V11l-6-4" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>STEP 01</span>
+                  <span className={styles.howStepPill}>SELLERS</span>
                 </div>
-                <h3 className={styles.howTitle}>Snap &amp; Post Free</h3>
+                <h3 className={styles.howTitle}>List Business &amp; Product Details</h3>
                 <p className={styles.howDesc}>
-                  Upload clear product photos, set your ₹ price &amp; city, and publish your ad live in under 60 seconds.
+                  Manufacturers, wholesalers &amp; agencies list their company profile, 15-digit GSTIN badge, MOQ, lead time, and product catalog for free.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ Free Ads · 90-Day Validity</span>
+                  <span className={styles.howCheckBadge}>✓ GST Badge · Product Storefront</span>
                 </div>
               </div>
 
@@ -721,61 +725,60 @@ export default async function Home() {
                 <div className={styles.howCardTop}>
                   <span className={`${styles.howIconOrb} ${styles.howOrbBlue}`}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" />
-                      <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                      <path d="M2 12h20" />
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>STEP 02</span>
+                  <span className={styles.howStepPill}>BUYERS</span>
                 </div>
-                <h3 className={styles.howTitle}>Get Instant Local Reach</h3>
+                <h3 className={styles.howTitle}>Search Sellers or Post RFQs</h3>
                 <p className={styles.howDesc}>
-                  Reach buyers searching in your city &amp; state—or pin your listing to the top with a ₹99 Spotlight Boost.
+                  Buyers search verified sellers &amp; products directly—or post a Buyer Requirement (RFQ) with masked phone privacy so zero spam calls happen.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ 36 States · 200+ Cities</span>
+                  <span className={styles.howCheckBadge}>✓ Search Products or Invite Bids</span>
                 </div>
               </div>
 
               {/* Box 03 */}
+              <div className={styles.howCard} data-accent="orange">
+                <div className={styles.howCardTop}>
+                  <span className={`${styles.howIconOrb} ${styles.howOrbOrange}`}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m14 13-8.5 8.5a2.12 2.12 0 1 1-3-3L11 10" />
+                      <path d="m16 16 6-6" />
+                      <path d="m8 8 6-6" />
+                      <path d="m9 7 8 8" />
+                    </svg>
+                  </span>
+                  <span className={styles.howStepPill}>BIDDING</span>
+                </div>
+                <h3 className={styles.howTitle}>Sellers Bid on Requirements</h3>
+                <p className={styles.howDesc}>
+                  Sellers submit structured bids (Unit Rate, Total Quote, MOQ, Delivery Days &amp; GST%) on live Buyer RFQs. Buyers compare quotes side-by-side.
+                </p>
+                <div className={styles.howCardFooter}>
+                  <span className={styles.howCheckBadge}>✓ Side-by-Side Bid Matrix</span>
+                </div>
+              </div>
+
+              {/* Box 04 */}
               <div className={styles.howCard} data-accent="purple">
                 <div className={styles.howCardTop}>
                   <span className={`${styles.howIconOrb} ${styles.howOrbPurple}`}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                      <path d="M8 10h.01" />
-                      <path d="M12 10h.01" />
-                      <path d="M16 10h.01" />
+                      <path d="m9 11 2 2 4-4" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>STEP 03</span>
+                  <span className={styles.howStepPill}>NEGOTIATE</span>
                 </div>
-                <h3 className={styles.howTitle}>Chat &amp; Negotiate Live</h3>
+                <h3 className={styles.howTitle}>Negotiate &amp; Print Instant PO</h3>
                 <p className={styles.howDesc}>
-                  Signed-in members send counter-offers, chat securely in real time, or connect on WhatsApp &amp; phone.
+                  Exchange structured Counter-Offer Deal Cards in live chat, request trial samples, award the winning bid, and print an instant Proforma PO.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ Spam-Free Member Chat</span>
-                </div>
-              </div>
-
-              {/* Box 04 */}
-              <div className={styles.howCard} data-accent="green">
-                <div className={styles.howCardTop}>
-                  <span className={`${styles.howIconOrb} ${styles.howOrbGreen}`}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                      <path d="m9 12 2 2 4-4" />
-                    </svg>
-                  </span>
-                  <span className={styles.howStepPill}>STEP 04</span>
-                </div>
-                <h3 className={styles.howTitle}>Inspect &amp; Close at 0% Fee</h3>
-                <p className={styles.howDesc}>
-                  Meet locally in a safe public spot, verify the item in person, and keep 100% of your sale proceeds.
-                </p>
-                <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ 0% Sales Commission</span>
+                  <span className={styles.howCheckBadge}>✓ Live Counter-Offers · Instant PO</span>
                 </div>
               </div>
             </div>
@@ -783,22 +786,24 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 6. Contained Luxury CTA Card ── */}
+      {/* ── 6. Two-Way B2B CTA Banner ── */}
       <section className={styles.ctaBanner}>
         <div className="container">
           <div className={styles.ctaCard}>
             <div className={styles.ctaInner}>
               <div className={styles.ctaText}>
-                <span className={styles.ctaBadge}>🚀 Instant Free Ads Posting Site</span>
-                <h2 className={styles.ctaTitle}>Ready to post free ads &amp; sell locally today?</h2>
-                <p className={styles.ctaSub}>List house rent, vehicles, gadgets, or jobs in 60 seconds and reach buyers in your city with 0% brokerage.</p>
+                <span className={styles.ctaBadge}>🤝 NegoBid Two-Way Deal Network</span>
+                <h2 className={styles.ctaTitle}>Ready to list your business products or get seller bids?</h2>
+                <p className={styles.ctaSub}>
+                  Join Indian &amp; global manufacturers, wholesalers, agencies, and procurement buyers closing deals with zero middleman brokerage.
+                </p>
               </div>
               <div className={styles.ctaActions}>
-                <Link href="/post-free-ad" className={`btn btn-xl ${styles.ctaBtn}`}>
-                  Post Free Ad Now 🚀
+                <Link href="/dashboard/user/post?type=SELLER_BUSINESS" className={`btn btn-xl ${styles.ctaBtn}`}>
+                  🏢 List Business &amp; Products
                 </Link>
-                <Link href="/ads" className={`btn btn-lg ${styles.ctaSecondaryBtn}`}>
-                  Browse Free Ads
+                <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className={`btn btn-lg ${styles.ctaSecondaryBtn}`}>
+                  🎯 Post Requirement for Bids
                 </Link>
               </div>
             </div>
@@ -806,7 +811,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 7. Pan-India Popular Local Searches & Category × State SEO Matrix (Above Footer) ── */}
+      {/* ── 7. Pan-India Industrial Hubs & Two-Way Sourcing Matrix (Above Footer) ── */}
       <section className={styles.seoShowcaseSection}>
         <div className="container">
           <div className={styles.seoShowcaseShell}>
@@ -820,13 +825,13 @@ export default async function Home() {
                     <rect y="8" width="16" height="4" rx="1" fill="#138808" />
                     <circle cx="8" cy="6" r="1.35" stroke="#1E3A8A" strokeWidth="0.9" />
                   </svg>
-                  <span>Pan-India Marketplace Directory</span>
+                  <span>India-First · Global Sourcing Network</span>
                 </span>
                 <h2 className={styles.seoTitle}>
-                  Free Ads, Ads Posting Site &amp; Local Classifieds in Your City
+                  Two-Way Buyer Requirement Bidding (RFQ) &amp; Verified Seller Business Marketplace
                 </h2>
                 <p className={styles.seoDesc}>
-                  Welcome to <strong>MyAdsIndia</strong> (<strong>My Ads</strong>) — India&apos;s trusted <strong>free classified site</strong> and <strong>ads posting site</strong> across all 36 States &amp; UTs. Browse <strong>ads in my city</strong> across Mumbai, New Delhi, Bengaluru, Hyderabad, Chennai, Pune, Kolkata &amp; Bhubaneswar, post <strong>free ads for house rent</strong> &amp; flats with zero brokerage, trade used cars, bikes &amp; smartphones, or <strong>post ads</strong> for local jobs &amp; services across 200+ Indian cities.
+                  Welcome to <strong>NegoBid</strong> (<strong>negobid.com</strong>) — where <strong>business owners and sellers</strong> publish verified company details, GSTIN badges, and negotiable product catalogs while bidding on live procurement requirements, and where <strong>buyers</strong> search verified suppliers, request samples, send structured counter-offers, or post <strong>Buyer Requirements (RFQs)</strong> across Mumbai, Delhi NCR, Bengaluru, Surat, Ahmedabad, Pune, Hyderabad, Chennai, Kolkata &amp; Bhubaneswar.
                 </p>
               </div>
 
@@ -836,15 +841,15 @@ export default async function Home() {
                   <span className={styles.seoMetricLabel}>States &amp; UTs</span>
                 </div>
                 <div className={styles.seoMetricBox}>
-                  <span className={styles.seoMetricValue}>200+</span>
-                  <span className={styles.seoMetricLabel}>Cities Live</span>
+                  <span className={styles.seoMetricValue}>5</span>
+                  <span className={styles.seoMetricLabel}>Currencies</span>
                 </div>
                 <div className={styles.seoMetricBox}>
                   <span className={styles.seoMetricValue}>0%</span>
-                  <span className={styles.seoMetricLabel}>Brokerage</span>
+                  <span className={styles.seoMetricLabel}>Spam Calls</span>
                 </div>
-                <Link href="/ads" className={styles.seoExploreBtn}>
-                  <span>Explore All</span>
+                <Link href="/businesses" className={styles.seoExploreBtn}>
+                  <span>Find Sellers</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
@@ -853,7 +858,7 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* Structured Two-Lane Quick-Jump Band (Metro Hubs + Trending Categories) */}
+            {/* Structured Two-Lane Quick-Jump Band (Industrial Hubs + Popular Sourcing) */}
             <div className={styles.seoQuickBand}>
               <div className={styles.seoQuickRow}>
                 <span className={styles.seoLaneLabel}>
@@ -861,20 +866,21 @@ export default async function Home() {
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
-                  <span>Metro Hubs</span>
+                  <span>Industrial Hubs</span>
                 </span>
                 <div className={styles.seoQuickPills}>
                   {[
                     { label: 'Mumbai', href: '/ads/state/maharashtra/city/mumbai' },
-                    { label: 'Bengaluru', href: '/ads/state/karnataka/city/bengaluru' },
+                    { label: 'Surat', href: '/ads/state/gujarat/city/surat' },
+                    { label: 'Ahmedabad', href: '/ads/state/gujarat/city/ahmedabad' },
                     { label: 'New Delhi', href: '/ads/state/delhi/city/new-delhi' },
+                    { label: 'Bengaluru', href: '/ads/state/karnataka/city/bengaluru' },
+                    { label: 'Pune', href: '/ads/state/maharashtra/city/pune' },
                     { label: 'Hyderabad', href: '/ads/state/telangana/city/hyderabad' },
                     { label: 'Chennai', href: '/ads/state/tamil-nadu/city/chennai' },
-                    { label: 'Pune', href: '/ads/state/maharashtra/city/pune' },
+                    { label: 'Coimbatore', href: '/ads/state/tamil-nadu/city/coimbatore' },
+                    { label: 'Ludhiana', href: '/ads/state/punjab/city/ludhiana' },
                     { label: 'Kolkata', href: '/ads/state/west-bengal/city/kolkata' },
-                    { label: 'Ahmedabad', href: '/ads/state/gujarat/city/ahmedabad' },
-                    { label: 'Jaipur', href: '/ads/state/rajasthan/city/jaipur' },
-                    { label: 'Lucknow', href: '/ads/state/uttar-pradesh/city/lucknow' },
                     { label: 'Bhubaneswar', href: '/ads/state/odisha/city/bhubaneswar' },
                   ].map(city => (
                     <Link key={city.label} href={city.href} className={styles.seoCityPill}>
@@ -893,25 +899,22 @@ export default async function Home() {
                     <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
                     <polyline points="16 7 22 7 22 13" />
                   </svg>
-                  <span>Top Searches</span>
+                  <span>Quick Actions</span>
                 </span>
                 <div className={styles.seoQuickPills}>
-                  <Link href="/ads" className={styles.seoFeaturedPill}>
-                    <span>All Free Ads</span>
+                  <Link href="/businesses" className={styles.seoFeaturedPill}>
+                    <span>Search All Sellers &amp; Products</span>
                     <span aria-hidden="true">&rarr;</span>
                   </Link>
                   {[
-                    { label: 'Post Free Ads', href: '/post-free-ad' },
-                    { label: 'Free Ads for House Rent', href: '/ads/category/real-estate/topic/house-rent' },
-                    { label: 'Ads in My City', href: '/ads' },
-                    { label: 'House for Rent in Mumbai', href: '/ads/category/real-estate/topic/house-rent/state/maharashtra/city/mumbai' },
-                    { label: 'Buy Used Car in Bangalore', href: '/ads/category/vehicles/topic/used-cars/state/karnataka/city/bengaluru' },
-                    { label: 'Used Cars & SUVs for Sale', href: '/ads/category/vehicles/topic/used-cars' },
-                    { label: 'Plots & Land for Sale', href: '/ads/category/real-estate/topic/plots-land' },
-                    { label: 'Flats & Apartments for Rent', href: '/ads/category/real-estate/topic/flats-apartments' },
-                    { label: 'Office & Shop Space Rent', href: '/ads/category/real-estate/topic/office-rent-buy' },
-                    { label: 'Restaurants, Cafes & Shops', href: '/ads/category/business/topic/restaurants-cafes' },
-                    { label: 'Work From Home & Local Jobs', href: '/ads/category/jobs' },
+                    { label: 'Live Buyer RFQs Open for Bids', href: '/requirements' },
+                    { label: 'Verified Seller Companies', href: '/businesses?view=sellers' },
+                    { label: 'List Business & Product Catalog', href: '/dashboard/user/post?type=SELLER_BUSINESS' },
+                    { label: 'Post Buyer Requirement (RFQ)', href: '/dashboard/user/post?type=BUYER_REQUIREMENT' },
+                    { label: 'Corrugated Box & Pouch Suppliers', href: '/ads/category/packaging-printing-branding' },
+                    { label: 'Industrial Machinery & Metals', href: '/ads/category/industrial-machinery-raw-materials' },
+                    { label: 'Bulk Garments & FMCG Wholesalers', href: '/ads/category/wholesale-apparel-fmcg' },
+                    { label: 'Web, App & B2B Agencies', href: '/ads/category/b2b-services-it-agencies' },
                   ].map(tag => (
                     <Link key={tag.label} href={tag.href} className={styles.seoSearchPill}>
                       {tag.label}
@@ -921,40 +924,35 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* 4 Structured Category Directory Cards */}
+            {/* 4 Structured B2B Industry Directory Cards */}
             <div className={styles.bottomKeywordsGrid}>
               <div className={styles.seoDirectoryCard}>
                 <div className={styles.seoDirectoryHeader}>
-                  <span className={styles.seoDirectoryIcon}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                      <polyline points="9 22 9 12 15 12 15 22" />
-                    </svg>
-                  </span>
-                  <h3 className={styles.seoDirectoryTitle}>Real Estate &amp; Homes</h3>
+                  <span className={styles.seoDirectoryIcon}>📦</span>
+                  <h3 className={styles.seoDirectoryTitle}>Packaging, Printing &amp; Branding</h3>
                 </div>
                 <ul className={styles.seoDirectoryList}>
                   <li>
-                    <Link href="/ads/category/real-estate/state/maharashtra" className={styles.seoDirectoryLink}>
-                      <span>Mumbai &amp; Pune Flats for Rent</span>
+                    <Link href="/ads/category/packaging-printing-branding?sub=Corrugated+Boxes+%26+Cartons" className={styles.seoDirectoryLink}>
+                      <span>Corrugated Boxes &amp; Custom Cartons</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/real-estate/state/karnataka" className={styles.seoDirectoryLink}>
-                      <span>Bangalore Apartments &amp; Plots</span>
+                    <Link href="/ads/category/packaging-printing-branding?sub=Stand-Up+Pouches+%26+Flexible+Packaging" className={styles.seoDirectoryLink}>
+                      <span>Stand-Up Pouches &amp; Flexible Packaging</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/real-estate/state/delhi" className={styles.seoDirectoryLink}>
-                      <span>Delhi NCR PG, Flats &amp; Offices</span>
+                    <Link href="/ads/category/packaging-printing-branding?sub=Product+Labels%2C+Stickers+%26+Barcodes" className={styles.seoDirectoryLink}>
+                      <span>Product Labels, Stickers &amp; Barcodes</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/post-free-ad" className={styles.seoDirectoryLink}>
-                      <span>Post Property &amp; House Rent Ad Free</span>
+                    <Link href="/requirements?category=Packaging%2C+Printing+%26+Branding" className={styles.seoDirectoryLink}>
+                      <span>Bid on Packaging Buyer RFQs</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
@@ -963,38 +961,31 @@ export default async function Home() {
 
               <div className={styles.seoDirectoryCard}>
                 <div className={styles.seoDirectoryHeader}>
-                  <span className={styles.seoDirectoryIcon}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
-                      <circle cx="7" cy="17" r="2" />
-                      <path d="M9 17h6" />
-                      <circle cx="17" cy="17" r="2" />
-                    </svg>
-                  </span>
-                  <h3 className={styles.seoDirectoryTitle}>Cars, Bikes &amp; Scooters</h3>
+                  <span className={styles.seoDirectoryIcon}>🏭</span>
+                  <h3 className={styles.seoDirectoryTitle}>Industrial &amp; Raw Materials</h3>
                 </div>
                 <ul className={styles.seoDirectoryList}>
                   <li>
-                    <Link href="/ads/category/vehicles/state/delhi" className={styles.seoDirectoryLink}>
-                      <span>Used Cars for Sale in Delhi NCR</span>
+                    <Link href="/ads/category/industrial-machinery-raw-materials?sub=Industrial+Machinery+%26+Spare+Parts" className={styles.seoDirectoryLink}>
+                      <span>Industrial Machinery &amp; Spare Parts</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/bikes-scooters" className={styles.seoDirectoryLink}>
-                      <span>Second Hand Bikes &amp; Scooters</span>
+                    <Link href="/ads/category/industrial-machinery-raw-materials?sub=Metals%2C+Steel%2C+Pipes+%26+Fabrication" className={styles.seoDirectoryLink}>
+                      <span>Metals, Steel, Pipes &amp; Fabrication</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/vehicles/state/tamil-nadu" className={styles.seoDirectoryLink}>
-                      <span>Pre-Owned SUVs &amp; Cars in Chennai</span>
+                    <Link href="/ads/category/industrial-machinery-raw-materials?sub=Plastics%2C+Polymers+%26+Packaging+Raw+Material" className={styles.seoDirectoryLink}>
+                      <span>Polymers, Resins &amp; Raw Materials</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/post-free-ad" className={styles.seoDirectoryLink}>
-                      <span>Sell Your Car or Bike Free</span>
+                    <Link href="/requirements?category=Industrial%2C+Machinery+%26+Raw+Materials" className={styles.seoDirectoryLink}>
+                      <span>Bid on Industrial Buyer RFQs</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
@@ -1003,36 +994,31 @@ export default async function Home() {
 
               <div className={styles.seoDirectoryCard}>
                 <div className={styles.seoDirectoryHeader}>
-                  <span className={styles.seoDirectoryIcon}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
-                      <path d="M12 18h.01" />
-                    </svg>
-                  </span>
-                  <h3 className={styles.seoDirectoryTitle}>Mobiles, Laptops &amp; Tech</h3>
+                  <span className={styles.seoDirectoryIcon}>🧥</span>
+                  <h3 className={styles.seoDirectoryTitle}>Wholesale, Apparel &amp; FMCG</h3>
                 </div>
                 <ul className={styles.seoDirectoryList}>
                   <li>
-                    <Link href="/ads/category/mobiles" className={styles.seoDirectoryLink}>
-                      <span>Used iPhones &amp; 5G Smartphones</span>
+                    <Link href="/ads/category/wholesale-apparel-fmcg?sub=Bulk+T-Shirts%2C+Uniforms+%26+Garments" className={styles.seoDirectoryLink}>
+                      <span>Bulk T-Shirts, Uniforms &amp; Garments</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/electronics/state/maharashtra" className={styles.seoDirectoryLink}>
-                      <span>Pre-Owned Laptops &amp; MacBooks</span>
+                    <Link href="/ads/category/wholesale-apparel-fmcg?sub=Fabrics%2C+Yarn+%26+Textile+Mills" className={styles.seoDirectoryLink}>
+                      <span>Fabrics, Yarn &amp; Textile Manufacturers</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/electronics" className={styles.seoDirectoryLink}>
-                      <span>Smart TVs, ACs &amp; Appliances</span>
+                    <Link href="/ads/category/wholesale-apparel-fmcg?sub=Corporate+Gifting+%26+Promotional+Items" className={styles.seoDirectoryLink}>
+                      <span>Corporate Gifting &amp; Merchandise</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/furniture" className={styles.seoDirectoryLink}>
-                      <span>Home &amp; Office Furniture Deals</span>
+                    <Link href="/ads/category/wholesale-apparel-fmcg?sub=FMCG%2C+Spices%2C+Dry+Fruits+%26+Agro+Bulk" className={styles.seoDirectoryLink}>
+                      <span>FMCG, Spices &amp; Agro Wholesale</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
@@ -1041,36 +1027,31 @@ export default async function Home() {
 
               <div className={styles.seoDirectoryCard}>
                 <div className={styles.seoDirectoryHeader}>
-                  <span className={styles.seoDirectoryIcon}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    </svg>
-                  </span>
-                  <h3 className={styles.seoDirectoryTitle}>Jobs &amp; Local Services</h3>
+                  <span className={styles.seoDirectoryIcon}>💻</span>
+                  <h3 className={styles.seoDirectoryTitle}>B2B Services, IT &amp; Agencies</h3>
                 </div>
                 <ul className={styles.seoDirectoryList}>
                   <li>
-                    <Link href="/ads/category/jobs/state/karnataka" className={styles.seoDirectoryLink}>
-                      <span>IT, Sales &amp; Office Jobs</span>
+                    <Link href="/ads/category/b2b-services-it-agencies?sub=Web%2C+Ecommerce+%26+Mobile+App+Development" className={styles.seoDirectoryLink}>
+                      <span>Web, Ecommerce &amp; App Development</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/jobs" className={styles.seoDirectoryLink}>
-                      <span>Work From Home &amp; Part-Time</span>
+                    <Link href="/ads/category/b2b-services-it-agencies?sub=Digital+Marketing%2C+SEO+%26+Branding+Agencies" className={styles.seoDirectoryLink}>
+                      <span>Digital Marketing &amp; SEO Agencies</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/ads/category/services" className={styles.seoDirectoryLink}>
-                      <span>Home Repair, Packers &amp; Tutors</span>
+                    <Link href="/ads/category/b2b-services-it-agencies?sub=CA%2C+GST%2C+Trademark+%26+Legal+Compliance" className={styles.seoDirectoryLink}>
+                      <span>CA, GST, Trademark &amp; Compliance</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
                   <li>
-                    <Link href="/post-free-ad" className={styles.seoDirectoryLink}>
-                      <span>Post Job Vacancy for Free</span>
+                    <Link href="/ads/category/b2b-services-it-agencies?sub=B2B+Cargo%2C+Freight+%26+Warehousing" className={styles.seoDirectoryLink}>
+                      <span>B2B Cargo, Freight &amp; Warehousing</span>
                       <span className={styles.seoDirectoryArrow} aria-hidden="true">&rsaquo;</span>
                     </Link>
                   </li>
@@ -1078,7 +1059,7 @@ export default async function Home() {
               </div>
             </div>
 
-            {/* Editorial Consumer Education & Buyer Inspection Guides Strip */}
+            {/* Procurement & Seller Verification Guides Strip */}
             <div
               style={{
                 marginTop: '1.25rem',
@@ -1097,7 +1078,7 @@ export default async function Home() {
                 }}
               >
                 <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                  📘 Indian Buyer Safety &amp; Pre-Owned Inspection Checklists
+                  📘 Procurement Verification &amp; Deal Safety Checklists
                 </h3>
                 <Link
                   href="/guides"
@@ -1113,7 +1094,7 @@ export default async function Home() {
                   gap: '0.65rem',
                 }}
               >
-                {BUYER_GUIDES.map(guide => (
+                {BUYER_GUIDES.slice(0, 4).map(guide => (
                   <Link
                     key={guide.slug}
                     href={`/guides/${guide.slug}`}

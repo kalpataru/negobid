@@ -46,7 +46,7 @@ export function evaluateLivePolicyViolation(params: {
       title: blocked.alertTitle || '🚫 Non-Approved Text Detected',
       message:
         blocked.alertMessage ||
-        'Your text contains prohibited, illegal, or AdSense-restricted keywords that cannot be published on MyAdsIndia.',
+        'Your text contains prohibited, illegal, or AdSense-restricted keywords that cannot be published on NegoBid.',
     }
   }
 
@@ -59,7 +59,7 @@ export function evaluateLivePolicyViolation(params: {
       severity: 'danger',
       title: '🚫 Non-Approved Post Format Detected',
       message:
-        'SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not approved on MyAdsIndia. Please describe a genuine local item, job, or service.',
+        'SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not approved on NegoBid. Please describe a genuine local item, job, or service.',
     }
   }
 

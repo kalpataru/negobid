@@ -16,7 +16,7 @@ export default function InstallAppBtn({ className, style }: { className?: string
         fontWeight: 750,
         ...style
       }}
-      title="Install MyAdsIndia App on your Phone"
+      title="Install NegoBid App on your Phone"
     >
       <span>📲</span>
       <span>Install Mobile App</span>

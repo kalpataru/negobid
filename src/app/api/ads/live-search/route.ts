@@ -9,9 +9,27 @@ import { slugify } from '@/lib/seo'
 const AD_CARD_SELECT = {
   id: true,
   slug: true,
+  listingType: true,
   title: true,
   description: true,
   price: true,
+  currencyCode: true,
+  countryCode: true,
+  quantity: true,
+  unit: true,
+  budgetMin: true,
+  budgetMax: true,
+  deliveryTimeline: true,
+  rfqPrivacyMode: true,
+  requireGstSeller: true,
+  awardedBidId: true,
+  bidCount: true,
+  companyName: true,
+  businessType: true,
+  gstin: true,
+  moq: true,
+  moqUnit: true,
+  serviceCoverage: true,
   category: true,
   images: true,
   city: true,
@@ -26,6 +44,8 @@ const AD_CARD_SELECT = {
       id: true,
       name: true,
       role: true,
+      companyName: true,
+      gstVerified: true,
     },
   },
 }
@@ -42,8 +62,12 @@ export async function GET(request: Request) {
     const minPrice = (searchParams.get('minPrice') || '').trim()
     const maxPrice = (searchParams.get('maxPrice') || '').trim()
     const sort = (searchParams.get('sort') || 'newest').trim()
+    const listingType = (searchParams.get('type') || '').trim()
 
     const where: any = getActiveAdWhere()
+    if (listingType === 'SELLER_BUSINESS' || listingType === 'BUYER_REQUIREMENT') {
+      where.listingType = listingType
+    }
     if (category) where.category = category
     if (state) where.state = state
 
@@ -57,6 +81,7 @@ export async function GET(request: Request) {
 
       const primaryOr: any[] = [
         { title: { contains: q, mode: 'insensitive' as const } },
+        { companyName: { contains: q, mode: 'insensitive' as const } },
         { description: { contains: q, mode: 'insensitive' as const } },
         { category: { contains: q, mode: 'insensitive' as const } },
         { customCategory: { contains: q, mode: 'insensitive' as const } },
@@ -65,6 +90,8 @@ export async function GET(request: Request) {
         { district: { contains: q, mode: 'insensitive' as const } },
         { locality: { contains: q, mode: 'insensitive' as const } },
         { location: { contains: q, mode: 'insensitive' as const } },
+        { user: { companyName: { contains: q, mode: 'insensitive' as const } } },
+        { user: { name: { contains: q, mode: 'insensitive' as const } } },
       ]
 
       if (tokens.length > 1) {

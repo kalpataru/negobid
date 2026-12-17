@@ -26,7 +26,7 @@ export default function ShareWidget({ title }: ShareWidgetProps) {
     }
   }
 
-  const shareHeadline = `Check out this listing on MyAdsIndia: ${title}`
+  const shareHeadline = `Check out this listing on NegoBid: ${title}`
   const shareText = `${shareHeadline} - ${currentUrl}`
 
   const shareLinks = {

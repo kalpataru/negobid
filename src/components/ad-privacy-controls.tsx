@@ -73,7 +73,7 @@ export default function AdPrivacyControls({
                 key: orderData.key_id,
                 amount: orderData.amount,
                 currency: orderData.currency || 'INR',
-                name: 'MyAdsIndia',
+                name: 'NegoBid',
                 description: '₹99 Privacy Shield — Hide Address & Personal Details',
                 order_id: orderData.order_id,
                 theme: { color: '#ff6b00' },

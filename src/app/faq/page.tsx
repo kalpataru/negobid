@@ -5,7 +5,7 @@ import { getFaqSchema, getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: 'FAQ – Frequently Asked Questions',
-    description: 'Find fast answers to FAQs on MyAdsIndia. Learn how to post free ads, contact sellers safely, manage listings, and buy used items across India.',
+    description: 'Find fast answers to FAQs on NegoBid. Learn how to post free ads, contact sellers safely, manage listings, and buy used items across India.',
     robots: {
         index: true,
         follow: true,
@@ -18,18 +18,18 @@ export const metadata: Metadata = {
         },
     },
     alternates: {
-        canonical: 'https://myadsindia.com/faq',
+        canonical: 'https://negobid.com/faq',
     },
     openGraph: {
-        title: 'FAQ – MyAdsIndia Help Center',
-        description: 'Answers to the most common questions about using MyAdsIndia.',
-        url: 'https://myadsindia.com/faq',
+        title: 'FAQ – NegoBid Help Center',
+        description: 'Answers to the most common questions about using NegoBid.',
+        url: 'https://negobid.com/faq',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'FAQ – MyAdsIndia Help Center',
-        description: 'Answers to the most common questions about using MyAdsIndia.',
+        title: 'FAQ – NegoBid Help Center',
+        description: 'Answers to the most common questions about using NegoBid.',
     },
 }
 

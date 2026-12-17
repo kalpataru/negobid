@@ -63,7 +63,7 @@ export const AD_REJECTION_PRESETS: AdRejectionPreset[] = [
         shortLabel: 'Duplicate Ad',
         label: 'Duplicate Listing',
         defaultMessage:
-            'You already have a similar listing on MyAdsIndia. Please edit or renew your existing ad instead of posting duplicate copies.',
+            'You already have a similar listing on NegoBid. Please edit or renew your existing ad instead of posting duplicate copies.',
     },
     {
         code: 'POLICY_VIOLATION',
@@ -71,7 +71,7 @@ export const AD_REJECTION_PRESETS: AdRejectionPreset[] = [
         shortLabel: 'Policy Issue',
         label: 'Marketplace Policy / Prohibited Content',
         defaultMessage:
-            'This listing includes restricted claims or content not permitted under MyAdsIndia community guidelines. Please remove restricted items/claims and repost if eligible.',
+            'This listing includes restricted claims or content not permitted under NegoBid community guidelines. Please remove restricted items/claims and repost if eligible.',
     },
     {
         code: 'CUSTOM',

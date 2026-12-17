@@ -2,7 +2,7 @@ import 'server-only'
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 
-const DEFAULT_SECRET_FALLBACK = 'myadsindia_secure_jwt_session_secret_key_2026_at_least_32_chars!'
+const DEFAULT_SECRET_FALLBACK = 'negobid_secure_jwt_session_secret_key_2026_at_least_32_chars!'
 
 const secretKey = (process.env.SESSION_SECRET && process.env.SESSION_SECRET.trim().length >= 16)
     ? process.env.SESSION_SECRET.trim()

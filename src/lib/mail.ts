@@ -16,8 +16,8 @@ if (resendApiKey) {
 }
 
 // Use a trusted branded mailbox instead of noreply@ to improve primary inbox delivery
-const resendFromEmail = process.env.RESEND_FROM_EMAIL || 'MyAdsIndia <hello@myadsindia.com>'
-const resendReplyTo = process.env.RESEND_REPLY_TO || 'info@myadsindia.com'
+const resendFromEmail = process.env.RESEND_FROM_EMAIL || 'NegoBid <hello@negobid.com>'
+const resendReplyTo = process.env.RESEND_REPLY_TO || 'support@negobid.com'
 
 function escapeHtml(value: string): string {
   return (value || '')
@@ -56,8 +56,8 @@ function buildBrandedEmailHtml({
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 8px 28px rgba(15,23,42,0.06);">
               <!-- Brand Gradient Header -->
               <tr>
-                <td style="background:linear-gradient(135deg,#ff6b00 0%,#e11d48 100%);padding:26px 28px;text-align:center;">
-                  <div style="font-size:24px;font-weight:900;letter-spacing:-0.03em;color:#ffffff;margin:0;">MyAdsIndia</div>
+                <td style="background:linear-gradient(135deg,#1d4ed8 0%,#059669 100%);padding:26px 28px;text-align:center;">
+                  <div style="font-size:24px;font-weight:900;letter-spacing:-0.03em;color:#ffffff;margin:0;">NegoBid</div>
                   <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.9);margin-top:4px;">${escapeHtml(eyebrow)}</div>
                 </td>
               </tr>
@@ -77,14 +77,14 @@ function buildBrandedEmailHtml({
                 <td style="padding:18px 28px 24px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
                   ${footerNote ? `<p style="margin:0 0 10px;font-size:12px;line-height:1.5;color:#64748b;">${footerNote}</p>` : ''}
                   <p style="margin:0;font-size:12px;color:#94a3b8;">
-                    <a href="${siteUrl}" style="color:#ea580c;text-decoration:none;font-weight:700;">myadsindia.com</a>
+                    <a href="${siteUrl}" style="color:#1d4ed8;text-decoration:none;font-weight:700;">negobid.com</a>
                     &nbsp;&middot;&nbsp;
-                    <a href="${siteUrl}/ads" style="color:#64748b;text-decoration:none;">Browse Ads</a>
+                    <a href="${siteUrl}/ads" style="color:#64748b;text-decoration:none;">Explore Sellers & RFQs</a>
                     &nbsp;&middot;&nbsp;
                     <a href="${siteUrl}/contact" style="color:#64748b;text-decoration:none;">Contact Support</a>
                   </p>
                   <p style="margin:8px 0 0;font-size:11px;color:#94a3b8;">
-                    &copy; ${year} MyAdsIndia Marketplace. All rights reserved.
+                    &copy; ${year} NegoBid Marketplace. All rights reserved.
                   </p>
                 </td>
               </tr>
@@ -100,7 +100,7 @@ function buildPrimaryButton(href: string, label: string): string {
   return `
   <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:22px auto;">
     <tr>
-      <td align="center" style="border-radius:10px;background:linear-gradient(135deg,#ff6b00 0%,#e11d48 100%);box-shadow:0 6px 16px rgba(255,107,0,0.28);">
+      <td align="center" style="border-radius:10px;background:linear-gradient(135deg,#1d4ed8 0%,#059669 100%);box-shadow:0 6px 16px rgba(29,78,216,0.28);">
         <a href="${href}" target="_blank" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:800;color:#ffffff;text-decoration:none;border-radius:10px;">
           ${label}
         </a>
@@ -112,11 +112,11 @@ function buildPrimaryButton(href: string, label: string): string {
 function buildVerificationLinkBlock(verifyLink: string): string {
   return `
     ${buildPrimaryButton(verifyLink, 'Verify My Email Address')}
-    <div style="margin-top:18px;padding:14px 16px;background-color:#fff7ed;border:1px solid #fed7aa;border-radius:10px;">
-      <div style="font-size:12px;font-weight:700;color:#9a3412;margin-bottom:6px;">
+    <div style="margin-top:18px;padding:14px 16px;background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;">
+      <div style="font-size:12px;font-weight:700;color:#1e40af;margin-bottom:6px;">
         Button not working? Click or paste this verification link in your browser:
       </div>
-      <a href="${verifyLink}" style="font-size:12px;line-height:1.5;color:#ea580c;word-break:break-all;text-decoration:underline;">
+      <a href="${verifyLink}" style="font-size:12px;line-height:1.5;color:#1d4ed8;word-break:break-all;text-decoration:underline;">
         ${verifyLink}
       </a>
     </div>`
@@ -142,7 +142,7 @@ export async function sendWelcomeEmail(
   const bodyHtml = verifyLink
     ? `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Hi ${safeName}, thank you for joining <strong>MyAdsIndia</strong>! Your account is ready.
+        Hi ${safeName}, thank you for joining <strong>NegoBid</strong>! Your account is ready.
       </p>
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
         Please click the button below to verify your email address so your free classified ads can go live quickly and reach local buyers across India:
@@ -151,28 +151,28 @@ export async function sendWelcomeEmail(
     `
     : `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Hi ${safeName}, welcome to <strong>MyAdsIndia</strong>! Post up to 5 free classified ads every month with 0% commission.
+        Hi ${safeName}, welcome to <strong>NegoBid</strong>! Post up to 5 free classified ads every month with 0% commission.
       </p>
       ${buildPrimaryButton(postUrl, 'Post Your First Free Ad')}
     `
 
   const html = buildBrandedEmailHtml({
     eyebrow: 'Welcome',
-    heading: `Welcome to MyAdsIndia, ${safeName}!`,
+    heading: `Welcome to NegoBid, ${safeName}!`,
     bodyHtml,
     footerNote: 'This verification link expires in 24 hours. If you did not create this account, you can safely ignore this message.',
   })
 
   const text = verifyLink
-    ? `Welcome to MyAdsIndia, ${userName || 'there'}!\n\nVerify your email address by opening this link:\n${verifyLink}\n\nThis link expires in 24 hours.`
-    : `Welcome to MyAdsIndia, ${userName || 'there'}!\n\nStart posting free classified ads: ${postUrl}`
+    ? `Welcome to NegoBid, ${userName || 'there'}!\n\nVerify your email address by opening this link:\n${verifyLink}\n\nThis link expires in 24 hours.`
+    : `Welcome to NegoBid, ${userName || 'there'}!\n\nStart posting free classified ads: ${postUrl}`
 
   try {
     const { data, error } = await resend.emails.send({
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Welcome to MyAdsIndia!',
+      subject: 'Welcome to NegoBid!',
       html,
       text,
     })
@@ -208,7 +208,7 @@ export async function sendVerificationEmail(
 
   const bodyHtml = `
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-      Hi ${safeName}, please verify your email address for <strong>MyAdsIndia</strong> by clicking the button below:
+      Hi ${safeName}, please verify your email address for <strong>NegoBid</strong> by clicking the button below:
     </p>
     <div style="margin:14px 0;padding:12px 16px;background-color:#f8fafc;border-left:4px solid #ff6b00;border-radius:0 8px 8px 0;">
       <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:4px;">What verification unlocks:</div>
@@ -227,14 +227,14 @@ export async function sendVerificationEmail(
     footerNote: 'This verification link is valid for 24 hours. If you did not request this email, you can ignore it safely.',
   })
 
-  const text = `Hi ${userName || 'there'},\n\nPlease verify your MyAdsIndia email address by clicking this link:\n${verifyLink}\n\nThis link expires in 24 hours.`
+  const text = `Hi ${userName || 'there'},\n\nPlease verify your NegoBid email address by clicking this link:\n${verifyLink}\n\nThis link expires in 24 hours.`
 
   try {
     const { data, error } = await resend.emails.send({
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Verify your MyAdsIndia email address',
+      subject: 'Verify your NegoBid email address',
       html,
       text,
     })
@@ -267,7 +267,7 @@ export async function sendProfileUpdateEmail(toEmail: string, userName: string) 
     heading: 'Your profile was updated',
     bodyHtml: `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Hello ${safeName}, your MyAdsIndia profile details were recently updated.
+        Hello ${safeName}, your NegoBid profile details were recently updated.
       </p>
       <div style="padding:12px 16px;background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;font-size:13px;line-height:1.55;color:#991b1b;font-weight:600;">
         If you did not make this change, please reset your password immediately or contact <a href="mailto:${resendReplyTo}" style="color:#b91c1c;">${resendReplyTo}</a>.
@@ -280,9 +280,9 @@ export async function sendProfileUpdateEmail(toEmail: string, userName: string) 
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Your MyAdsIndia profile was updated',
+      subject: 'Your NegoBid profile was updated',
       html,
-      text: `Hello ${userName || 'User'}, your MyAdsIndia profile was recently updated. If this was not you, contact ${resendReplyTo} immediately.`,
+      text: `Hello ${userName || 'User'}, your NegoBid profile was recently updated. If this was not you, contact ${resendReplyTo} immediately.`,
     })
 
     if (error) {
@@ -312,11 +312,11 @@ export async function sendPasswordResetEmail(toEmail: string, userName: string, 
     heading: 'Reset your password',
     bodyHtml: `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Hello ${safeName}, we received a request to reset your MyAdsIndia account password. Click below to choose a new password:
+        Hello ${safeName}, we received a request to reset your NegoBid account password. Click below to choose a new password:
       </p>
       ${buildPrimaryButton(resetLink, 'Reset Password')}
       <div style="margin-top:16px;padding:12px 14px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;word-break:break-all;">
-        Or open this link: <a href="${resetLink}" style="color:#ea580c;">${resetLink}</a>
+        Or open this link: <a href="${resetLink}" style="color:#1d4ed8;">${resetLink}</a>
       </div>
     `,
     footerNote: 'This password reset link expires in 1 hour. If you did not request a reset, you can ignore this email.',
@@ -327,9 +327,9 @@ export async function sendPasswordResetEmail(toEmail: string, userName: string, 
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Reset your MyAdsIndia password',
+      subject: 'Reset your NegoBid password',
       html,
-      text: `Hello ${userName || 'User'}, reset your MyAdsIndia password using this link (valid for 1 hour):\n${resetLink}`,
+      text: `Hello ${userName || 'User'}, reset your NegoBid password using this link (valid for 1 hour):\n${resetLink}`,
     })
 
     if (error) {
@@ -384,7 +384,7 @@ export async function sendBruteForceSecurityAlertEmail({
     timeStyle: 'short',
   })
 
-  const accountBadge = isAdminAccount ? 'Admin Account' : 'MyAdsIndia Account'
+  const accountBadge = isAdminAccount ? 'Admin Account' : 'NegoBid Account'
 
   const html = buildBrandedEmailHtml({
     eyebrow: 'Urgent Security Alert',
@@ -415,7 +415,7 @@ export async function sendBruteForceSecurityAlertEmail({
       ${buildPrimaryButton(resetLink, '🔒 Reset My Password Immediately')}
 
       <div style="margin-top:16px;padding:12px 14px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;color:#475569;word-break:break-all;">
-        Direct password reset link: <a href="${resetLink}" style="color:#ea580c;font-weight:700;">${resetLink}</a>
+        Direct password reset link: <a href="${resetLink}" style="color:#1d4ed8;font-weight:700;">${resetLink}</a>
       </div>
     `,
     footerNote:
@@ -424,9 +424,9 @@ export async function sendBruteForceSecurityAlertEmail({
 
   const subject = isAdminAccount
     ? '🚨 [ADMIN SECURITY ALERT] Hacking Attempt Blocked — IP Banned for 24h'
-    : '⚠️ Security Alert: Failed Login Attempts Blocked on Your MyAdsIndia Account'
+    : '⚠️ Security Alert: Failed Login Attempts Blocked on Your NegoBid Account'
 
-  const text = `SECURITY ALERT — MyAdsIndia\n\nHello ${userName || 'User'},\nWe detected ${attemptCount} unsuccessful password-guessing attempts on your account.\n\nBlocked IP (24 Hours): ${attackerIp}\nLocation: ${locationLabel || 'Unknown'}\nDevice: ${deviceLabel || 'Browser/Script'}\nTime (IST): ${timestampIst}\n\nPlease reset your password immediately to keep your account safe:\n${resetLink}`
+  const text = `SECURITY ALERT — NegoBid\n\nHello ${userName || 'User'},\nWe detected ${attemptCount} unsuccessful password-guessing attempts on your account.\n\nBlocked IP (24 Hours): ${attackerIp}\nLocation: ${locationLabel || 'Unknown'}\nDevice: ${deviceLabel || 'Browser/Script'}\nTime (IST): ${timestampIst}\n\nPlease reset your password immediately to keep your account safe:\n${resetLink}`
 
   try {
     const { data, error } = await resend.emails.send({
@@ -464,7 +464,7 @@ export async function sendPasswordResetConfirmEmail(toEmail: string, userName: s
     heading: 'Password reset successful',
     bodyHtml: `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Hello ${safeName}, the password for your MyAdsIndia account was successfully updated.
+        Hello ${safeName}, the password for your NegoBid account was successfully updated.
       </p>
       <div style="padding:12px 16px;background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;font-size:13px;line-height:1.55;color:#991b1b;font-weight:600;">
         If you did not make this change, contact us immediately at <a href="mailto:${resendReplyTo}" style="color:#b91c1c;">${resendReplyTo}</a>.
@@ -477,9 +477,9 @@ export async function sendPasswordResetConfirmEmail(toEmail: string, userName: s
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Your MyAdsIndia password was changed',
+      subject: 'Your NegoBid password was changed',
       html,
-      text: `Hello ${userName || 'User'}, your MyAdsIndia password was successfully changed. If this was not you, contact ${resendReplyTo}.`,
+      text: `Hello ${userName || 'User'}, your NegoBid password was successfully changed. If this was not you, contact ${resendReplyTo}.`,
     })
 
     if (error) {
@@ -505,10 +505,10 @@ export async function sendNewsletterWelcomeEmail(toEmail: string) {
 
   const html = buildBrandedEmailHtml({
     eyebrow: 'Marketplace Alerts',
-    heading: "You're subscribed to MyAdsIndia",
+    heading: "You're subscribed to NegoBid",
     bodyHtml: `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-        Thank you for subscribing to <strong>MyAdsIndia</strong> updates. We'll share local deal highlights, featured property &amp; vehicle listings, and helpful selling tips.
+        Thank you for subscribing to <strong>NegoBid</strong> updates. We'll share local deal highlights, featured property &amp; vehicle listings, and helpful selling tips.
       </p>
       ${buildPrimaryButton(`${BASE_URL}/ads`, 'Explore Latest Ads')}
     `,
@@ -520,9 +520,9 @@ export async function sendNewsletterWelcomeEmail(toEmail: string) {
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Subscribed to MyAdsIndia updates',
+      subject: 'Subscribed to NegoBid updates',
       html,
-      text: `You are subscribed to MyAdsIndia marketplace updates. Browse latest ads at ${BASE_URL}/ads`,
+      text: `You are subscribed to NegoBid marketplace updates. Browse latest ads at ${BASE_URL}/ads`,
     })
 
     if (error) {
@@ -568,7 +568,7 @@ export async function sendContactFormEmail(
         </tr>
         <tr>
           <td style="padding:8px 0;color:#64748b;font-size:13px;font-weight:700;">Email</td>
-          <td style="padding:8px 0;"><a href="mailto:${safeEmail}" style="color:#ea580c;font-size:14px;text-decoration:none;font-weight:700;">${safeEmail}</a></td>
+          <td style="padding:8px 0;"><a href="mailto:${safeEmail}" style="color:#1d4ed8;font-size:14px;text-decoration:none;font-weight:700;">${safeEmail}</a></td>
         </tr>
         <tr>
           <td style="padding:8px 0;color:#64748b;font-size:13px;font-weight:700;">Subject</td>
@@ -580,7 +580,7 @@ export async function sendContactFormEmail(
       </div>
       ${buildPrimaryButton(`mailto:${encodeURIComponent(senderEmail)}?subject=${encodeURIComponent(`Re: ${subject}`)}`, `Reply to ${safeName}`)}
     `,
-    footerNote: 'Sent via the MyAdsIndia Contact Us form.',
+    footerNote: 'Sent via the NegoBid Contact Us form.',
   })
 
   try {
@@ -650,13 +650,13 @@ export async function sendOfferNotificationEmail(
       </div>
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px;color:#334155;">
         <div style="margin-bottom:4px;"><strong>Buyer:</strong> ${safeBuyer}</div>
-        <div style="margin-bottom:4px;"><strong>Phone:</strong> <a href="tel:${safePhone}" style="color:#ea580c;text-decoration:none;font-weight:700;">${safePhone}</a></div>
+        <div style="margin-bottom:4px;"><strong>Phone:</strong> <a href="tel:${safePhone}" style="color:#1d4ed8;text-decoration:none;font-weight:700;">${safePhone}</a></div>
         ${buyerEmail ? `<div style="margin-bottom:4px;"><strong>Email:</strong> ${escapeHtml(buyerEmail)}</div>` : ''}
         ${note ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-style:italic;">"${escapeHtml(note)}"</div>` : ''}
       </div>
       ${buildPrimaryButton(adUrl, 'View Listing & Respond')}
     `,
-    footerNote: 'Sent by MyAdsIndia Marketplace.',
+    footerNote: 'Sent by NegoBid Marketplace.',
   })
 
   try {
@@ -724,7 +724,7 @@ export async function sendAdminCustomEmail(params: {
       : ''
 
   const html = buildBrandedEmailHtml({
-    eyebrow: escapeHtml(eyebrow || 'MyAdsIndia Update'),
+    eyebrow: escapeHtml(eyebrow || 'NegoBid Update'),
     heading: escapeHtml(heading || subject),
     bodyHtml: `
       <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#334155;">
@@ -733,10 +733,10 @@ export async function sendAdminCustomEmail(params: {
       ${paragraphsHtml}
       ${ctaHtml}
     `,
-    footerNote: 'Need help? Simply reply to this email or write to info@myadsindia.com.',
+    footerNote: 'Need help? Simply reply to this email or write to support@negobid.com.',
   })
 
-  const text = `Hi ${resolvedName},\n\n${personalizedMessage}${safeCtaUrl ? `\n\n${ctaLabel?.trim() || 'Open link'}: ${safeCtaUrl}` : ''}\n\n— Team MyAdsIndia`
+  const text = `Hi ${resolvedName},\n\n${personalizedMessage}${safeCtaUrl ? `\n\n${ctaLabel?.trim() || 'Open link'}: ${safeCtaUrl}` : ''}\n\n— Team NegoBid`
 
   try {
     const { data, error } = await resend.emails.send({
@@ -777,18 +777,18 @@ export async function sendModeratorInviteEmail(params: {
   }
 
   const safeName = escapeHtml((userName || 'there').trim())
-  const safeInviter = escapeHtml((invitedByName || 'MyAdsIndia Admin').trim())
+  const safeInviter = escapeHtml((invitedByName || 'NegoBid Admin').trim())
 
   const bodyHtml = `
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-      Hi <strong>${safeName}</strong>, <strong>${safeInviter}</strong> has invited you to join the <strong>MyAdsIndia Moderation Team</strong>!
+      Hi <strong>${safeName}</strong>, <strong>${safeInviter}</strong> has invited you to join the <strong>NegoBid Moderation Team</strong>!
     </p>
     <div style="margin:14px 0;padding:14px 16px;background-color:#eff6ff;border-left:4px solid #2563eb;border-radius:0 10px 10px 0;">
       <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px;">🛡️ Moderator Access Includes:</div>
       <div style="font-size:13px;line-height:1.6;color:#334155;">
         &bull; Reviewing &amp; approving pending classified advertisements<br/>
         &bull; Resolving community reports and duplicate listings<br/>
-        &bull; Keeping the MyAdsIndia marketplace safe &amp; spam-free
+        &bull; Keeping the NegoBid marketplace safe &amp; spam-free
       </div>
     </div>
     ${buildPrimaryButton(inviteLink, '🛡️ Accept Moderator Invitation')}
@@ -809,14 +809,14 @@ export async function sendModeratorInviteEmail(params: {
     footerNote: 'This invitation link is valid for 7 days. If you do not wish to accept, simply ignore this email.',
   })
 
-  const text = `Hi ${userName || 'there'},\n\n${invitedByName || 'MyAdsIndia Admin'} has invited you to become a Moderator on MyAdsIndia.\n\nAccept your Moderator invitation using this link (valid for 7 days):\n${inviteLink}`
+  const text = `Hi ${userName || 'there'},\n\n${invitedByName || 'NegoBid Admin'} has invited you to become a Moderator on NegoBid.\n\nAccept your Moderator invitation using this link (valid for 7 days):\n${inviteLink}`
 
   try {
     const { data, error } = await resend.emails.send({
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: toEmail,
-      subject: 'Invitation: Become a Moderator on MyAdsIndia',
+      subject: 'Invitation: Become a Moderator on NegoBid',
       html,
       text,
     })
@@ -912,12 +912,12 @@ export async function sendAdminPendingApprovalEmail(params: AdminPendingApproval
     thumbnailUrl && /^https?:\/\//i.test(thumbnailUrl.trim()) ? escapeHtml(thumbnailUrl.trim()) : ''
 
   const bodyHtml = `
-    <div style="margin:0 0 16px;padding:11px 14px;background-color:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:13px;font-weight:800;color:#9a3412;">
+    <div style="margin:0 0 16px;padding:11px 14px;background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:13px;font-weight:800;color:#1e40af;">
       ⏳ ${totalPendingCount} listing${totalPendingCount === 1 ? '' : 's'} currently awaiting approval in the moderation queue
     </div>
 
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-      A classified listing requires admin/moderator review before going live on <strong>MyAdsIndia</strong>:
+      A classified listing requires admin/moderator review before going live on <strong>NegoBid</strong>:
     </p>
 
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px;">
@@ -941,7 +941,7 @@ export async function sendAdminPendingApprovalEmail(params: AdminPendingApproval
         </tr>
         <tr>
           <td style="padding:5px 0;color:#64748b;font-weight:700;">Price</td>
-          <td style="padding:5px 0;font-weight:800;color:#ea580c;">${escapeHtml(formattedPrice)}</td>
+          <td style="padding:5px 0;font-weight:800;color:#1d4ed8;">${escapeHtml(formattedPrice)}</td>
         </tr>
         <tr>
           <td style="padding:5px 0;color:#64748b;font-weight:700;">Location</td>
@@ -969,7 +969,7 @@ export async function sendAdminPendingApprovalEmail(params: AdminPendingApproval
     ${buildPrimaryButton(approvalQueueUrl, '🛡️ Review & Approve Pending Ads')}
 
     <p style="margin:12px 0 0;text-align:center;font-size:12px;color:#64748b;">
-      <a href="${adPreviewUrl}" style="color:#ea580c;font-weight:700;text-decoration:none;">Preview Listing</a>
+      <a href="${adPreviewUrl}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">Preview Listing</a>
       &nbsp;&middot;&nbsp;
       <a href="${adminDashboardUrl}" style="color:#475569;font-weight:700;text-decoration:none;">Open Admin Panel</a>
     </p>
@@ -979,7 +979,7 @@ export async function sendAdminPendingApprovalEmail(params: AdminPendingApproval
     eyebrow: 'Pending Approval Alert',
     heading: 'Listing awaiting your approval',
     bodyHtml,
-    footerNote: 'You received this alert because Admin Pending Approval Notifications are enabled on MyAdsIndia.',
+    footerNote: 'You received this alert because Admin Pending Approval Notifications are enabled on NegoBid.',
   })
 
   const text = [
@@ -1101,7 +1101,7 @@ export async function sendAdminPendingDigestEmail(params: AdminPendingDigestEmai
             <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#ffedd5;color:#c2410c;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;">
               #${idx + 1} &bull; ${safeTrigger}
             </span>
-            <span style="font-size:12px;font-weight:800;color:#ea580c;">
+            <span style="font-size:12px;font-weight:800;color:#1d4ed8;">
               ${escapeHtml(formattedPrice)}
             </span>
           </div>
@@ -1128,12 +1128,12 @@ export async function sendAdminPendingDigestEmail(params: AdminPendingDigestEmai
     .join('')
 
   const bodyHtml = `
-    <div style="margin:0 0 14px;padding:11px 14px;background-color:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:13px;font-weight:800;color:#9a3412;">
+    <div style="margin:0 0 14px;padding:11px 14px;background-color:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:13px;font-weight:800;color:#1e40af;">
       ⏳ ${totalPendingCount} pending listing${totalPendingCount === 1 ? '' : 's'} waiting for review &bull; Schedule: ${escapeHtml(intervalLabel)}
     </div>
 
     <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#475569;">
-      Here is your consolidated summary of classified listings currently waiting in the <strong>MyAdsIndia</strong> moderation queue:
+      Here is your consolidated summary of classified listings currently waiting in the <strong>NegoBid</strong> moderation queue:
     </p>
 
     ${cardsHtml}
@@ -1182,8 +1182,8 @@ export async function sendAdminPendingDigestEmail(params: AdminPendingDigestEmai
 
   const subjectLine =
     totalPendingCount === 1
-      ? `🛡️ 1 Pending Ad Awaiting Approval: "${displayItems[0].adTitle}" — MyAdsIndia`
-      : `🛡️ ${totalPendingCount} Pending Ads Awaiting Approval — MyAdsIndia Digest`
+      ? `🛡️ 1 Pending Ad Awaiting Approval: "${displayItems[0].adTitle}" — NegoBid`
+      : `🛡️ ${totalPendingCount} Pending Ads Awaiting Approval — NegoBid Digest`
 
   try {
     const { data, error } = await resend.emails.send({
@@ -1221,7 +1221,7 @@ export interface UserAdPublishedEmailParams {
 
 /**
  * Sends a confirmation email to the seller whenever their classified advertisement
- * is published live (ACTIVE) on MyAdsIndia.
+ * is published live (ACTIVE) on NegoBid.
  */
 export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParams) {
   const {
@@ -1266,7 +1266,7 @@ export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParam
 
   const bodyHtml = `
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
-      Hi <strong>${safeName}</strong>, great news! Your classified advertisement has been approved and is now <strong>published live</strong> on <strong>MyAdsIndia</strong>:
+      Hi <strong>${safeName}</strong>, great news! Your classified advertisement has been approved and is now <strong>published live</strong> on <strong>NegoBid</strong>:
     </p>
 
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px;">
@@ -1290,7 +1290,7 @@ export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParam
         </tr>
         <tr>
           <td style="padding:4px 0;color:#64748b;font-weight:700;">Price</td>
-          <td style="padding:4px 0;font-weight:800;color:#ea580c;">${escapeHtml(formattedPrice)}</td>
+          <td style="padding:4px 0;font-weight:800;color:#1d4ed8;">${escapeHtml(formattedPrice)}</td>
         </tr>
         <tr>
           <td style="padding:4px 0;color:#64748b;font-weight:700;">Location</td>
@@ -1303,7 +1303,7 @@ export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParam
 
     <p style="margin:12px 0 0;text-align:center;font-size:12px;color:#64748b;">
       Share your listing link on WhatsApp to get faster offers, or manage your ads in
-      <a href="${myAdsUrl}" style="color:#ea580c;font-weight:700;text-decoration:none;">My Listings</a>.
+      <a href="${myAdsUrl}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">My Listings</a>.
     </p>
   `
 
@@ -1317,7 +1317,7 @@ export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParam
   const text = [
     `Hi ${userName || 'Seller'},`,
     '',
-    `Your advertisement "${adTitle}" (${formattedPrice} • ${location || 'India'}) is now published live on MyAdsIndia!`,
+    `Your advertisement "${adTitle}" (${formattedPrice} • ${location || 'India'}) is now published live on NegoBid!`,
     '',
     `View Your Live Ad: ${liveAdUrl}`,
     `Manage Your Listings: ${myAdsUrl}`,
@@ -1328,7 +1328,7 @@ export async function sendUserAdPublishedEmail(params: UserAdPublishedEmailParam
       from: resendFromEmail,
       replyTo: resendReplyTo,
       to: cleanEmail,
-      subject: `🎉 Your ad is live: "${adTitle}" — MyAdsIndia`,
+      subject: `🎉 Your ad is live: "${adTitle}" — NegoBid`,
       html,
       text,
     })
@@ -1442,7 +1442,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
 
   const introText = isAiAutoRejected
     ? `Hi <strong>${safeName}</strong>, our automated Trust &amp; Quality AI checked your listing <strong>instantly</strong> after submission and could not publish it yet for the following cause:`
-    : `Hi <strong>${safeName}</strong>, thank you for submitting your ad on <strong>MyAdsIndia</strong>. Our moderation team reviewed your listing and could not publish it yet for the reason below:`
+    : `Hi <strong>${safeName}</strong>, thank you for submitting your ad on <strong>NegoBid</strong>. Our moderation team reviewed your listing and could not publish it yet for the reason below:`
 
   const bodyHtml = `
     <p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:#475569;">
@@ -1459,7 +1459,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
     </div>
 
     <div style="background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:15px 16px;margin-bottom:16px;">
-      <div style="font-size:13px;font-weight:800;color:#9a3412;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:800;color:#1e40af;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:8px;">
         🔄 How to Fix &amp; Republish Your Ad
       </div>
       <table role="presentation" style="width:100%;border-collapse:collapse;">
@@ -1485,7 +1485,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
         </tr>
         <tr>
           <td style="padding:4px 0;color:#64748b;font-weight:700;">Price</td>
-          <td style="padding:4px 0;font-weight:800;color:#ea580c;">${escapeHtml(formattedPrice)}</td>
+          <td style="padding:4px 0;font-weight:800;color:#1d4ed8;">${escapeHtml(formattedPrice)}</td>
         </tr>
         <tr>
           <td style="padding:4px 0;color:#64748b;font-weight:700;">Location</td>
@@ -1501,7 +1501,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
     ${buildPrimaryButton(editAdUrl, '✏️ Edit & Republish Your Ad')}
 
     <p style="margin:12px 0 0;text-align:center;font-size:12px;color:#64748b;">
-      <a href="${myAdsUrl}" style="color:#ea580c;font-weight:700;text-decoration:none;">Open My Listings</a>
+      <a href="${myAdsUrl}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">Open My Listings</a>
       &nbsp;&middot;&nbsp;
       <a href="${postNewAdUrl}" style="color:#475569;font-weight:700;text-decoration:none;">Post a New Ad</a>
     </p>
@@ -1512,7 +1512,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
     heading: 'Why your ad was not published & how to republish',
     bodyHtml,
     footerNote:
-      'Once you edit and save your listing according to MyAdsIndia guidelines, it will be re-evaluated automatically.',
+      'Once you edit and save your listing according to NegoBid guidelines, it will be re-evaluated automatically.',
   })
 
   const text = [
@@ -1520,7 +1520,7 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
     '',
     isAiAutoRejected
       ? `Our automated quality & safety system reviewed your ad "${adTitle}" (${formattedPrice} • ${location || 'India'}) instantly and could not publish it yet.`
-      : `Your listing "${adTitle}" (${formattedPrice} • ${location || 'India'}) requires an update before it can be published on MyAdsIndia.`,
+      : `Your listing "${adTitle}" (${formattedPrice} • ${location || 'India'}) requires an update before it can be published on NegoBid.`,
     '',
     `Cause of Rejection: ${reasonLabel}`,
     `Details: ${reasonMessage}`,
@@ -1538,8 +1538,8 @@ export async function sendUserAdRejectedEmail(params: UserAdRejectedEmailParams)
       replyTo: resendReplyTo,
       to: cleanEmail,
       subject: isAiAutoRejected
-        ? `⚠️ Instant Alert: Why your ad "${adTitle}" was rejected & how to republish — MyAdsIndia`
-        : `⚠️ Update required for your ad "${adTitle}" (${reasonLabel}) — MyAdsIndia`,
+        ? `⚠️ Instant Alert: Why your ad "${adTitle}" was rejected & how to republish — NegoBid`
+        : `⚠️ Update required for your ad "${adTitle}" (${reasonLabel}) — NegoBid`,
       html,
       text,
     })

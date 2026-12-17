@@ -58,13 +58,13 @@ export async function uploadImage(formData: FormData): Promise<{ url?: string; e
         })
         if (!photoSafety.approved) {
             return {
-                error: `🚫 Non-Approved Photo Blocked: ${photoSafety.reason || 'This photo violates MyAdsIndia & Google AdSense safety guidelines.'}`,
+                error: `🚫 Non-Approved Photo Blocked: ${photoSafety.reason || 'This photo violates NegoBid & Google AdSense safety guidelines.'}`,
             }
         }
 
         return new Promise<{ url?: string; error?: string }>((resolve) => {
             const uploadStream = client.uploader.upload_stream(
-                { resource_type: 'image', folder: 'myadsindia_uploads' },
+                { resource_type: 'image', folder: 'negobid_uploads' },
                 (error, result) => {
                     if (error) {
                         console.error('[Cloudinary Upload Stream Error]', error)

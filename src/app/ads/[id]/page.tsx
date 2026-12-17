@@ -114,14 +114,14 @@ export async function generateMetadata({
 
         if (isDbError) {
             return {
-                title: 'Classified Advertisement | MyAdsIndia',
-                description: 'Browse classified advertisements across India on MyAdsIndia.',
+                title: 'Classified Advertisement | NegoBid',
+                description: 'Browse classified advertisements across India on NegoBid.',
             }
         }
 
         if (!ad) {
             return {
-                title: 'Advertisement Not Found | MyAdsIndia',
+                title: 'Advertisement Not Found | NegoBid',
                 robots: { index: false, follow: false },
             }
         }
@@ -146,7 +146,7 @@ export async function generateMetadata({
 
         if (isNonPublicStatus) {
             return {
-                title: 'Advertisement Not Available | MyAdsIndia',
+                title: 'Advertisement Not Available | NegoBid',
                 robots: {
                     index: false,
                     follow: false,
@@ -168,9 +168,9 @@ export async function generateMetadata({
             const statusLabel = isSold ? 'Sold' : expired ? 'Expired' : 'Closed'
             return {
                 title: {
-                    absolute: `${safeAdTitle}${locStr} (${statusLabel}) – ${ad.category} | MyAdsIndia`,
+                    absolute: `${safeAdTitle}${locStr} (${statusLabel}) – ${ad.category} | NegoBid`,
                 },
-                description: `This ${ad.category.toLowerCase()} listing (${safeAdTitle}${locStr}) is currently ${statusLabel.toLowerCase()} on MyAdsIndia. Explore similar active classified advertisements near you.`,
+                description: `This ${ad.category.toLowerCase()} listing (${safeAdTitle}${locStr}) is currently ${statusLabel.toLowerCase()} on NegoBid. Explore similar active classified advertisements near you.`,
                 robots: {
                     index: false,
                     follow: true,
@@ -187,8 +187,8 @@ export async function generateMetadata({
 
         const cleanTitle =
             loc && !safeAdTitle.toLowerCase().includes((ad.city || '').toLowerCase())
-                ? `${safeAdTitle} in ${ad.city || ad.state} – ${ad.category} | MyAdsIndia`
-                : `${safeAdTitle} – ${ad.category} | MyAdsIndia`
+                ? `${safeAdTitle} in ${ad.city || ad.state} – ${ad.category} | NegoBid`
+                : `${safeAdTitle} – ${ad.category} | NegoBid`
 
         const rawCleanDesc = cleanDescriptionWithoutSpecs(ad.description).replace(/\s+/g, ' ').trim()
         const safeCleanDesc = isPaidOrBoostedMeta
@@ -207,7 +207,7 @@ export async function generateMetadata({
             !isParasiteSpamMeta
 
         const priceSegment = ad.price > 0 ? ` listed at ${formatPrice(ad.price)}` : ''
-        const rawAdDesc = `${safeAdTitle}${locStr}${priceSegment} in ${ad.category} on MyAdsIndia. ${safeCleanDesc}`
+        const rawAdDesc = `${safeAdTitle}${locStr}${priceSegment} in ${ad.category} on NegoBid. ${safeCleanDesc}`
         const metaDesc = rawAdDesc.length > 158 ? rawAdDesc.slice(0, 155) + '...' : rawAdDesc
 
         return {
@@ -231,7 +231,7 @@ export async function generateMetadata({
                 ad.category.toLowerCase(),
                 ad.city ? `${ad.category.toLowerCase()} in ${ad.city.toLowerCase()}` : '',
                 ad.state ? `${ad.category.toLowerCase()} in ${ad.state.toLowerCase()}` : '',
-                'myadsindia',
+                'negobid',
             ].filter(Boolean),
             alternates: {
                 canonical: `${baseUrl}/ads/${cleanSlug}`,
@@ -241,7 +241,7 @@ export async function generateMetadata({
                 description: metaDesc,
                 url: `${baseUrl}/ads/${cleanSlug}`,
                 type: 'article',
-                siteName: 'MyAdsIndia',
+                siteName: 'NegoBid',
                 images: firstImg
                     ? [
                           {
@@ -262,8 +262,8 @@ export async function generateMetadata({
         }
     } catch {
         return {
-            title: 'Classified Advertisement | MyAdsIndia',
-            description: 'Browse local classified ads across India on MyAdsIndia.',
+            title: 'Classified Advertisement | NegoBid',
+            description: 'Browse local classified ads across India on NegoBid.',
         }
     }
 }
@@ -967,7 +967,7 @@ export default async function AdDetailsPage({
                                 {/* WhatsApp Direct Link (Only for Paid/Boosted Sellers with Public Phone Allowed) */}
                                 {ad.user.phone && canShowPhonePublicly ? (
                                     <a
-                                        href={`https://wa.me/${ad.user.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I'm interested in your listing "${displayTitle}" on MyAdsIndia: ${baseUrl}/ads/${ad.slug || ad.id}`)}`}
+                                        href={`https://wa.me/${ad.user.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I'm interested in your listing "${displayTitle}" on NegoBid: ${baseUrl}/ads/${ad.slug || ad.id}`)}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="btn"
@@ -1196,7 +1196,7 @@ export default async function AdDetailsPage({
                             <div className="ad-compact-trust-body">
                                 <p style={{ margin: '0 0 0.35rem 0' }}>
                                     {sellerTier === 'ADMIN'
-                                        ? 'Published by an official MyAdsIndia administrator account.'
+                                        ? 'Published by an official NegoBid administrator account.'
                                         : 'Posted by an independent seller. Inspect the item and verify documents in person before paying.'}
                                 </p>
                                 <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>

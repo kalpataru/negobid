@@ -822,7 +822,7 @@ export default function PricingPage() {
               <RazorpayCheckoutButton
                 amountInPaise={smartTotalPaise}
                 planName={`Smart Seller Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`MyAdsIndia Smart Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
+                description={`NegoBid Smart Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
                 planType="SMART_SELLER"
                 label={
                   billingCycle === 'yearly'
@@ -981,7 +981,7 @@ export default function PricingPage() {
               <RazorpayCheckoutButton
                 amountInPaise={proTotalPaise}
                 planName={`Pro Seller Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`MyAdsIndia Pro Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
+                description={`NegoBid Pro Seller ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
                 planType="PRO_SELLER"
                 label={
                   billingCycle === 'yearly'
@@ -1125,7 +1125,7 @@ export default function PricingPage() {
               <RazorpayCheckoutButton
                 amountInPaise={bizTotalPaise}
                 planName={`Business Hub Plan (${billingCycle === 'yearly' ? 'Annual' : 'Monthly'})`}
-                description={`MyAdsIndia Business Hub ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
+                description={`NegoBid Business Hub ${billingCycle === 'yearly' ? 'Annual' : 'Monthly'} Plan`}
                 planType="BUSINESS_HUB"
                 label={
                   billingCycle === 'yearly'
@@ -1459,7 +1459,7 @@ export default function PricingPage() {
               <Link href="/refund-policy" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>
                 Refund Policy
               </Link>{' '}
-              and <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>info@myadsindia.com</a>.
+              and <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>support@negobid.com</a>.
             </p>
           </div>
         </div>
@@ -1507,8 +1507,8 @@ export default function PricingPage() {
               </div>
               <p style={{ fontSize: '0.75rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.48 }}>
                 Email our support desk at{' '}
-                <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>
-                  info@myadsindia.com
+                <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 750 }}>
+                  support@negobid.com
                 </a>.
               </p>
               <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.1rem' }}>

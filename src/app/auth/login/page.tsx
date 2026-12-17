@@ -207,7 +207,7 @@ export default function LoginPage() {
                 Welcome Back
             </h1>
             <p style={{ textAlign: 'center', color: 'var(--muted)', marginBottom: '1.15rem', fontSize: '0.88rem' }}>
-                Sign in to your MyAdsIndia account to post &amp; manage free classified ads
+                Sign in to your NegoBid account to post &amp; manage free classified ads
             </p>
             <Suspense fallback={<div style={{ padding: '1rem', textAlign: 'center', color: 'var(--muted)' }}>Loading sign-in form...</div>}>
                 <LoginForm />

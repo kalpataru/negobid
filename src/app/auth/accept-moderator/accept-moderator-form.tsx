@@ -62,7 +62,7 @@ export default function AcceptModeratorForm({
 
             {userExists ? (
                 <p style={{ margin: 0, fontSize: '0.86rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55 }}>
-                    Hi <strong>{existingUserName || email}</strong>! Your MyAdsIndia account was found. Click the button below to upgrade your account to an official <strong>Moderator</strong>.
+                    Hi <strong>{existingUserName || email}</strong>! Your NegoBid account was found. Click the button below to upgrade your account to an official <strong>Moderator</strong>.
                 </p>
             ) : (
                 <>

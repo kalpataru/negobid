@@ -245,7 +245,7 @@ async function computeAdminAnalytics(range: string, rangeDays: number): Promise<
     const isGoogleAdsEnabled = settingsMap.get('google_ads_enabled') !== 'false'
     const isExcludeAdminIp = settingsMap.get('exclude_admin_ip_tracking') !== 'false'
     const excludedIpList = settingsMap.get('excluded_ip_list') || ''
-    const contactEmail = settingsMap.get('contact_email') || 'info@myadsindia.com'
+    const contactEmail = settingsMap.get('contact_email') || 'support@negobid.com'
     const isAutoApproveAds = settingsMap.get('ads_auto_approve') === 'true'
     const customHeaderCode = stripLegacyTrackersFromCustomCode(settingsMap.get('custom_header_code'))
     const customFooterCode = stripLegacyTrackersFromCustomCode(settingsMap.get('custom_footer_code'))
@@ -1015,7 +1015,7 @@ export default async function AdminDashboard({
             isExcludeAdminIp: settingsMap.get('exclude_admin_ip_tracking') !== 'false',
             excludedIpList: settingsMap.get('excluded_ip_list') || '',
             moderatorDeleteLimit: settingsMap.get('moderator_delete_limit') || '5',
-            contactEmail: settingsMap.get('contact_email') || 'info@myadsindia.com',
+            contactEmail: settingsMap.get('contact_email') || 'support@negobid.com',
             isAutoApproveAds: settingsMap.get('ads_auto_approve') === 'true',
             customHeaderCode: stripLegacyTrackersFromCustomCode(settingsMap.get('custom_header_code')),
             customFooterCode: stripLegacyTrackersFromCustomCode(settingsMap.get('custom_footer_code')),

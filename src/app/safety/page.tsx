@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Buyer & Seller Safety Guidelines',
     description:
-        'Stay safe while buying and selling on MyAdsIndia. Learn how to avoid UPI QR code scams, advance payment fraud, impersonation links, and inspect vehicles, electronics, and property safely.',
+        'Stay safe while buying and selling on NegoBid. Learn how to avoid UPI QR code scams, advance payment fraud, impersonation links, and inspect vehicles, electronics, and property safely.',
     alternates: {
         canonical: `${BASE_URL}/safety`,
     },
     openGraph: {
-        title: 'Safety Guidelines | MyAdsIndia',
-        description: 'Practical safety rules for buyers and sellers across India on MyAdsIndia.',
+        title: 'Safety Guidelines | NegoBid',
+        description: 'Practical safety rules for buyers and sellers across India on NegoBid.',
         url: `${BASE_URL}/safety`,
         type: 'website',
     },
@@ -95,7 +95,7 @@ export default function SafetyGuidelinesPage() {
                         </h2>
                         <ul style={{ paddingLeft: '1.25rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                             <li><strong>Confirm Bank Settlement Directly:</strong> Never rely on SMS screenshots or spoofed payment confirmation screens shown by a buyer. Open your own bank or UPI app to verify the balance credit before handing over the item.</li>
-                            <li><strong>Protect Your OTPs &amp; Passwords:</strong> MyAdsIndia representatives will never call, WhatsApp, or email you asking for your login password, OTP, card CVV, or UPI PIN.</li>
+                            <li><strong>Protect Your OTPs &amp; Passwords:</strong> NegoBid representatives will never call, WhatsApp, or email you asking for your login password, OTP, card CVV, or UPI PIN.</li>
                             <li><strong>Vehicle &amp; High-Value Sales:</strong> Complete official RTO ownership transfer documentation (Form 29/30) and retain a signed delivery note with verified government ID before handing over keys.</li>
                         </ul>
                     </section>
@@ -105,8 +105,8 @@ export default function SafetyGuidelinesPage() {
                             3. Official Platform Payments &amp; Anti-Impersonation Notice
                         </h2>
                         <ul style={{ paddingLeft: '1.25rem', color: 'hsl(var(--text-secondary))', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                            <li><strong>No Escrow for Physical Goods:</strong> MyAdsIndia does not offer buyer-protection courier shipping or escrow links for peer-to-peer items. Any external link claiming to be &quot;MyAdsIndia SafePay / Courier Delivery&quot; is fraudulent.</li>
-                            <li><strong>Official Upgrades via Razorpay Only:</strong> Optional seller plans (<Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>Pro Seller ₹99/mo, Business Hub ₹1,499/mo, and ₹99 Featured Boosts</Link>) are purchased exclusively inside <strong>https://myadsindia.com</strong> through verified <strong>Razorpay Standard Checkout</strong>—never pay personal UPI IDs on WhatsApp or Telegram claiming to represent MyAdsIndia.</li>
+                            <li><strong>No Escrow for Physical Goods:</strong> NegoBid does not offer buyer-protection courier shipping or escrow links for peer-to-peer items. Any external link claiming to be &quot;NegoBid SafePay / Courier Delivery&quot; is fraudulent.</li>
+                            <li><strong>Official Upgrades via Razorpay Only:</strong> Optional seller plans (<Link href="/pricing" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>Pro Seller ₹99/mo, Business Hub ₹1,499/mo, and ₹99 Featured Boosts</Link>) are purchased exclusively inside <strong>https://negobid.com</strong> through verified <strong>Razorpay Standard Checkout</strong>—never pay personal UPI IDs on WhatsApp or Telegram claiming to represent NegoBid.</li>
                         </ul>
                     </section>
 
@@ -115,7 +115,7 @@ export default function SafetyGuidelinesPage() {
                             Report Suspicious Activity &amp; Cyber Crime Helpline
                         </h2>
                         <p style={{ fontSize: '0.86rem', color: 'hsl(var(--text-secondary))', margin: '0 0 0.75rem 0' }}>
-                            If any user requests advance payment, sends a deceptive QR code, or violates marketplace rules, stop chatting and click <strong>&quot;🚩 Report This Advertisement&quot;</strong> on the listing page or email <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>info@myadsindia.com</a>. For active financial cyber fraud in India, immediately dial the National Cyber Crime Helpline at <strong>1930</strong> or report online at <strong>cybercrime.gov.in</strong>.
+                            If any user requests advance payment, sends a deceptive QR code, or violates marketplace rules, stop chatting and click <strong>&quot;🚩 Report This Advertisement&quot;</strong> on the listing page or email <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>support@negobid.com</a>. For active financial cyber fraud in India, immediately dial the National Cyber Crime Helpline at <strong>1930</strong> or report online at <strong>cybercrime.gov.in</strong>.
                         </p>
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                             <Link href="/report-abuse" className="btn btn-primary btn-sm">🚩 Report Abuse Policy</Link>

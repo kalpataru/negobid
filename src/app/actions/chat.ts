@@ -205,6 +205,103 @@ export async function makeOffer(adId: string, recipientId: string, offerAmount: 
     }
 }
 
+/**
+ * Send a structured two-way counter-offer inside an active negotiation thread (works for both Buyers and Sellers)
+ */
+export async function sendCounterOfferInChat(params: {
+    conversationId: string
+    offerPrice: number
+    offerQuantity?: number | null
+    offerUnit?: string | null
+    offerDeliveryDays?: number | null
+    offerPaymentTerms?: string | null
+    note?: string
+}) {
+    const session = await getSession()
+    if (!session) return { error: 'Unauthorized' }
+
+    const {
+        conversationId,
+        offerPrice,
+        offerQuantity,
+        offerUnit,
+        offerDeliveryDays,
+        offerPaymentTerms,
+        note,
+    } = params
+
+    if (!offerPrice || isNaN(offerPrice) || offerPrice <= 0) {
+        return { error: 'Please enter a valid positive offer price.' }
+    }
+
+    try {
+        const conversation = await prisma.conversation.findFirst({
+            where: {
+                id: conversationId,
+                participants: { some: { id: session.userId } },
+            },
+            select: { id: true, adId: true },
+        })
+        if (!conversation) {
+            return { error: 'Conversation not found or unauthorized.' }
+        }
+
+        const formattedOffer = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 2,
+        }).format(offerPrice)
+
+        const summaryParts = [`Rate: ${formattedOffer}`]
+        if (offerQuantity && offerQuantity > 0) {
+            summaryParts.push(`Qty: ${offerQuantity} ${offerUnit || 'Units'}`)
+        }
+        if (offerDeliveryDays && offerDeliveryDays > 0) {
+            summaryParts.push(`Delivery: ${offerDeliveryDays} Days`)
+        }
+        if (offerPaymentTerms) {
+            summaryParts.push(`Terms: ${offerPaymentTerms}`)
+        }
+
+        const content = [
+            `🤝 Structured Counter-Offer (${summaryParts.join(' · ')})`,
+            note?.trim() ? `"${note.trim()}"` : '',
+        ]
+            .filter(Boolean)
+            .join('\n')
+
+        const created = await prisma.message.create({
+            data: {
+                conversationId,
+                senderId: session.userId,
+                content,
+                inquiryType: 'COUNTER_OFFER',
+                offerPrice,
+                offerQuantity: offerQuantity && offerQuantity > 0 ? offerQuantity : null,
+                offerUnit: offerUnit || null,
+                offerDeliveryDays: offerDeliveryDays && offerDeliveryDays > 0 ? offerDeliveryDays : null,
+                offerPaymentTerms: offerPaymentTerms || null,
+                offerStatus: 'PENDING',
+                offerAdId: conversation.adId || null,
+            },
+            include: {
+                sender: { select: { id: true, name: true } },
+            },
+        })
+
+        await prisma.conversation.update({
+            where: { id: conversationId },
+            data: { updatedAt: new Date(), dealStatus: 'NEGOTIATING' },
+        })
+
+        revalidatePath('/dashboard/messages')
+        return { success: true, message: created }
+    } catch (err) {
+        console.error('sendCounterOfferInChat error:', err)
+        return { error: 'Failed to send counter-offer.' }
+    }
+}
+
 export async function respondToOffer(messageId: string, response: 'ACCEPTED' | 'DECLINED') {
     const session = await getSession()
     if (!session) return { error: 'Unauthorized' }
@@ -222,7 +319,7 @@ export async function respondToOffer(messageId: string, response: 'ACCEPTED' | '
         // Verify that current user is in this conversation and is the recipient of the offer
         const isParticipant = message.conversation.participants.some(p => p.id === session.userId)
         if (!isParticipant || message.senderId === session.userId) {
-            return { error: 'Only the recipient seller can accept or decline this offer' }
+            return { error: 'Only the recipient can accept or decline this counter-offer' }
         }
 
         await prisma.message.update({
@@ -301,7 +398,7 @@ export async function sendGuestOffer(params: {
         await prisma.contactMessage.create({
             data: {
                 name: guestName.trim(),
-                email: guestEmail?.trim() || `${guestPhone.replace(/[^0-9]/g, '')}@buyer.myadsindia.com`,
+                email: guestEmail?.trim() || `${guestPhone.replace(/[^0-9]/g, '')}@buyer.negobid.com`,
                 subject: leadSubject,
                 message: leadMessage,
             }

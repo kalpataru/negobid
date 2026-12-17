@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
     title: 'Dashboard',
-    description: 'Manage your MyAdsIndia marketplace listings, inquiries, favorites, and profile settings.',
+    description: 'Manage your NegoBid marketplace listings, inquiries, favorites, and profile settings.',
     robots: {
         index: false,
         follow: false,

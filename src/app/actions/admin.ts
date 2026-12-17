@@ -500,7 +500,7 @@ export async function inviteModeratorByEmail(formData: FormData): Promise<{
             toEmail: rawEmail,
             userName: existingUser?.name || null,
             inviteLink,
-            invitedByName: session.name || 'MyAdsIndia Admin',
+            invitedByName: session.name || 'NegoBid Admin',
         })
 
         await recordAdminAuditLog({

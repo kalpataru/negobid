@@ -10,7 +10,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   useEffect(() => {
-    console.error('[MyAdsIndia Global Error Boundary]:', error)
+    console.error('[NegoBid Global Error Boundary]:', error)
   }, [error])
 
   return (
@@ -49,7 +49,7 @@ export default function GlobalError({
             Service Temporarily Unavailable
           </h1>
           <p style={{ fontSize: '0.95rem', color: '#4b5563', lineHeight: 1.6, margin: '0 0 1.5rem 0' }}>
-            MyAdsIndia is experiencing a brief service interruption. Please refresh the page or return to the homepage in a moment.
+            NegoBid is experiencing a brief service interruption. Please refresh the page or return to the homepage in a moment.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button

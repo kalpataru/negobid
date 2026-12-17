@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
         // 2. Get the configured contact recipient email from SystemSetting (admin-configurable)
         //    Falls back to the hardcoded owner email if not set in DB
-        const DEFAULT_CONTACT_EMAIL = 'info@myadsindia.com'
+        const DEFAULT_CONTACT_EMAIL = 'support@negobid.com'
         const setting = await prisma.systemSetting.findUnique({
             where: { key: 'contact_email' }
         })

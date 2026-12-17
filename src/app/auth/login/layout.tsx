@@ -3,10 +3,10 @@ import { BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: {
-        absolute: 'My Ads Login – Manage Your Listings & Post Free Ads | MyAdsIndia',
+        absolute: 'My Ads Login – Manage Your Listings & Post Free Ads | NegoBid',
     },
     description:
-        'Sign in to MyAdsIndia (My Ads) to view my ads, post free classified ads, manage listings, reply to buyer inquiries, chat live, and renew ads across India.',
+        'Sign in to NegoBid (My Ads) to view my ads, post free classified ads, manage listings, reply to buyer inquiries, chat live, and renew ads across India.',
     alternates: {
         canonical: `${BASE_URL}/auth/login`,
     },
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Login to Your Account – Manage & Post Free Ads | MyAdsIndia',
+        title: 'Login to Your Account – Manage & Post Free Ads | NegoBid',
         description:
-            'Sign in to your MyAdsIndia account to manage your free classified listings and connect directly with buyers across India.',
+            'Sign in to your NegoBid account to manage your free classified listings and connect directly with buyers across India.',
         url: `${BASE_URL}/auth/login`,
-        siteName: 'MyAdsIndia',
+        siteName: 'NegoBid',
         locale: 'en_IN',
         type: 'website',
         images: [
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
                 url: `${BASE_URL}/logo-icon.png`,
                 width: 1024,
                 height: 1024,
-                alt: 'MyAdsIndia Login',
+                alt: 'NegoBid Login',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Login to Your Account – Manage & Post Free Ads | MyAdsIndia',
-        description: 'Sign in to manage your free classified listings on MyAdsIndia.',
+        title: 'Login to Your Account – Manage & Post Free Ads | NegoBid',
+        description: 'Sign in to manage your free classified listings on NegoBid.',
         images: [`${BASE_URL}/logo-icon.png`],
     },
 }

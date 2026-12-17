@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: 'Account Authentication | MyAdsIndia',
-    description: 'Sign in or register for MyAdsIndia to manage your classified advertisements and messages.',
+    title: 'Account Authentication | NegoBid',
+    description: 'Sign in or register for NegoBid to manage your classified advertisements and messages.',
     robots: {
         index: false,
         follow: false,

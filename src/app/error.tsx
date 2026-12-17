@@ -11,7 +11,7 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    console.error('[MyAdsIndia Page Error Boundary]:', error)
+    console.error('[NegoBid Page Error Boundary]:', error)
   }, [error])
 
   return (

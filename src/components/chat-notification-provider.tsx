@@ -21,7 +21,7 @@ export default function ChatNotificationProvider({ children }: { children: React
     useEffect(() => {
         setSoundOn(isSoundEnabled())
         if (typeof document !== 'undefined') {
-            originalTitleRef.current = document.title || 'MyAdsIndia'
+            originalTitleRef.current = document.title || 'NegoBid'
         }
 
         const handleSoundToggle = (e: any) => {
@@ -68,7 +68,7 @@ export default function ChatNotificationProvider({ children }: { children: React
 
                 // Tab Title alert if unread messages exist and tab is unfocused/minimized
                 if (count > 0 && document.hidden) {
-                    document.title = `(${count}) 💬 New Message | MyAdsIndia`
+                    document.title = `(${count}) 💬 New Message | NegoBid`
                 } else if (!document.hidden && originalTitleRef.current) {
                     // Restore original title when user returns to tab
                     document.title = originalTitleRef.current

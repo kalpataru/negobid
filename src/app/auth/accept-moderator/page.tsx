@@ -103,7 +103,7 @@ export default async function AcceptModeratorPage({
                     Join Moderation Team
                 </h1>
                 <p style={{ margin: 0, color: 'var(--muted)', fontSize: '0.86rem' }}>
-                    Accept your invitation to review &amp; moderate listings on MyAdsIndia
+                    Accept your invitation to review &amp; moderate listings on NegoBid
                 </p>
             </div>
 

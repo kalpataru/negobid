@@ -78,7 +78,7 @@ export default function MobileStickyAdBar({
         {/* Primary Contact CTA (WhatsApp or In-App Message) */}
         {showPhone ? (
           <a
-            href={`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I'm interested in your listing "${title}" on MyAdsIndia.`)}`}
+            href={`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello, I'm interested in your listing "${title}" on NegoBid.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="mobile-sticky-primary-btn mobile-sticky-wa-btn"

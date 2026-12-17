@@ -197,7 +197,7 @@ export default async function MyAdsPage({
                 <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
                         <h1 style={{ fontSize: 'clamp(1.35rem, 3.5vw, 1.75rem)', margin: 0, fontWeight: 850 }}>
-                            My Ad Listings
+                            My Products, Businesses &amp; RFQs
                         </h1>
                         {myBadgeMeta && (
                             <span
@@ -220,7 +220,7 @@ export default async function MyAdsPage({
                         )}
                     </div>
                     <p style={{ color: 'var(--muted)', fontSize: '0.86rem', margin: 0 }}>
-                        Manage, edit, boost, unpublish, renew, or delete your classified advertisements.
+                        Manage, edit, boost, unpublish, renew, or close your Seller Product Listings and Buyer Requirements (RFQs).
                     </p>
                 </div>
                 <Link
@@ -347,7 +347,7 @@ export default async function MyAdsPage({
                     <span style={{ fontSize: '2.6rem' }}>📦</span>
                     <h3 style={{ marginTop: '0.75rem', marginBottom: '0.35rem' }}>No Listings Yet</h3>
                     <p style={{ marginBottom: '1.25rem', color: 'var(--muted)', fontSize: '0.88rem' }}>
-                        You haven&apos;t posted any ads on MyAdsIndia. Get started today!
+                        You haven&apos;t posted any ads on NegoBid. Get started today!
                     </p>
                     <Link href="/dashboard/user/post" className="btn btn-primary btn-sm">
                         Create Your First Ad
@@ -719,7 +719,7 @@ export default async function MyAdsPage({
 
                                             {ad.status === 'ACTIVE' && !expired && (
                                                 <a
-                                                    href={`https://myadsindia.com/ads/${ad.slug || ad.id}` ? `https://wa.me/?text=${encodeURIComponent(`Check out my listing "${ad.title}" (${formatPrice(ad.price)}) on MyAdsIndia: https://myadsindia.com/ads/${ad.slug || ad.id}`)}` : '#'}
+                                                    href={`https://negobid.com/ads/${ad.slug || ad.id}` ? `https://wa.me/?text=${encodeURIComponent(`Check out my listing "${ad.title}" (${formatPrice(ad.price)}) on NegoBid: https://negobid.com/ads/${ad.slug || ad.id}`)}` : '#'}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
                                                     className="btn btn-secondary btn-sm"
@@ -776,7 +776,7 @@ export default async function MyAdsPage({
                                                     <RazorpayCheckoutButton
                                                         amountInPaise={9900}
                                                         planName={`Featured Spotlight: ${ad.title}`}
-                                                        description="7-Day Featured Ad Spotlight on MyAdsIndia"
+                                                        description="7-Day Featured Ad Spotlight on NegoBid"
                                                         planType="FEATURED_BOOST"
                                                         adId={ad.id}
                                                         label="⭐ Boost ₹99"

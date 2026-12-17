@@ -385,6 +385,21 @@ export default function PostAdPage() {
                     maxPhotos: (res as any).maxPhotos ?? MAX_FREE_PHOTOS_PER_AD,
                     existingAds: res.existingAds || [],
                 })
+                if ((res as any).companyName) {
+                    setCompanyName(prev => prev || String((res as any).companyName))
+                }
+                if ((res as any).businessType) {
+                    setBusinessType(prev => (prev === 'MANUFACTURER' ? String((res as any).businessType) : prev))
+                }
+                if ((res as any).gstin) {
+                    setGstin(prev => prev || String((res as any).gstin))
+                }
+                if ((res as any).countryCode) {
+                    setCountryCode(prev => (prev === 'IN' ? String((res as any).countryCode) : prev))
+                }
+                if ((res as any).defaultCurrency) {
+                    setCurrencyCode(prev => (prev === 'INR' ? String((res as any).defaultCurrency) : prev))
+                }
             })
             .catch(() => {
                 if (isMountedRef.current && !controller.signal.aborted) {
@@ -2087,10 +2102,10 @@ export default function PostAdPage() {
                                     }}
                                 >
                                     <div style={{ fontWeight: 900, fontSize: '0.9rem', color: '#047857', marginBottom: '0.2rem' }}>
-                                        {listingType === 'SELLER_BUSINESS' ? '✓ ' : ''}🏢 Mode 2: Seller Business &amp; Catalog
+                                        {listingType === 'SELLER_BUSINESS' ? '✓ ' : ''}🏢 Mode 2: Seller Business &amp; Product Listing
                                     </div>
                                     <div style={{ fontSize: '0.75rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.4 }}>
-                                        List your manufacturing, wholesale, export, or service business for buyer inquiries &amp; counter-offers.
+                                        List your business details + product/service specs, MOQ &amp; pricing for buyer inquiries, samples &amp; live counter-offers.
                                     </div>
                                 </button>
                             </div>
@@ -2397,8 +2412,16 @@ export default function PostAdPage() {
                                     {step1Ready ? '✓' : '1'}
                                 </span>
                                 <div>
-                                    <h2 className="mai-form-section-title">What Are You Listing?</h2>
-                                    <p className="mai-form-section-sub">Pick a category in 1 tap, enter a clear title, and set your expected price</p>
+                                    <h2 className="mai-form-section-title">
+                                        {listingType === 'BUYER_REQUIREMENT'
+                                            ? 'Buyer Requirement & Specification Details'
+                                            : 'Product / Service & Commercial Details'}
+                                    </h2>
+                                    <p className="mai-form-section-sub">
+                                        {listingType === 'BUYER_REQUIREMENT'
+                                            ? 'Select category, describe exact requirement specs, and invite competitive seller bids'
+                                            : 'Select category, enter product/service title, unit rate & specs so buyers can find and negotiate with you'}
+                                    </p>
                                 </div>
                             </div>
 
@@ -3546,7 +3569,7 @@ export default function PostAdPage() {
                                 id="bottom-action-feedback"
                                 isSavingDraft={isSavingDraft}
                                 isPublishing={isSubmitting}
-                                publishingText="Publishing your advertisement on MyAdsIndia — hold on a moment..."
+                                publishingText="Publishing your listing on NegoBid — hold on a moment..."
                                 savingDraftText="Saving your draft — keeping your title, location, photos & description safe..."
                                 feedback={bottomFeedback}
                                 onDismiss={() => setBottomFeedback(null)}

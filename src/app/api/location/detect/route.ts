@@ -117,7 +117,7 @@ export async function GET(req: NextRequest) {
                 `https://nominatim.openstreetmap.org/reverse?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&format=json&addressdetails=1`,
                 {
                     headers: {
-                        'User-Agent': 'MyAdsIndia-Marketplace/2.1 (https://myadsindia.com; info@myadsindia.com)',
+                        'User-Agent': 'NegoBid-Marketplace/2.1 (https://negobid.com; support@negobid.com)',
                         'Accept-Language': 'en',
                     },
                     signal: AbortSignal.timeout(4800),

@@ -43,15 +43,15 @@ export async function generateMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${guide.shortTitle} | MyAdsIndia`,
+      title: `${guide.shortTitle} | NegoBid`,
       description: guide.seoDescription,
       url: canonicalUrl,
       type: 'article',
-      siteName: 'MyAdsIndia',
+      siteName: 'NegoBid',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${guide.shortTitle} | MyAdsIndia`,
+      title: `${guide.shortTitle} | NegoBid`,
       description: guide.seoDescription,
     },
   }
@@ -88,12 +88,12 @@ export default async function BuyerGuideArticlePage({
     },
     author: {
       '@type': 'Organization',
-      name: 'MyAdsIndia Trust & Safety Editorial Team',
+      name: 'NegoBid Trust & Safety Editorial Team',
       url: `${BASE_URL}/about`,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'MyAdsIndia',
+      name: 'NegoBid',
       logo: {
         '@type': 'ImageObject',
         url: `${BASE_URL}/logo-icon.png`,
@@ -169,7 +169,7 @@ export default async function BuyerGuideArticlePage({
               <span>{guide.category} Inspection Guide</span>
             </span>
             <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>
-              ⏱️ {guide.readTimeMinutes} min read · Reviewed by MyAdsIndia Trust &amp; Safety Team
+              ⏱️ {guide.readTimeMinutes} min read · Reviewed by NegoBid Trust &amp; Safety Team
             </span>
           </div>
 

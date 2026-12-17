@@ -170,7 +170,7 @@
   letter-spacing: 0.04em;
   padding: 0.1rem 0.34rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f97316, #ef4444);
+  background: linear-gradient(135deg, #1d4ed8, #059669);
   color: #ffffff;
   line-height: 1.2;
 }
@@ -196,8 +196,8 @@
 .hotTopicsBox {
   border-radius: 13px;
   padding: 0.78rem 0.75rem;
-  background: linear-gradient(145deg, hsl(25 95% 53% / 0.09) 0%, hsl(var(--bg-surface)) 100%);
-  border: 1.5px solid hsl(25 95% 53% / 0.28);
+  background: linear-gradient(145deg, hsl(224 82% 48% / 0.08) 0%, hsl(var(--bg-surface)) 100%);
+  border: 1.5px solid hsl(224 82% 48% / 0.26);
   display: flex;
   flex-direction: column;
   gap: 0.52rem;
@@ -250,8 +250,8 @@
 }
 
 .hotTopicPillStar {
-  border-color: hsl(25 95% 53% / 0.35);
-  background: linear-gradient(135deg, hsl(var(--bg-card)) 0%, hsl(25 95% 53% / 0.08) 100%);
+  border-color: hsl(160 84% 37% / 0.35);
+  background: linear-gradient(135deg, hsl(var(--bg-card)) 0%, hsl(160 84% 37% / 0.08) 100%);
   font-weight: 800;
 }
 

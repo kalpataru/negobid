@@ -208,6 +208,10 @@ export async function updateProfile(formData: FormData) {
 
         const showPhonePublicly = formData.get('showPhonePublicly') === 'true'
         const normalizedUsername = username && username.trim() !== '' ? slugify(username.trim()) : null
+        const rawCompanyName = (formData.get('companyName') as string | null)?.trim()
+        const rawBusinessType = (formData.get('businessType') as string | null)?.trim()
+        const rawBusinessRole = (formData.get('businessRole') as string | null)?.trim()
+        const rawGstin = (formData.get('gstin') as string | null)?.trim().toUpperCase()
 
         const updateData: any = {
             name: name ? name.trim() : user.name,
@@ -215,6 +219,10 @@ export async function updateProfile(formData: FormData) {
             showPhonePublicly,
             avatar: avatar || null,
             username: normalizedUsername,
+            ...(rawCompanyName !== undefined ? { companyName: rawCompanyName || null } : {}),
+            ...(rawBusinessType ? { businessType: rawBusinessType } : {}),
+            ...(rawBusinessRole ? { businessRole: rawBusinessRole } : {}),
+            ...(rawGstin !== undefined ? { gstin: rawGstin || null } : {}),
         }
 
         let hasPasswordError = false
@@ -260,6 +268,46 @@ export async function updateProfile(formData: FormData) {
     if (redirectDestination) {
         redirect(redirectDestination)
     }
+}
+
+/**
+ * Instant Seller Business & Storefront Identity update (no password re-entry required)
+ */
+export async function updateBusinessProfile(formData: FormData) {
+    const session = await getSession()
+    if (!session) redirect('/auth/login')
+
+    const companyName = ((formData.get('companyName') as string) || '').trim().slice(0, 120) || null
+    const businessType = ((formData.get('businessType') as string) || '').trim() || 'MANUFACTURER'
+    const businessRole = ((formData.get('businessRole') as string) || '').trim() || 'BOTH'
+    const gstinRaw = ((formData.get('gstin') as string) || '').trim().toUpperCase().slice(0, 15) || null
+    const countryCode = ((formData.get('countryCode') as string) || '').trim().toUpperCase() || 'IN'
+    const defaultCurrency = ((formData.get('defaultCurrency') as string) || '').trim().toUpperCase() || 'INR'
+
+    let redirectDest = '/dashboard/user/profile?success=business'
+    try {
+        const updated = await prisma.user.update({
+            where: { id: session.userId },
+            data: {
+                companyName,
+                businessType,
+                businessRole,
+                gstin: gstinRaw,
+                countryCode,
+                defaultCurrency,
+            },
+            select: { username: true },
+        })
+        revalidatePath('/dashboard/user/profile')
+        revalidatePath('/dashboard/user/post')
+        revalidatePath('/businesses')
+        revalidatePath(`/seller/${updated.username ? slugify(updated.username) : session.userId}`)
+    } catch (err) {
+        console.error('Failed to update business profile:', err)
+        redirectDest = '/dashboard/user/profile?error=Unable+to+save+business+details.+Please+try+again.'
+    }
+
+    redirect(redirectDest)
 }
 
 /**
@@ -369,7 +417,21 @@ export async function checkUserVerification() {
         const [user, userAds, postedLast30dCount, planRow, verifySettingRows] = await Promise.all([
             prisma.user.findUnique({
                 where: { id: session.userId },
-                select: { email: true, emailVerified: true, phone: true, role: true, name: true },
+                select: {
+                    email: true,
+                    emailVerified: true,
+                    phone: true,
+                    role: true,
+                    name: true,
+                    companyName: true,
+                    businessType: true,
+                    businessRole: true,
+                    gstin: true,
+                    gstVerified: true,
+                    countryCode: true,
+                    defaultCurrency: true,
+                    bidCredits: true,
+                },
             }),
             prisma.ad.findMany({
                 where: {
@@ -531,6 +593,14 @@ export async function checkUserVerification() {
             email: user.email,
             name: user.name || 'User',
             role: user.role,
+            companyName: user.companyName || '',
+            businessType: user.businessType || 'MANUFACTURER',
+            businessRole: user.businessRole || 'BOTH',
+            gstin: user.gstin || '',
+            gstVerified: Boolean(user.gstVerified),
+            countryCode: user.countryCode || 'IN',
+            defaultCurrency: user.defaultCurrency || 'INR',
+            bidCredits: user.bidCredits ?? 25,
             planKey: planLimits.planKey,
             planLabel: planLimits.planLabel,
             activeAdCount,

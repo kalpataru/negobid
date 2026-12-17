@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Content Moderation Policy',
     description:
-        'Learn how MyAdsIndia moderates user-submitted classified advertisements through automated quality checks, anti-scam filters, human review, AdSense publisher safety gates, and community reporting.',
+        'Learn how NegoBid moderates user-submitted classified advertisements through automated quality checks, anti-scam filters, human review, AdSense publisher safety gates, and community reporting.',
     alternates: {
         canonical: `${BASE_URL}/moderation-policy`,
     },
     openGraph: {
-        title: 'Content Moderation Policy | MyAdsIndia',
-        description: 'How MyAdsIndia reviews, approves, flags, and removes user-generated classified listings.',
+        title: 'Content Moderation Policy | NegoBid',
+        description: 'How NegoBid reviews, approves, flags, and removes user-generated classified listings.',
         url: `${BASE_URL}/moderation-policy`,
         type: 'website',
     },
@@ -110,10 +110,10 @@ export default function ModerationPolicyPage() {
                             If your listing was paused or rejected in error, update it in your dashboard to align with our <Link href="/guidelines" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>Posting Guidelines</Link> or contact our moderation &amp; grievance desk:
                         </p>
                         <div style={{ fontSize: '0.86rem', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '0.3rem', marginBottom: '0.9rem' }}>
-                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating MyAdsIndia – myadsindia.com)</div>
+                            <div>🏢 <strong>Legal Operator:</strong> Biraja Infotech Pvt. Ltd. (operating NegoBid – negobid.com)</div>
                             <div>📍 <strong>Registered Office:</strong> Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003, Odisha, India</div>
                             <div>📞 <strong>Phone:</strong> <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))' }}>0674 356 5833</a> (Mon–Sat, 9 AM – 6 PM IST)</div>
-                            <div>📧 <strong>Email:</strong> <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))' }}>info@myadsindia.com</a></div>
+                            <div>📧 <strong>Email:</strong> <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))' }}>support@negobid.com</a></div>
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                             <Link href="/guidelines" className="btn btn-secondary btn-sm">📘 Posting Guidelines</Link>

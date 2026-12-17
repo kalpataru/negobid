@@ -12,15 +12,14 @@ import {
 import styles from '@/app/home.module.css'
 
 const QUICK_CATEGORY_FILTERS = [
-    { key: 'ALL', label: '🔥 All Latest' },
-    { key: 'Real Estate', label: '🏠 Real Estate' },
-    { key: 'Vehicles', label: '🚗 Cars & Vehicles' },
-    { key: 'Jobs', label: '💼 Jobs' },
-    { key: 'Bikes & Scooters', label: '🏍️ Bikes' },
-    { key: 'Mobiles', label: '📱 Mobiles' },
-    { key: 'Business', label: '🏪 Shops & Business' },
-    { key: 'Electronics', label: '💻 Electronics' },
-    { key: 'Furniture', label: '🛋️ Furniture' },
+    { key: 'ALL', label: '⚡ All Active' },
+    { key: 'Packaging, Printing & Branding', label: '📦 Packaging & Print' },
+    { key: 'Industrial, Machinery & Raw Materials', label: '🏭 Industrial & Machinery' },
+    { key: 'Wholesale, Apparel & FMCG', label: '🧥 Wholesale & FMCG' },
+    { key: 'B2B Services, IT & Agencies', label: '💻 IT & B2B Agencies' },
+    { key: 'Commercial Equipment', label: '⚙️ Commercial Equipment' },
+    { key: 'Electronics', label: '⚡ Electronics & Hardware' },
+    { key: 'Business', label: '🏪 Business & Trade' },
 ]
 
 export default function HomeFeaturedListings({
@@ -55,23 +54,23 @@ export default function HomeFeaturedListings({
 
     return (
         <div className={styles.homeMarketplaceShell}>
-            {/* ── Left-Side Category & Hot Topics Bar (Desktop / Laptop) ── */}
-            <aside className={styles.homeLeftSidebar} aria-label="Marketplace Categories and Hot Topics">
+            {/* ── Left-Side Category & Quick Sourcing Bar (Desktop / Laptop) ── */}
+            <aside className={styles.homeLeftSidebar} aria-label="Marketplace Categories and Quick Sourcing">
                 <div className={styles.homeSidebarCard}>
                     <div className={styles.homeSidebarHeader}>
-                        <span className={styles.homeSidebarTitle}>📂 Top Categories</span>
-                        <Link href="/ads" className={styles.homeSidebarAllLink}>
+                        <span className={styles.homeSidebarTitle}>📂 Industry Categories</span>
+                        <Link href="/businesses" className={styles.homeSidebarAllLink}>
                             All &rarr;
                         </Link>
                     </div>
 
                     <nav className={styles.homeCatList} aria-label="Browse Categories">
                         <Link
-                            href="/ads"
+                            href="/businesses"
                             className={`${styles.homeCatItem} ${styles.homeCatItemAll}`}
                         >
-                            <span className={styles.homeCatIcon}>🌐</span>
-                            <span className={styles.homeCatLabel}>All Marketplace Ads</span>
+                            <span className={styles.homeCatIcon}>🏢</span>
+                            <span className={styles.homeCatLabel}>All Sellers &amp; Products</span>
                             {showPublicCounts && totalAds > 0 && (
                                 <span className={styles.homeCatCount}>{totalAds}</span>
                             )}
@@ -79,9 +78,10 @@ export default function HomeFeaturedListings({
 
                         {visibleSidebarCats.map((cat, idx) => {
                             const isHotFlagship =
-                                cat.name === 'Real Estate' ||
-                                cat.name === 'Vehicles' ||
-                                cat.name === 'Jobs' ||
+                                cat.name === 'Packaging, Printing & Branding' ||
+                                cat.name === 'Industrial, Machinery & Raw Materials' ||
+                                cat.name === 'Wholesale, Apparel & FMCG' ||
+                                cat.name === 'B2B Services, IT & Agencies' ||
                                 (idx < 3 && cat.count > 0)
 
                             return (
@@ -98,7 +98,7 @@ export default function HomeFeaturedListings({
                                     </span>
                                     <span className={styles.homeCatMeta}>
                                         {isHotFlagship && (
-                                            <span className={styles.homeHotBadge}>HOT</span>
+                                            <span className={styles.homeHotBadge}>B2B</span>
                                         )}
                                         {showPublicCounts && cat.count > 0 && (
                                             <span className={styles.homeCatCount}>{cat.count}</span>
@@ -121,11 +121,11 @@ export default function HomeFeaturedListings({
                         </button>
                     )}
 
-                    {/* Highlighted Hot Topics Quick-Browse Card */}
+                    {/* Highlighted Quick-Sourcing Card */}
                     <div className={styles.homeHotTopicsBox}>
                         <div className={styles.homeHotTopicsHeader}>
-                            <span className={styles.homeHotTopicsTitle}>🔥 Hot Topics</span>
-                            <span className={styles.homeHotTopicsSub}>Easy Browse</span>
+                            <span className={styles.homeHotTopicsTitle}>⚡ Quick Sourcing</span>
+                            <span className={styles.homeHotTopicsSub}>Direct Deals</span>
                         </div>
                         <div className={styles.homeHotTopicsWrap}>
                             {HOT_BROWSE_TOPICS.map(topic => (
@@ -147,9 +147,9 @@ export default function HomeFeaturedListings({
 
             {/* ── Main Right Listings Feed ── */}
             <div className={styles.homeMainListings}>
-                {/* Mobile / Tablet Quick Hot Topics Strip (Shown when Left Sidebar is hidden on <= 920px) */}
-                <div className={styles.homeMobileHotStrip} aria-label="Hot Topics Quick Browse">
-                    <span className={styles.homeMobileHotLabel}>🔥 Hot:</span>
+                {/* Mobile / Tablet Quick Sourcing Strip */}
+                <div className={styles.homeMobileHotStrip} aria-label="Quick Sourcing Links">
+                    <span className={styles.homeMobileHotLabel}>⚡ Explore:</span>
                     {HOT_BROWSE_TOPICS.map(topic => (
                         <Link
                             key={topic.id}
@@ -165,7 +165,7 @@ export default function HomeFeaturedListings({
                 {/* Instant Category Filter Ribbon */}
                 <div
                     role="tablist"
-                    aria-label="Filter latest listings by category"
+                    aria-label="Filter active sellers, products and RFQs by category"
                     style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -213,12 +213,17 @@ export default function HomeFeaturedListings({
 
                 {ads.length === 0 ? (
                     <div className={styles.emptyState}>
-                        <span className={styles.emptyEmoji}>📭</span>
-                        <h3>No ads yet</h3>
-                        <p>Be the first to post a free ad on MyAdsIndia!</p>
-                        <Link href="/dashboard/user/post" className="btn btn-primary">
-                            Post Free Ad
-                        </Link>
+                        <span className={styles.emptyEmoji}>🏢</span>
+                        <h3>No Seller Products or Buyer RFQs Published Yet</h3>
+                        <p>Be among the first businesses on NegoBid to list your product catalog or post a procurement requirement!</p>
+                        <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+                            <Link href="/dashboard/user/post?type=SELLER_BUSINESS" className="btn btn-primary">
+                                🏢 List Business &amp; Product
+                            </Link>
+                            <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className="btn btn-secondary">
+                                🎯 Post Buyer Requirement
+                            </Link>
+                        </div>
                     </div>
                 ) : filteredAds.length === 0 ? (
                     <div
@@ -236,10 +241,10 @@ export default function HomeFeaturedListings({
                     >
                         <span style={{ fontSize: '2rem' }}>📦</span>
                         <div style={{ fontWeight: 850, fontSize: '1rem', color: 'hsl(var(--text-primary))' }}>
-                            No recent {activeCat} ads in the latest 25 feed
+                            No recent {activeCat} products or RFQs in the latest feed
                         </div>
                         <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--muted)' }}>
-                            Browse the full {activeCat} directory or post a free {activeCat} listing!
+                            Explore the {activeCat} directory, list your products, or post a requirement to invite seller bids!
                         </p>
                         <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '0.2rem' }}>
                             <Link
@@ -247,14 +252,14 @@ export default function HomeFeaturedListings({
                                 className="btn btn-secondary btn-sm"
                                 style={{ borderRadius: '999px', fontWeight: 800 }}
                             >
-                                Browse All {activeCat} Ads &rarr;
+                                Explore {activeCat} &rarr;
                             </Link>
                             <Link
-                                href="/dashboard/user/post"
+                                href="/dashboard/user/post?type=SELLER_BUSINESS"
                                 className="btn btn-primary btn-sm"
                                 style={{ borderRadius: '999px', fontWeight: 850 }}
                             >
-                                + Post Free {activeCat} Ad
+                                + List Product / RFQ
                             </Link>
                         </div>
                     </div>

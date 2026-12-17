@@ -45,9 +45,9 @@ export const viewport: Viewport = {
 };
 
 const baseUrl = BASE_URL;
-const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || 'G-7427984923';
-const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-7427984923350789';
-const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN?.trim() || '29f845b516dc4f2d95990d871ee4e42e';
+const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim() || '';
+const adsenseClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || '';
+const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN?.trim() || '';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -100,8 +100,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${baseUrl}/logo-icon.png`,
-        width: 1024,
-        height: 1024,
+        width: 512,
+        height: 512,
         alt: 'NegoBid Official Marketplace Logo'
       }
     ]
@@ -245,12 +245,12 @@ export default async function RootLayout({
         <link rel="manifest" href="/manifest.json" />
 
         {/* RSS Feed for Fast Search Engine Discovery */}
-        <link rel="alternate" type="application/rss+xml" title="MyAdsIndia Classifieds RSS Feed" href="/rss.xml" />
+        <link rel="alternate" type="application/rss+xml" title="NegoBid RFQs, Sellers & Products RSS Feed" href="/rss.xml" />
 
-        <meta name="theme-color" content="#ff6b00" />
+        <meta name="theme-color" content="#1d4ed8" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-title" content="MyAdsIndia" />
+        <meta name="apple-mobile-web-app-title" content="NegoBid" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
         {/* Global Schema.org JSON-LD (Search Site Name, Sitelinks Searchbox & Logo Recognition) */}

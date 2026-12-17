@@ -5,13 +5,13 @@ import AdCard from '@/components/ad-card'
 import { CATEGORIES_DATA } from '@/lib/categories-data'
 import { indianStates } from '@/lib/india-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
-import { BUSINESS_TYPES } from '@/lib/negobid-meta'
-import { BASE_URL } from '@/lib/seo'
+import { BUSINESS_TYPES, getBusinessTypeLabel, maskGstinForPublic } from '@/lib/negobid-meta'
+import { BASE_URL, getCanonicalSellerHandle } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: 'Verified Business Storefronts & Wholesale Suppliers Directory',
+    title: 'Search Verified Sellers, Businesses & Product Catalogs',
     description:
-        'Discover verified Indian & global manufacturers, wholesalers, distributors, exporters, and B2B service agencies on NegoBid. Ask inquiries, request samples, or send live counter-offers.',
+        'Search verified Indian & global sellers, manufacturers, wholesalers, distributors, exporters, and their negotiable product catalogs on NegoBid. Ask inquiries, request samples, or send live counter-offers.',
     alternates: { canonical: `${BASE_URL}/businesses` },
 }
 
@@ -20,7 +20,14 @@ export const dynamic = 'force-dynamic'
 export default async function VerifiedBusinessesDirectoryPage({
     searchParams,
 }: {
-    searchParams: Promise<{ category?: string; state?: string; q?: string; btype?: string; gst?: string }>
+    searchParams: Promise<{
+        category?: string
+        state?: string
+        q?: string
+        btype?: string
+        gst?: string
+        view?: string
+    }>
 }) {
     const sp = await searchParams
     const category = (sp.category || '').trim()
@@ -28,6 +35,7 @@ export default async function VerifiedBusinessesDirectoryPage({
     const q = (sp.q || '').trim()
     const btype = (sp.btype || '').trim()
     const gstOnly = sp.gst === '1'
+    const viewMode = sp.view === 'sellers' ? 'sellers' : 'products'
 
     const whereClause: any = {
         status: 'ACTIVE',
@@ -36,14 +44,21 @@ export default async function VerifiedBusinessesDirectoryPage({
         ...(category ? { category } : {}),
         ...(state ? { state } : {}),
         ...(btype ? { businessType: btype } : {}),
-        ...(gstOnly ? { gstin: { not: null } } : {}),
+        ...(gstOnly ? { OR: [{ gstin: { not: null } }, { user: { gstVerified: true } }] } : {}),
         ...(q
             ? {
-                  OR: [
-                      { title: { contains: q, mode: 'insensitive' } },
-                      { companyName: { contains: q, mode: 'insensitive' } },
-                      { description: { contains: q, mode: 'insensitive' } },
-                      { city: { contains: q, mode: 'insensitive' } },
+                  AND: [
+                      {
+                          OR: [
+                              { title: { contains: q, mode: 'insensitive' } },
+                              { companyName: { contains: q, mode: 'insensitive' } },
+                              { description: { contains: q, mode: 'insensitive' } },
+                              { category: { contains: q, mode: 'insensitive' } },
+                              { city: { contains: q, mode: 'insensitive' } },
+                              { user: { companyName: { contains: q, mode: 'insensitive' } } },
+                              { user: { name: { contains: q, mode: 'insensitive' } } },
+                          ],
+                      },
                   ],
               }
             : {}),
@@ -55,10 +70,21 @@ export default async function VerifiedBusinessesDirectoryPage({
         const [rows, count] = await Promise.all([
             prisma.ad.findMany({
                 where: whereClause,
-                take: 48,
+                take: 60,
                 orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
                 include: {
-                    user: { select: { id: true, name: true, role: true, companyName: true, gstVerified: true } },
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                            username: true,
+                            role: true,
+                            companyName: true,
+                            businessType: true,
+                            gstin: true,
+                            gstVerified: true,
+                        },
+                    },
                 },
             }),
             prisma.ad.count({ where: whereClause }),
@@ -67,6 +93,65 @@ export default async function VerifiedBusinessesDirectoryPage({
         totalCount = count
     } catch (err) {
         console.error('Error loading /businesses:', err)
+    }
+
+    // Group unique seller companies from matched listings for the "Seller Companies" directory view
+    const sellerCompaniesMap = new Map<
+        string,
+        {
+            sellerId: string
+            handle: string
+            companyName: string
+            contactName: string
+            businessType: string | null
+            gstin: string | null
+            gstVerified: boolean
+            cityState: string
+            categories: Set<string>
+            productCount: number
+            sampleTitles: string[]
+        }
+    >()
+
+    for (const ad of businesses) {
+        const sid = ad.userId
+        const existing = sellerCompaniesMap.get(sid)
+        const cName = ad.companyName || ad.user?.companyName || ad.user?.name || 'Verified Business'
+        const loc = [ad.city, ad.state].filter(Boolean).join(', ') || 'India'
+        if (!existing) {
+            sellerCompaniesMap.set(sid, {
+                sellerId: sid,
+                handle: ad.user ? getCanonicalSellerHandle(ad.user) : sid,
+                companyName: cName,
+                contactName: ad.user?.name || cName,
+                businessType: ad.businessType || ad.user?.businessType || null,
+                gstin: ad.gstin || ad.user?.gstin || null,
+                gstVerified: Boolean(ad.user?.gstVerified),
+                cityState: loc,
+                categories: new Set([ad.category]),
+                productCount: 1,
+                sampleTitles: [ad.title],
+            })
+        } else {
+            existing.productCount += 1
+            existing.categories.add(ad.category)
+            if (existing.sampleTitles.length < 3) {
+                existing.sampleTitles.push(ad.title)
+            }
+        }
+    }
+    const groupedSellers = Array.from(sellerCompaniesMap.values())
+
+    const buildViewHref = (nextView: 'products' | 'sellers') => {
+        const p = new URLSearchParams()
+        if (q) p.set('q', q)
+        if (btype) p.set('btype', btype)
+        if (category) p.set('category', category)
+        if (state) p.set('state', state)
+        if (gstOnly) p.set('gst', '1')
+        if (nextView === 'sellers') p.set('view', 'sellers')
+        const qs = p.toString()
+        return `/businesses${qs ? `?${qs}` : ''}`
     }
 
     return (
@@ -80,7 +165,7 @@ export default async function VerifiedBusinessesDirectoryPage({
                     background:
                         'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, hsl(var(--bg-card)) 60%, rgba(29, 78, 216, 0.08) 100%)',
                     border: '1.5px solid rgba(16, 185, 129, 0.3)',
-                    marginBottom: '1.5rem',
+                    marginBottom: '1.35rem',
                     display: 'flex',
                     flexWrap: 'wrap',
                     alignItems: 'center',
@@ -88,7 +173,7 @@ export default async function VerifiedBusinessesDirectoryPage({
                     gap: '1.25rem',
                 }}
             >
-                <div style={{ maxWidth: '680px' }}>
+                <div style={{ maxWidth: '690px' }}>
                     <span
                         style={{
                             display: 'inline-flex',
@@ -103,13 +188,13 @@ export default async function VerifiedBusinessesDirectoryPage({
                             marginBottom: '0.6rem',
                         }}
                     >
-                        🏢 Direct Storefronts · Live Counter-Offer &amp; Sample Requests
+                        🏢 Search Sellers &amp; Products · Live Negotiation &amp; Sample Requests
                     </span>
                     <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', fontWeight: 900, margin: '0 0 0.45rem' }}>
-                        Verified Seller Businesses, Manufacturers &amp; Agencies
+                        Verified Sellers, Manufacturers &amp; Product Catalogs
                     </h1>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.94rem', lineHeight: 1.55 }}>
-                        Connect directly with manufacturers, wholesalers, exporters, and service providers. Ask questions, request samples, or negotiate bulk pricing via structured deal cards.
+                        Search products or seller businesses directly—send structured counter-offers, ask questions, request samples, or invite any seller to bid on your Buyer Requirement (RFQ).
                     </p>
                 </div>
 
@@ -124,14 +209,14 @@ export default async function VerifiedBusinessesDirectoryPage({
                             background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                         }}
                     >
-                        + List Your Business
+                        + List Business &amp; Product
                     </Link>
                     <Link
-                        href="/requirements"
+                        href="/dashboard/user/post?type=BUYER_REQUIREMENT"
                         className="btn btn-secondary"
                         style={{ fontWeight: 800, borderRadius: '12px', padding: '0.72rem 1.1rem' }}
                     >
-                        🎯 View Buyer RFQs
+                        🎯 Post Requirement to Get Bids
                     </Link>
                 </div>
             </div>
@@ -144,22 +229,23 @@ export default async function VerifiedBusinessesDirectoryPage({
                 style={{
                     padding: '1rem 1.15rem',
                     borderRadius: '16px',
-                    marginBottom: '1.5rem',
+                    marginBottom: '1.15rem',
                     display: 'grid',
                     gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
                     gap: '0.75rem',
                     alignItems: 'end',
                 }}
             >
+                {viewMode === 'sellers' && <input type="hidden" name="view" value="sellers" />}
                 <div>
                     <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                        Search Product / Company
+                        Search Product or Seller Name
                     </label>
                     <input
                         type="search"
                         name="q"
                         defaultValue={q}
-                        placeholder="e.g. Packaging manufacturer, IT agency..."
+                        placeholder="e.g. Corrugated boxes, Apex Packaging, IT agency..."
                         className="mai-input"
                         style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '10px', border: '1px solid hsl(var(--border))' }}
                     />
@@ -167,14 +253,14 @@ export default async function VerifiedBusinessesDirectoryPage({
 
                 <div>
                     <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                        Business Role
+                        Seller Business Role
                     </label>
                     <select
                         name="btype"
                         defaultValue={btype}
                         style={{ width: '100%', padding: '0.55rem 0.75rem', borderRadius: '10px', border: '1px solid hsl(var(--border))' }}
                     >
-                        <option value="">All Business Types</option>
+                        <option value="">All Seller Roles</option>
                         {BUSINESS_TYPES.map(bt => (
                             <option key={bt.value} value={bt.value}>
                                 {bt.icon} {bt.label}
@@ -185,7 +271,7 @@ export default async function VerifiedBusinessesDirectoryPage({
 
                 <div>
                     <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                        Category
+                        Product / Industry Category
                     </label>
                     <select
                         name="category"
@@ -203,7 +289,7 @@ export default async function VerifiedBusinessesDirectoryPage({
 
                 <div>
                     <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                        State / Hub
+                        State / Supply Hub
                     </label>
                     <select
                         name="state"
@@ -219,25 +305,77 @@ export default async function VerifiedBusinessesDirectoryPage({
                     </select>
                 </div>
 
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <button
-                        type="submit"
-                        className="btn btn-primary"
-                        style={{ flex: 1, fontWeight: 850, borderRadius: '10px', padding: '0.58rem 1rem' }}
-                    >
-                        Filter ({totalCount})
-                    </button>
-                    {(q || category || state || btype || gstOnly) && (
-                        <Link
-                            href="/businesses"
-                            className="btn btn-secondary"
-                            style={{ borderRadius: '10px', padding: '0.58rem 0.85rem', fontWeight: 700 }}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.38rem', fontSize: '0.74rem', fontWeight: 800, cursor: 'pointer' }}>
+                        <input
+                            type="checkbox"
+                            name="gst"
+                            value="1"
+                            defaultChecked={gstOnly}
+                            style={{ width: '15px', height: '15px', accentColor: '#059669' }}
+                        />
+                        <span>✓ GST Sellers Only</span>
+                    </label>
+                    <div style={{ display: 'flex', gap: '0.45rem' }}>
+                        <button
+                            type="submit"
+                            className="btn btn-primary"
+                            style={{ flex: 1, fontWeight: 850, borderRadius: '10px', padding: '0.55rem 0.95rem' }}
                         >
-                            Reset
-                        </Link>
-                    )}
+                            Search ({totalCount})
+                        </button>
+                        {(q || category || state || btype || gstOnly) && (
+                            <Link
+                                href={viewMode === 'sellers' ? '/businesses?view=sellers' : '/businesses'}
+                                className="btn btn-secondary"
+                                style={{ borderRadius: '10px', padding: '0.55rem 0.8rem', fontWeight: 700 }}
+                            >
+                                Reset
+                            </Link>
+                        )}
+                    </div>
                 </div>
             </form>
+
+            {/* View Toggle: Negotiable Products vs Seller Companies */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                <div style={{ display: 'inline-flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    <Link
+                        href={buildViewHref('products')}
+                        style={{
+                            padding: '0.46rem 1rem',
+                            borderRadius: '999px',
+                            fontSize: '0.8rem',
+                            fontWeight: 850,
+                            textDecoration: 'none',
+                            border: viewMode === 'products' ? '1.5px solid #059669' : '1px solid hsl(var(--border))',
+                            background: viewMode === 'products' ? 'rgba(16, 185, 129, 0.13)' : 'hsl(var(--bg-card))',
+                            color: viewMode === 'products' ? '#047857' : 'hsl(var(--text-secondary))',
+                        }}
+                    >
+                        📦 Products &amp; Services ({businesses.length})
+                    </Link>
+                    <Link
+                        href={buildViewHref('sellers')}
+                        style={{
+                            padding: '0.46rem 1rem',
+                            borderRadius: '999px',
+                            fontSize: '0.8rem',
+                            fontWeight: 850,
+                            textDecoration: 'none',
+                            border: viewMode === 'sellers' ? '1.5px solid #1d4ed8' : '1px solid hsl(var(--border))',
+                            background: viewMode === 'sellers' ? 'rgba(29, 78, 216, 0.12)' : 'hsl(var(--bg-card))',
+                            color: viewMode === 'sellers' ? '#1d4ed8' : 'hsl(var(--text-secondary))',
+                        }}
+                    >
+                        🏢 Verified Seller Storefronts ({groupedSellers.length})
+                    </Link>
+                </div>
+
+                <Link href="/requirements" style={{ fontSize: '0.81rem', fontWeight: 800, color: 'hsl(var(--primary))', textDecoration: 'none' }}>
+                    Are you a Seller? Bid on Live Buyer RFQs &rarr;
+                </Link>
+            </div>
 
             {businesses.length === 0 ? (
                 <div
@@ -250,23 +388,114 @@ export default async function VerifiedBusinessesDirectoryPage({
                 >
                     <div style={{ fontSize: '2.6rem', marginBottom: '0.6rem' }}>🏢</div>
                     <h2 style={{ fontSize: '1.25rem', fontWeight: 850, margin: '0 0 0.45rem' }}>
-                        No Businesses Listed in This Filter Yet
+                        No Sellers or Products Matched This Search Yet
                     </h2>
-                    <p style={{ color: 'hsl(var(--text-secondary))', maxWidth: '480px', margin: '0 auto 1.2rem', fontSize: '0.92rem' }}>
-                        Are you a manufacturer, wholesaler, distributor, exporter, or service provider? List your business storefront free and receive direct inquiries &amp; RFQ invitations!
+                    <p style={{ color: 'hsl(var(--text-secondary))', maxWidth: '520px', margin: '0 auto 1.2rem', fontSize: '0.92rem' }}>
+                        Can&apos;t find the exact product or supplier yet? Post a free Buyer Requirement (RFQ) so verified sellers come and bid—or list your own business &amp; products free!
                     </p>
-                    <Link
-                        href="/dashboard/user/post?type=SELLER_BUSINESS"
-                        className="btn btn-primary"
-                        style={{
-                            fontWeight: 850,
-                            borderRadius: '12px',
-                            padding: '0.75rem 1.4rem',
-                            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
-                        }}
-                    >
-                        + List Your Business Free
-                    </Link>
+                    <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                        <Link
+                            href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                            className="btn btn-primary"
+                            style={{ fontWeight: 850, borderRadius: '12px', padding: '0.75rem 1.35rem' }}
+                        >
+                            🎯 Post Buyer Requirement (Get Bids)
+                        </Link>
+                        <Link
+                            href="/dashboard/user/post?type=SELLER_BUSINESS"
+                            className="btn btn-secondary"
+                            style={{ fontWeight: 850, borderRadius: '12px', padding: '0.75rem 1.35rem' }}
+                        >
+                            + List Your Business &amp; Products
+                        </Link>
+                    </div>
+                </div>
+            ) : viewMode === 'sellers' ? (
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                        gap: '1.15rem',
+                    }}
+                >
+                    {groupedSellers.map(s => {
+                        const maskedGst = maskGstinForPublic(s.gstin)
+                        return (
+                            <div
+                                key={s.sellerId}
+                                className="card"
+                                style={{
+                                    padding: '1.25rem',
+                                    borderRadius: '18px',
+                                    borderTop: '3px solid #059669',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '0.75rem',
+                                }}
+                            >
+                                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
+                                    <div>
+                                        <span
+                                            style={{
+                                                display: 'inline-block',
+                                                fontSize: '0.68rem',
+                                                fontWeight: 850,
+                                                padding: '0.18rem 0.55rem',
+                                                borderRadius: '999px',
+                                                background: 'rgba(16, 185, 129, 0.13)',
+                                                color: '#047857',
+                                                marginBottom: '0.35rem',
+                                            }}
+                                        >
+                                            {getBusinessTypeLabel(s.businessType)}
+                                        </span>
+                                        <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900 }}>
+                                            {s.companyName}
+                                        </h3>
+                                        <div style={{ fontSize: '0.77rem', color: 'var(--muted)', marginTop: '0.15rem' }}>
+                                            📍 {s.cityState} · {s.productCount} {s.productCount === 1 ? 'Product' : 'Products'}
+                                        </div>
+                                    </div>
+                                    {(maskedGst || s.gstVerified) && (
+                                        <span
+                                            style={{
+                                                fontSize: '0.68rem',
+                                                fontWeight: 850,
+                                                padding: '0.2rem 0.55rem',
+                                                borderRadius: '8px',
+                                                background: 'rgba(16, 185, 129, 0.12)',
+                                                color: '#047857',
+                                                whiteSpace: 'nowrap',
+                                            }}
+                                        >
+                                            ✓ GST
+                                        </span>
+                                    )}
+                                </div>
+
+                                <div style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.45 }}>
+                                    <strong>Products:</strong> {s.sampleTitles.join(' • ')}
+                                </div>
+
+                                <div style={{ display: 'flex', gap: '0.5rem', marginTop: 'auto', paddingTop: '0.35rem' }}>
+                                    <Link
+                                        href={`/seller/${s.handle}`}
+                                        className="btn btn-primary btn-sm"
+                                        style={{ flex: 1, justifyContent: 'center', fontWeight: 850, borderRadius: '10px' }}
+                                    >
+                                        🏢 View Storefront &amp; Products
+                                    </Link>
+                                    <Link
+                                        href={`/dashboard/messages?create=${s.sellerId}`}
+                                        className="btn btn-secondary btn-sm"
+                                        style={{ fontWeight: 800, borderRadius: '10px' }}
+                                    >
+                                        🤝 Negotiate
+                                    </Link>
+                                </div>
+                            </div>
+                        )
+                    })}
                 </div>
             ) : (
                 <div

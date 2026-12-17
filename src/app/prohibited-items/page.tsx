@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Prohibited Items & Restricted Content Policy',
     description:
-        'Review the list of strictly prohibited items, illegal goods, and restricted services on MyAdsIndia. Ensure your classified listings comply with Indian law.',
+        'Review the list of strictly prohibited items, illegal goods, and restricted services on NegoBid. Ensure your classified listings comply with Indian law.',
     alternates: {
         canonical: `${BASE_URL}/prohibited-items`,
     },
     openGraph: {
-        title: 'Prohibited Items Policy | MyAdsIndia',
-        description: 'Items and services that cannot be listed or advertised on MyAdsIndia.',
+        title: 'Prohibited Items Policy | NegoBid',
+        description: 'Items and services that cannot be listed or advertised on NegoBid.',
         url: `${BASE_URL}/prohibited-items`,
         type: 'website',
     },
@@ -86,7 +86,7 @@ export default function ProhibitedItemsPage() {
                         Prohibited Items <span style={{ color: 'hsl(var(--primary))' }}>Policy</span>
                     </h1>
                     <p style={{ color: 'hsl(var(--text-secondary))', fontSize: '0.95rem', margin: 0 }}>
-                        Goods, services, and content strictly banned from being listed or traded on MyAdsIndia.com
+                        Goods, services, and content strictly banned from being listed or traded on negobid.com
                     </p>
                 </div>
             </section>
@@ -105,7 +105,7 @@ export default function ProhibitedItemsPage() {
                     }}
                 >
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))' }}>
-                        To protect buyers and sellers and comply with the laws of the Republic of India, MyAdsIndia maintains a zero-tolerance policy against the items and services listed below. Attempting to post any prohibited item results in automated rejection, listing removal, and account suspension.
+                        To protect buyers and sellers and comply with the laws of the Republic of India, NegoBid maintains a zero-tolerance policy against the items and services listed below. Attempting to post any prohibited item results in automated rejection, listing removal, and account suspension.
                     </p>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -133,8 +133,8 @@ export default function ProhibitedItemsPage() {
                         </h2>
                         <p style={{ fontSize: '0.86rem', color: 'hsl(var(--text-secondary))', margin: '0 0 0.75rem 0' }}>
                             If you encounter any advertisement that violates this Prohibited Items Policy, click the <strong>&quot;🚩 Report This Advertisement&quot;</strong> button on the listing page or report it directly to our compliance team at{' '}
-                            <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>
-                                info@myadsindia.com
+                            <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>
+                                support@negobid.com
                             </a>{' '}
                             or call <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>0674 356 5833</a>.
                         </p>

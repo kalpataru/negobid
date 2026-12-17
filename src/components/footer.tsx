@@ -13,12 +13,12 @@ export default function Footer() {
           {/* Brand */}
           <div className={styles.brand}>
             <div className={styles.logo}>
-              <img src="/logo-icon.png" alt="NegoBid Logo" className={styles.logoIcon} />
-              <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #0f766e)' }}>Nego</span>
-              <span className={styles.logoText}>Bid</span>
+              <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
+              <span className={styles.logoText}>Nego</span>
+              <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #059669)' }}>Bid</span>
             </div>
             <p className={styles.brandDesc}>
-              India&apos;s global-ready two-way requirement bidding &amp; business negotiation marketplace. Post buyer RFQs for competitive seller bids or list your verified business for inquiries and counter-offers.
+              Two-way B2B &amp; commercial negotiation marketplace. Sellers list verified business details &amp; product catalogs and bid on buyer RFQs; buyers search sellers/products, invite competitive bids, and negotiate live.
             </p>
             <div style={{ fontSize: '0.8rem', color: 'hsl(220 15% 74%)', lineHeight: 1.55, marginTop: '0.65rem', display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
               <div>🏢 Owned &amp; operated by <strong style={{ color: '#fff' }}>Biraja Infotech Pvt. Ltd.</strong></div>
@@ -38,10 +38,10 @@ export default function Footer() {
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Marketplace</h4>
             <ul className={styles.colList}>
+              <li><Link href="/businesses">🏢 Search Sellers &amp; Products</Link></li>
               <li><Link href="/requirements">🎯 Live Buyer Requirements (RFQs)</Link></li>
-              <li><Link href="/businesses">🏢 Verified Business Directory</Link></li>
-              <li><Link href="/dashboard/user/post?type=BUYER_REQUIREMENT">Post Buyer Requirement</Link></li>
-              <li><Link href="/dashboard/user/post?type=SELLER_BUSINESS">List Seller Business</Link></li>
+              <li><Link href="/dashboard/user/post?type=SELLER_BUSINESS">📦 List Business &amp; Products</Link></li>
+              <li><Link href="/dashboard/user/post?type=BUYER_REQUIREMENT">🔨 Post Requirement for Bids</Link></li>
               {['Packaging, Printing & Branding', 'Industrial, Machinery & Raw Materials', 'Wholesale, Apparel & FMCG', 'B2B Services, IT & Agencies'].map(cat => (
                 <li key={cat}>
                   <Link href={`/ads/category/${slugify(cat)}`}>{cat}</Link>
@@ -54,8 +54,8 @@ export default function Footer() {
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Company &amp; Help</h4>
             <ul className={styles.colList}>
-              <li><Link href="/post-free-ad">Post Free Ads</Link></li>
-              <li><Link href="/guides">Buyer Inspection Guides</Link></li>
+              <li><Link href="/post-free-ad">How Two-Way Posting Works</Link></li>
+              <li><Link href="/guides">Procurement &amp; Verification Guides</Link></li>
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/contact">Contact Us</Link></li>
               <li><Link href="/pricing">Pricing Plans</Link></li>
@@ -84,24 +84,24 @@ export default function Footer() {
           <div className={`${styles.col} ${styles.newsletterCol}`}>
             <h4 className={styles.colTitle}>Stay Updated</h4>
             <p className={styles.newsletterDesc}>
-              Get the latest ads and deals delivered to your inbox.
+              Get live RFQ alerts, verified supplier launches, and B2B deal updates in your inbox.
             </p>
             <NewsletterForm />
             <div className={styles.socialRow}>
-              <a href="https://facebook.com/MyAdsIndia" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Facebook">📘</a>
-              <a href="https://instagram.com/MyAdsIndia" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Instagram">📸</a>
-              <a href="mailto:info@myadsindia.com" className={styles.socialBtn} aria-label="Email Us">✉️</a>
-              <a href="https://twitter.com/MyAdsIndia" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Twitter/X">🐦</a>
+              <a href="https://facebook.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Facebook">📘</a>
+              <a href="https://instagram.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Instagram">📸</a>
+              <a href="mailto:support@negobid.com" className={styles.socialBtn} aria-label="Email Us">✉️</a>
+              <a href="https://x.com/NegoBid" target="_blank" rel="noopener noreferrer" className={styles.socialBtn} aria-label="Twitter/X">🐦</a>
             </div>
             <div style={{ marginTop: '0.85rem' }}>
               <InstallAppBtn
                 style={{
-                  background: 'linear-gradient(135deg, hsl(25 95% 53%), hsl(340 80% 55%))',
+                  background: 'linear-gradient(135deg, #1d4ed8, #059669)',
                   color: 'white',
                   border: 'none',
                   padding: '0.5rem 0.95rem',
                   borderRadius: '8px',
-                  boxShadow: '0 4px 12px rgba(255, 107, 0, 0.3)',
+                  boxShadow: '0 4px 12px rgba(29, 78, 216, 0.32)',
                   width: '100%',
                   justifyContent: 'center',
                 }}

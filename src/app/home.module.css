@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   MyAdsIndia — Flagship Marketplace Homepage Design System
+   NegoBid — Two-Way Buyer RFQ Bidding & Seller Business Design System
    Engineered for Harmonious Wide-Canvas Desktop & App-Grade Mobile UX
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -15,9 +15,9 @@
   overflow: visible;
   background:
     linear-gradient(155deg,
-      #070b14 0%,
-      #0f172a 48%,
-      #1f1619 100%);
+      #060d1f 0%,
+      #0c1836 52%,
+      #082426 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -26,9 +26,9 @@
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 65% 75% at 18% 35%, hsl(25 95% 53% / 0.22) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 65% at 82% 25%, hsl(220 90% 56% / 0.20) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 50% at 50% 105%, hsl(340 82% 55% / 0.14) 0%, transparent 55%);
+    radial-gradient(ellipse 65% 75% at 18% 35%, hsl(221 90% 56% / 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 65% at 82% 25%, hsl(160 84% 40% / 0.22) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 50% at 50% 105%, hsl(192 85% 46% / 0.14) 0%, transparent 55%);
   pointer-events: none;
 }
 
@@ -127,7 +127,7 @@
 }
 
 .searchWrap:focus-within {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 3px hsl(25 95% 53% / 0.45);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 0 3px hsl(221 88% 55% / 0.48);
 }
 
 .searchBox {
@@ -272,7 +272,7 @@
   font-weight: 800 !important;
   flex-shrink: 0;
   white-space: nowrap;
-  box-shadow: 0 6px 18px hsl(25 95% 53% / 0.42) !important;
+  box-shadow: 0 6px 18px hsl(224 82% 48% / 0.4) !important;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -1200,7 +1200,7 @@
   letter-spacing: 0.04em;
   padding: 0.09rem 0.34rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #f97316, #ef4444);
+  background: linear-gradient(135deg, #1d4ed8, #059669);
   color: #ffffff;
   line-height: 1.2;
 }
@@ -1237,8 +1237,8 @@
 .homeHotTopicsBox {
   border-radius: 13px;
   padding: 0.75rem 0.72rem;
-  background: linear-gradient(145deg, hsl(25 95% 53% / 0.1) 0%, hsl(var(--bg-surface)) 100%);
-  border: 1.5px solid hsl(25 95% 53% / 0.28);
+  background: linear-gradient(145deg, hsl(224 82% 48% / 0.08) 0%, hsl(var(--bg-surface)) 100%);
+  border: 1.5px solid hsl(224 82% 48% / 0.26);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -1291,8 +1291,8 @@
 }
 
 .homeHotTopicPillStar {
-  border-color: hsl(25 95% 53% / 0.36);
-  background: linear-gradient(135deg, hsl(var(--bg-card)) 0%, hsl(25 95% 53% / 0.08) 100%);
+  border-color: hsl(160 84% 37% / 0.36);
+  background: linear-gradient(135deg, hsl(var(--bg-card)) 0%, hsl(160 84% 37% / 0.08) 100%);
   font-weight: 800;
 }
 
@@ -1322,8 +1322,8 @@
     padding: 0.48rem 0.62rem;
     margin-bottom: 0.65rem;
     border-radius: 12px;
-    background: linear-gradient(135deg, hsl(25 95% 53% / 0.09) 0%, hsl(var(--bg-card)) 100%);
-    border: 1px solid hsl(25 95% 53% / 0.25);
+    background: linear-gradient(135deg, hsl(224 82% 48% / 0.09) 0%, hsl(var(--bg-card)) 100%);
+    border: 1px solid hsl(224 82% 48% / 0.25);
   }
   .homeMobileHotStrip::-webkit-scrollbar {
     display: none;
@@ -1556,13 +1556,13 @@
   gap: 0.38rem;
   padding: 0.5rem 1.05rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(16 90% 48%) 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 6px 16px -4px hsl(25 95% 53% / 0.42);
+  box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.42);
   transition: transform 0.18s ease, filter 0.18s ease;
 }
 
@@ -1613,7 +1613,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent, 340 80% 55%)) 100%);
+  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
   opacity: 0.75;
   transition: opacity 0.2s ease;
 }
@@ -1664,9 +1664,9 @@
 }
 
 .howOrbOrange {
-  background: rgba(249, 115, 22, 0.12);
-  border: 1px solid rgba(249, 115, 22, 0.26);
-  color: #ea580c;
+  background: rgba(29, 78, 216, 0.12);
+  border: 1px solid rgba(29, 78, 216, 0.26);
+  color: #1d4ed8;
 }
 
 .howOrbBlue {
@@ -1749,9 +1749,9 @@
   border-radius: 24px;
   padding: 2.15rem 2.5rem;
   background:
-    radial-gradient(ellipse 60% 90% at 90% 50%, hsl(25 95% 53% / 0.42) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 80% at 15% 20%, hsl(340 82% 55% / 0.28) 0%, transparent 60%),
-    linear-gradient(135deg, #0f172a 0%, #1e1b2e 55%, #2d1810 100%);
+    radial-gradient(ellipse 60% 90% at 90% 50%, hsl(160 84% 39% / 0.34) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 15% 20%, hsl(221 90% 56% / 0.34) 0%, transparent 60%),
+    linear-gradient(135deg, #060e20 0%, #0e1d3d 55%, #072726 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.28);
 }
@@ -1779,7 +1779,7 @@
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fed7aa;
+  color: #a7f3d0;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -1809,10 +1809,10 @@
 }
 
 .ctaBtn {
-  background: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(340 80% 55%) 100%) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%) !important;
   color: #ffffff !important;
   border: none !important;
-  box-shadow: 0 10px 26px hsl(25 95% 53% / 0.42) !important;
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.38) !important;
   font-weight: 850 !important;
   border-radius: 14px !important;
 }

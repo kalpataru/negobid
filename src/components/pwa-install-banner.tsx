@@ -109,7 +109,7 @@ export default function PwaInstallBanner() {
           <span style={{ fontSize: '1.4rem' }}>🎉</span>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ fontWeight: 800, fontSize: '0.9rem' }}>App Installed Successfully!</div>
-            <div style={{ fontSize: '0.76rem', opacity: 0.95 }}>You can now launch MyAdsIndia directly from your home screen.</div>
+            <div style={{ fontSize: '0.76rem', opacity: 0.95 }}>You can now launch NegoBid directly from your home screen.</div>
           </div>
           <button
             type="button"
@@ -146,7 +146,7 @@ export default function PwaInstallBanner() {
             position: 'relative'
           }} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 850, margin: 0 }}>Install MyAdsIndia App</h3>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 850, margin: 0 }}>Install NegoBid App</h3>
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
@@ -156,7 +156,7 @@ export default function PwaInstallBanner() {
               </button>
             </div>
             <p style={{ fontSize: '0.86rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.55, marginBottom: '1rem' }}>
-              To add MyAdsIndia to your phone home screen:
+              To add NegoBid to your phone home screen:
             </p>
             <div style={{ fontSize: '0.84rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.25rem' }}>
               <div><strong>Android (Chrome):</strong> Tap the browser menu <strong>(⋮)</strong> and choose <strong>&quot;Install App&quot;</strong> or <strong>&quot;Add to Home screen&quot;</strong>.</div>

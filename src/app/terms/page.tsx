@@ -4,7 +4,7 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: 'Terms & Conditions',
-    description: 'Read the MyAdsIndia Terms & Conditions (operated by Biraja Infotech Pvt. Ltd.). Understand our free ad posting policy, Seller Plan & Boost Razorpay billing terms, Section 79 intermediary status, and safe trading rules.',
+    description: 'Read the NegoBid Terms & Conditions (operated by Biraja Infotech Pvt. Ltd.). Understand our free ad posting policy, Seller Plan & Boost Razorpay billing terms, Section 79 intermediary status, and safe trading rules.',
     robots: {
         index: true,
         follow: true,
@@ -17,18 +17,18 @@ export const metadata: Metadata = {
         },
     },
     alternates: {
-        canonical: 'https://myadsindia.com/terms',
+        canonical: 'https://negobid.com/terms',
     },
     openGraph: {
-        title: 'Terms & Conditions | MyAdsIndia',
-        description: 'Read the MyAdsIndia user agreement, seller plan billing terms, prohibited items policy, and safe trading rules.',
-        url: 'https://myadsindia.com/terms',
+        title: 'Terms & Conditions | NegoBid',
+        description: 'Read the NegoBid user agreement, seller plan billing terms, prohibited items policy, and safe trading rules.',
+        url: 'https://negobid.com/terms',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Terms & Conditions | MyAdsIndia',
-        description: 'Read the MyAdsIndia user agreement, seller plan billing terms, prohibited items policy, and safe trading rules.',
+        title: 'Terms & Conditions | NegoBid',
+        description: 'Read the NegoBid user agreement, seller plan billing terms, prohibited items policy, and safe trading rules.',
     },
 }
 
@@ -101,7 +101,7 @@ export default function TermsPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem' }}>
                         <div style={{ background: 'hsl(var(--bg-card))', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid hsl(var(--border))' }}>
                             <div style={{ fontWeight: 750, fontSize: '0.88rem', color: 'hsl(var(--primary))', marginBottom: '0.25rem' }}>🤝 Section 79 Intermediary</div>
-                            <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>MyAdsIndia connects buyers and sellers directly; we take 0% commission and never hold physical inventory.</p>
+                            <p style={{ fontSize: '0.78rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.5 }}>NegoBid connects buyers and sellers directly; we take 0% commission and never hold physical inventory.</p>
                         </div>
                         <div style={{ background: 'hsl(var(--bg-card))', padding: '1rem', borderRadius: 'var(--radius-md)', border: '1px solid hsl(var(--border))' }}>
                             <div style={{ fontWeight: 750, fontSize: '0.88rem', color: 'hsl(var(--primary))', marginBottom: '0.25rem' }}>📢 Free Ad Posting</div>
@@ -131,7 +131,7 @@ export default function TermsPage() {
                 }}>
                     <section>
                         <p style={{ fontSize: '1.02rem', fontWeight: 500, color: 'hsl(var(--text-secondary))', margin: 0 }}>
-                            Welcome to <strong>MyAdsIndia</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), an online classifieds platform owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> These Terms and Conditions form a legally binding contract between you (&quot;User&quot;, &quot;Buyer&quot;, or &quot;Seller&quot;) and <strong>Biraja Infotech Pvt. Ltd.</strong> governing your access to <a href="https://myadsindia.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>myadsindia.com</a>, including our web apps, messaging tools, and optional promotional plans.
+                            Welcome to <strong>NegoBid</strong> (&quot;Platform&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), an online classifieds platform owned and operated by <strong>Biraja Infotech Pvt. Ltd.</strong> These Terms and Conditions form a legally binding contract between you (&quot;User&quot;, &quot;Buyer&quot;, or &quot;Seller&quot;) and <strong>Biraja Infotech Pvt. Ltd.</strong> governing your access to <a href="https://negobid.com" style={{ color: 'hsl(var(--primary))', textDecoration: 'none', fontWeight: 700 }}>negobid.com</a>, including our web apps, messaging tools, and optional promotional plans.
                         </p>
                     </section>
 
@@ -143,7 +143,7 @@ export default function TermsPage() {
                             <span>1.</span> Acceptance &amp; User Eligibility
                         </h2>
                         <p>
-                            By registering an account, browsing listings, sending offers, or publishing advertisements on MyAdsIndia, you represent that you are at least 18 years of age and legally competent to contract under the <strong>Indian Contract Act, 1872</strong>. Signing in to a registered account is mandatory to publish ads, initiate in-app chats, or submit price counter-offers (&quot;Make an Offer&quot;).
+                            By registering an account, browsing listings, sending offers, or publishing advertisements on NegoBid, you represent that you are at least 18 years of age and legally competent to contract under the <strong>Indian Contract Act, 1872</strong>. Signing in to a registered account is mandatory to publish ads, initiate in-app chats, or submit price counter-offers (&quot;Make an Offer&quot;).
                         </p>
                     </section>
 
@@ -213,7 +213,7 @@ export default function TermsPage() {
                             <span>4.</span> User Content, Truthful Representation &amp; IP License
                         </h2>
                         <p>
-                            You retain ownership of photographs and descriptions you upload. You warrant that your listings are accurate, lawful, and do not infringe third-party trademarks or copyrights. By publishing an ad, you grant MyAdsIndia a non-exclusive, royalty-free license to host, optimize, index, and display the listing across our marketplace and search engine feeds until you delete it.
+                            You retain ownership of photographs and descriptions you upload. You warrant that your listings are accurate, lawful, and do not infringe third-party trademarks or copyrights. By publishing an ad, you grant NegoBid a non-exclusive, royalty-free license to host, optimize, index, and display the listing across our marketplace and search engine feeds until you delete it.
                         </p>
                     </section>
 
@@ -223,7 +223,7 @@ export default function TermsPage() {
                             <span>5.</span> Intermediary Safe Harbour &amp; Peer-to-Peer Disclaimer
                         </h2>
                         <p>
-                            MyAdsIndia operates strictly as an online classifieds intermediary within the meaning of <strong>Section 79 of the Information Technology Act, 2000</strong> and applicable provisions of the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong> for classified venues. MyAdsIndia does not own, inspect, store, ship, or process buyer-to-seller payments for listed goods or services. Any sale or service contract is strictly bipartite between the independent Buyer and Seller.
+                            NegoBid operates strictly as an online classifieds intermediary within the meaning of <strong>Section 79 of the Information Technology Act, 2000</strong> and applicable provisions of the <strong>Consumer Protection (E-Commerce) Rules, 2020</strong> for classified venues. NegoBid does not own, inspect, store, ship, or process buyer-to-seller payments for listed goods or services. Any sale or service contract is strictly bipartite between the independent Buyer and Seller.
                         </p>
                     </section>
 
@@ -233,7 +233,7 @@ export default function TermsPage() {
                             <span>6.</span> Grievance Redressal &amp; Intellectual Property Takedowns
                         </h2>
                         <p>
-                            Rights holders or users reporting copyright/trademark infringement, impersonation, or unlawful content may flag listings via the on-page report button or email <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>info@myadsindia.com</a> with the listing URL and supporting proof. Verified statutory takedowns are processed within 36 hours and general grievances within 15 days.
+                            Rights holders or users reporting copyright/trademark infringement, impersonation, or unlawful content may flag listings via the on-page report button or email <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>support@negobid.com</a> with the listing URL and supporting proof. Verified statutory takedowns are processed within 36 hours and general grievances within 15 days.
                         </p>
                     </section>
 
@@ -243,7 +243,7 @@ export default function TermsPage() {
                             <span>7.</span> Limitation of Liability &amp; Governing Law
                         </h2>
                         <p style={{ marginBottom: '0.65rem' }}>
-                            To the fullest extent permitted by Indian law, MyAdsIndia and its officers shall not be liable for indirect, incidental, or consequential damages arising from offline peer-to-peer disputes, user misrepresentations, or third-party service interruptions. Our maximum aggregate liability relating to any optional paid promotional feature shall not exceed the amount actually paid by you to MyAdsIndia for that specific feature.
+                            To the fullest extent permitted by Indian law, NegoBid and its officers shall not be liable for indirect, incidental, or consequential damages arising from offline peer-to-peer disputes, user misrepresentations, or third-party service interruptions. Our maximum aggregate liability relating to any optional paid promotional feature shall not exceed the amount actually paid by you to NegoBid for that specific feature.
                         </p>
                         <p style={{ margin: 0 }}>
                             These Terms are governed by the laws of the Republic of India, and any legal proceedings shall be subject to the exclusive jurisdiction of the competent courts in <strong>Bhubaneswar, Odisha, India</strong>.
@@ -267,10 +267,10 @@ export default function TermsPage() {
                             </div>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', fontSize: '0.86rem', fontWeight: 600, margin: '0.75rem 0 1rem' }}>
-                            <div>🏢 <strong>Legal Entity &amp; Operator:</strong> Biraja Infotech Pvt. Ltd. (operating MyAdsIndia – myadsindia.com)</div>
+                            <div>🏢 <strong>Legal Entity &amp; Operator:</strong> Biraja Infotech Pvt. Ltd. (operating NegoBid – negobid.com)</div>
                             <div>📍 <strong>Registered Office:</strong> Plot No-N2/38, 2nd Floor, Lane-1, Baramunda, Bhubaneswar-751003, Odisha, India</div>
                             <div>📞 <strong>Phone:</strong> <a href="tel:06743565833" style={{ color: 'hsl(var(--primary))' }}>0674 356 5833</a> (Mon–Sat, 9 AM – 6 PM IST)</div>
-                            <div>📧 <strong>Email:</strong> <a href="mailto:info@myadsindia.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>info@myadsindia.com</a></div>
+                            <div>📧 <strong>Email:</strong> <a href="mailto:support@negobid.com" style={{ color: 'hsl(var(--primary))', fontWeight: 700 }}>support@negobid.com</a></div>
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                             <Link href="/privacy" className="btn btn-secondary btn-sm">

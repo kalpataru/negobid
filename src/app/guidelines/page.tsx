@@ -5,13 +5,13 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 export const metadata: Metadata = {
     title: 'Advertisement Posting Guidelines',
     description:
-        'Official advertisement posting guidelines for MyAdsIndia. Learn about our 5 free ads/month quota, 3–120 character titles, up to 8 clear photos, 90-day validity, and marketplace quality standards.',
+        'Official advertisement posting guidelines for NegoBid. Learn about our 5 free ads/month quota, 3–120 character titles, up to 8 clear photos, 90-day validity, and marketplace quality standards.',
     alternates: {
         canonical: `${BASE_URL}/guidelines`,
     },
     openGraph: {
-        title: 'Advertisement Posting Guidelines | MyAdsIndia',
-        description: 'Quality rules, monthly quotas, and best practices for publishing classified ads on MyAdsIndia.',
+        title: 'Advertisement Posting Guidelines | NegoBid',
+        description: 'Quality rules, monthly quotas, and best practices for publishing classified ads on NegoBid.',
         url: `${BASE_URL}/guidelines`,
         type: 'website',
     },

@@ -31,7 +31,7 @@ const TEMPLATE_PRESETS: TemplatePreset[] = [
         icon: '✅',
         label: 'Email Verification',
         desc: 'Auto-generates a fresh 24h verification link & button for each selected user',
-        subject: 'Verify your MyAdsIndia email address',
+        subject: 'Verify your NegoBid email address',
         heading: 'Confirm your email address',
         message: '',
         ctaLabel: '',
@@ -42,36 +42,36 @@ const TEMPLATE_PRESETS: TemplatePreset[] = [
         icon: '📷',
         label: 'Photo Quality Issue',
         desc: 'Ask user to replace blurry, watermarked, or low-quality ad photos',
-        subject: 'Action needed: Please update your listing photos on MyAdsIndia',
+        subject: 'Action needed: Please update your listing photos on NegoBid',
         heading: 'Improve your listing photos for faster approval',
         message:
-            'We reviewed your recent listing on MyAdsIndia and noticed that the uploaded photos are unclear, cropped, or do not clearly show the item/service.\n\nTo help your ad get approved quickly and attract genuine local buyers, please upload up to 5 clear, well-lit, real photos (without watermarks or screenshots) from your My Listings dashboard.',
+            'We reviewed your recent listing on NegoBid and noticed that the uploaded photos are unclear, cropped, or do not clearly show the item/service.\n\nTo help your ad get approved quickly and attract genuine local buyers, please upload up to 5 clear, well-lit, real photos (without watermarks or screenshots) from your My Listings dashboard.',
         ctaLabel: 'Update My Listing Photos',
-        ctaUrl: 'https://www.myadsindia.com/dashboard/user/ads',
+        ctaUrl: 'https://negobid.com/dashboard/user/ads',
     },
     {
         key: 'promotional',
         icon: '🎉',
         label: 'Promotional / Offer',
         desc: 'Share marketplace updates, free posting reminders, or plan promotions',
-        subject: 'Post up to 5 Free Ads this month on MyAdsIndia!',
+        subject: 'Post up to 5 Free Ads this month on NegoBid!',
         heading: 'Reach thousands of local buyers at 0% commission',
         message:
-            'Good news from MyAdsIndia! You can now post up to 5 free classified ads every month with up to 5 photos per listing — and even choose All Over India visibility for nationwide reach.\n\nHave something to sell, rent, or promote? Publish your ad in 30 seconds and connect directly with buyers via WhatsApp, phone, or live chat.',
+            'Good news from NegoBid! You can now post up to 5 free classified ads every month with up to 5 photos per listing — and even choose All Over India visibility for nationwide reach.\n\nHave something to sell, rent, or promote? Publish your ad in 30 seconds and connect directly with buyers via WhatsApp, phone, or live chat.',
         ctaLabel: 'Post a Free Ad Now',
-        ctaUrl: 'https://www.myadsindia.com/dashboard/user/post',
+        ctaUrl: 'https://negobid.com/dashboard/user/post',
     },
     {
         key: 'account',
         icon: '🛡️',
         label: 'Account Issue',
         desc: 'Notify user about account compliance, moderation, or profile updates',
-        subject: 'Important notice regarding your MyAdsIndia account',
-        heading: 'Important update on your MyAdsIndia account',
+        subject: 'Important notice regarding your NegoBid account',
+        heading: 'Important update on your NegoBid account',
         message:
-            'We are reaching out regarding an important update on your MyAdsIndia account. Please review your active listings and account details to ensure everything follows our community and posting guidelines.\n\nIf you have any questions or need assistance, simply reply directly to this email and our support team will help you right away.',
+            'We are reaching out regarding an important update on your NegoBid account. Please review your active listings and account details to ensure everything follows our community and posting guidelines.\n\nIf you have any questions or need assistance, simply reply directly to this email and our support team will help you right away.',
         ctaLabel: 'Review My Account',
-        ctaUrl: 'https://www.myadsindia.com/dashboard/user',
+        ctaUrl: 'https://negobid.com/dashboard/user',
     },
     {
         key: 'custom',
@@ -434,7 +434,7 @@ export default function AdminUserEmailPanel({
                                 lineHeight: 1.55,
                             }}
                         >
-                            ✅ <strong>Automatic Verification Link Dispatch:</strong> Each selected user will receive the official branded <strong>Verify your MyAdsIndia email address</strong> email with a fresh, secure 24-hour verification button and link.
+                            ✅ <strong>Automatic Verification Link Dispatch:</strong> Each selected user will receive the official branded <strong>Verify your NegoBid email address</strong> email with a fresh, secure 24-hour verification button and link.
                         </div>
                     ) : (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -504,7 +504,7 @@ export default function AdminUserEmailPanel({
                                         type="url"
                                         value={ctaUrl}
                                         onChange={e => setCtaUrl(e.target.value)}
-                                        placeholder="https://www.myadsindia.com/dashboard/user/ads"
+                                        placeholder="https://negobid.com/dashboard/user/ads"
                                         className="mai-input"
                                     />
                                 </div>
@@ -540,7 +540,7 @@ export default function AdminUserEmailPanel({
                     {/* Submit Row */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                         <span style={{ fontSize: '0.76rem', color: 'var(--muted)' }}>
-                            Dispatched from <strong>hello@myadsindia.com</strong> via Resend with brand styling &amp; audit logging.
+                            Dispatched from <strong>hello@negobid.com</strong> via Resend with brand styling &amp; audit logging.
                         </span>
                         <button
                             type="submit"

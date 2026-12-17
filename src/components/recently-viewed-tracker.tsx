@@ -13,7 +13,7 @@ export interface ViewedAdItem {
   viewedAt: number
 }
 
-const STORAGE_KEY = 'myads_recently_viewed'
+const STORAGE_KEY = 'negobid_recently_viewed'
 const MAX_HISTORY = 12
 
 export function getRecentlyViewed(): ViewedAdItem[] {

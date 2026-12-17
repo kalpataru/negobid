@@ -282,7 +282,7 @@ export async function getAiModerationConfig(): Promise<AiConfigState> {
     }
 }
 
-const BASE_MODERATION_SYSTEM_PROMPT = `You are a strict Trust, Safety & Google AdSense Publisher Compliance Moderator for MyAdsIndia, an Indian online classifieds marketplace (owned by Biraja Infotech Pvt. Ltd.).
+const BASE_MODERATION_SYSTEM_PROMPT = `You are a strict Trust, Safety & Google AdSense Publisher Compliance Moderator for NegoBid, an Indian online classifieds marketplace (owned by Biraja Infotech Pvt. Ltd.).
 Analyze the submitted advertisement (Title, Category, Price in INR, Location, and Description) and decide whether it is safe and high-quality enough to auto-publish.
 
 STRICTLY REJECT ("decision":"REJECT") ANY listing that falls into ANY of these categories:
@@ -988,7 +988,7 @@ export async function moderateAdWithAI(
                 isSafe: false,
                 riskCategory: 'SPAM',
                 reason:
-                    'Informational SEO blog articles, guest-post promotional content, government-portal impersonation, unreleased fake product bait, and phone-number-only titles are not permitted on MyAdsIndia.',
+                    'Informational SEO blog articles, guest-post promotional content, government-portal impersonation, unreleased fake product bait, and phone-number-only titles are not permitted on NegoBid.',
             }
         }
         const safetyPre = evaluateListingSafety(input.title, input.description)
@@ -999,7 +999,7 @@ export async function moderateAdWithAI(
                 riskCategory: 'ILLEGAL',
                 reason:
                     safetyPre.matchedPatterns[0] ||
-                    'This post violates MyAdsIndia safety, legal, and Google AdSense publisher guidelines.',
+                    'This post violates NegoBid safety, legal, and Google AdSense publisher guidelines.',
             }
         }
         const cleanBodyLen = (input.description || '').trim().length
@@ -1274,9 +1274,9 @@ export function buildAiRejectionFeedback(aiOutcome: AiModerationResult): {
             label: 'Prohibited or Restricted Content Policy',
             message:
                 rawReason ||
-                'This listing triggered our prohibited content policy under Indian law and MyAdsIndia community guidelines.',
+                'This listing triggered our prohibited content policy under Indian law and NegoBid community guidelines.',
             howToFixSteps: [
-                'Review the MyAdsIndia Prohibited Items & Community Guidelines to ensure your item/service is allowed.',
+                'Review the NegoBid Prohibited Items & Community Guidelines to ensure your item/service is allowed.',
                 'If this was a genuine allowed product described with ambiguous wording, click "Edit & Republish Your Ad" and clarify the exact legal item/service.',
                 'Click "Save Changes" to resubmit your corrected ad for review and live publication.',
             ],
@@ -1288,7 +1288,7 @@ export function buildAiRejectionFeedback(aiOutcome: AiModerationResult): {
         label: 'Automated Quality & Guideline Check',
         message:
             rawReason ||
-            'Please review your title, description, price, and photos to ensure clear, genuine details that follow MyAdsIndia guidelines.',
+            'Please review your title, description, price, and photos to ensure clear, genuine details that follow NegoBid guidelines.',
         howToFixSteps: [
             'Click "Edit & Republish Your Ad" below (your draft is already saved in My Listings).',
             'Update your title, description, price, and photos to address the cause noted above.',
@@ -1352,7 +1352,7 @@ export async function expandThinAdDescriptionWithAI(input: {
             .join(', ')
 
         const locLabel = [input.locality, input.city, input.state].filter(Boolean).join(', ')
-        const systemPrompt = `You assist genuine Indian classified sellers on MyAdsIndia by turning brief listing details into a clear, honest, natural 45 to 80 word classified description.
+        const systemPrompt = `You assist genuine Indian classified sellers on NegoBid by turning brief listing details into a clear, honest, natural 45 to 80 word classified description.
 Rules:
 - Stay 100% factual to the provided Title, Category, Specifications, Price, Location, Seller Note, and Photo (if attached).
 - NEVER invent phone numbers, email addresses, website URLs, warranty dates, or false claims.
@@ -1536,7 +1536,7 @@ export async function moderateUploadedPhotoWithAI(input: {
     if (BANNED_FILENAME_KEYWORDS.test(fileName || '')) {
         return {
             approved: false,
-            reason: 'This image contains prohibited adult, gambling, illegal, or restricted content not permitted on MyAdsIndia.',
+            reason: 'This image contains prohibited adult, gambling, illegal, or restricted content not permitted on NegoBid.',
         }
     }
 
@@ -1561,7 +1561,7 @@ export async function moderateUploadedPhotoWithAI(input: {
 
         const base64 = buffer.toString('base64')
         const safeMime = mimeType && mimeType.startsWith('image/') ? mimeType : 'image/jpeg'
-        const visionPrompt = `You are a strict Trust, Safety & Google AdSense Image Moderator for MyAdsIndia (an Indian classifieds marketplace).
+        const visionPrompt = `You are a strict Trust, Safety & Google AdSense Image Moderator for NegoBid (an Indian classifieds marketplace).
 Inspect this uploaded listing photo and REJECT it ("approved":false) if it shows ANY of:
 1. Adult, nudity, sexually suggestive, escort, or sensual massage/hookup imagery.
 2. Weapons, firearms, ammunition, explosives, narcotics/drugs/ganja, liquor/alcohol bottles for sale, or tobacco/vapes.
@@ -1660,7 +1660,7 @@ Reply ONLY with raw JSON: {"approved":true,"reason":"Clean photo"} or {"approved
                                 approved: false,
                                 reason:
                                     String(parsed.reason || '').trim() ||
-                                    'This photo contains restricted or non-approved imagery under MyAdsIndia & Google AdSense guidelines.',
+                                    'This photo contains restricted or non-approved imagery under NegoBid & Google AdSense guidelines.',
                             }
                         }
                         if (parsed && parsed.approved === true) {

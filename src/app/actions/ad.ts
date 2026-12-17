@@ -369,7 +369,7 @@ export async function createAd(currentState: any, formData: FormData) {
     // Block Parasite-SEO guest-post blog articles, fake product bait, gov-portal impersonation & phone-only titles
     if (isParasiteSeoOrFakeAdSpam(title, rawDescription)) {
         return {
-            error: '🚫 Non-Approved Content: SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not permitted on MyAdsIndia.',
+            error: '🚫 Non-Approved Content: SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not permitted on NegoBid.',
         }
     }
 
@@ -613,6 +613,20 @@ export async function createAd(currentState: any, formData: FormData) {
                   },
               })
         createdAdId = createdAd.id
+
+        // Automatically sync seller business identity onto their User profile if not set yet
+        if (!isBuyerRequirement && (companyName || businessType || gstin)) {
+            prisma.user
+                .update({
+                    where: { id: session.userId },
+                    data: {
+                        ...(companyName ? { companyName } : {}),
+                        ...(businessType ? { businessType } : {}),
+                        ...(gstin ? { gstin } : {}),
+                    },
+                })
+                .catch(() => null)
+        }
 
         if (shouldApplyPrepaidBoost) {
             await prisma.systemSetting.deleteMany({ where: { key: boostCreditKey } }).catch(() => null)
@@ -968,7 +982,7 @@ export async function updateAd(
 
     if (isParasiteSeoOrFakeAdSpam(title, rawDescription)) {
         return {
-            error: '🚫 Non-Approved Content: SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not permitted on MyAdsIndia.',
+            error: '🚫 Non-Approved Content: SEO guest-post blog articles, medical/YMYL essays, government-portal impersonation, unreleased product bait, and phone-number-only titles are not permitted on NegoBid.',
         }
     }
 

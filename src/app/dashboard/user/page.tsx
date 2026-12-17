@@ -175,32 +175,43 @@ export default async function UserDashboard() {
                         </div>
 
                         <h1 style={{ fontSize: 'clamp(1.25rem, 2.8vw, 1.6rem)', fontWeight: 900, marginBottom: '0.2rem', letterSpacing: '-0.03em', color: 'hsl(var(--text-primary))' }}>
-                            Namaste, {user?.name || 'Seller'} 👋
+                            Welcome, {user?.name || 'Business Partner'} 👋
                         </h1>
                         <p style={{ color: 'var(--muted)', fontSize: '0.83rem', margin: 0 }}>
-                            Keep up to {MAX_ACTIVE_FREE_ADS} live ads free ({MAX_FREE_ADS_PER_USER} posts in 30 days · up to {MAX_FREE_PHOTOS_PER_AD} photos/ad) and manage everything in one place.
+                            Manage your Seller Product Catalog, Buyer Requirements (RFQs), incoming bids, and live deal negotiations in one workspace.
                         </p>
                     </div>
 
                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
                         <Link
-                            href="/dashboard/user/post"
+                            href="/dashboard/user/post?type=SELLER_BUSINESS"
                             className="btn btn-primary btn-sm"
                             style={{
-                                padding: '0.55rem 1.2rem',
+                                padding: '0.55rem 1.05rem',
                                 borderRadius: 'var(--radius-full)',
                                 fontWeight: 800,
-                                boxShadow: '0 4px 14px hsl(var(--primary) / 0.32)',
+                                background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
                             }}
                         >
-                            + Post Free Ad
+                            + List Product / Business
                         </Link>
                         <Link
-                            href="/dashboard/user/ads"
+                            href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                            className="btn btn-primary btn-sm"
+                            style={{
+                                padding: '0.55rem 1.05rem',
+                                borderRadius: 'var(--radius-full)',
+                                fontWeight: 800,
+                            }}
+                        >
+                            🎯 Post Buyer RFQ
+                        </Link>
+                        <Link
+                            href="/dashboard/user/bids"
                             className="btn btn-secondary btn-sm"
                             style={{ padding: '0.55rem 0.95rem', borderRadius: 'var(--radius-full)', fontWeight: 750 }}
                         >
-                            📝 My Ads ({allAds.length})
+                            🔨 Bids &amp; RFQs
                         </Link>
                     </div>
                 </div>

@@ -3,9 +3,9 @@ import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: 'Contact Us & Help',
-    description: 'Contact the MyAdsIndia support team. Inquire about classified listings, account security, advertising partnerships, or platform assistance in India.',
+    description: 'Contact the NegoBid support team. Inquire about classified listings, account security, advertising partnerships, or platform assistance in India.',
     alternates: {
-        canonical: 'https://myadsindia.com/contact',
+        canonical: 'https://negobid.com/contact',
     },
     robots: {
         index: true,
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
         },
     },
     openGraph: {
-        title: 'Contact Us & Help | MyAdsIndia',
+        title: 'Contact Us & Help | NegoBid',
         description: 'Need help with your classified ad or account? Reach out to our customer support team.',
-        url: 'https://myadsindia.com/contact',
+        url: 'https://negobid.com/contact',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Contact Us & Help | MyAdsIndia',
+        title: 'Contact Us & Help | NegoBid',
         description: 'Need help with your classified ad or account? Reach out to our customer support team.',
     },
 }
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Contact MyAdsIndia Support',
-    description: 'Contact the MyAdsIndia customer support and compliance team.',
+    name: 'Contact NegoBid Support',
+    description: 'Contact the NegoBid customer support and compliance team.',
     url: `${BASE_URL}/contact`,
 }
 

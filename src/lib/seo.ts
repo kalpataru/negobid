@@ -402,7 +402,7 @@ export function getClassifiedAdSchema(ad: {
         : 'FULL_TIME',
       hiringOrganization: {
         '@type': 'Organization',
-        name: ad.sellerName || 'Direct Employer on MyAdsIndia',
+        name: ad.sellerName || 'Direct Employer on NegoBid',
       },
       jobLocation: {
         '@type': 'Place',
@@ -691,28 +691,28 @@ export function getOrganizationSchema(baseUrl: string) {
       addressCountry: 'IN'
     },
     knowsAbout: [
-      'Classified Advertisements',
-      'Mobiles and Electronics',
-      'Used Cars and Two-Wheelers',
-      'Real Estate and Property',
-      'Jobs and Local Services',
-      'Home and Office Furniture'
+      'B2B Requirement Bidding and RFQs',
+      'Verified Manufacturers and Wholesalers',
+      'Packaging Printing and Raw Materials',
+      'Industrial Machinery and Commercial Equipment',
+      'Bulk Apparel Textiles and FMCG Wholesale',
+      'IT Software and B2B Service Agencies'
     ],
     areaServed: {
       '@type': 'Country',
       name: 'India'
     },
     sameAs: [
-      'https://facebook.com/MyAdsIndia',
-      'https://instagram.com/MyAdsIndia',
-      'https://twitter.com/MyAdsIndia',
-      'https://www.linkedin.com/company/myadsindia'
+      'https://facebook.com/NegoBid',
+      'https://instagram.com/NegoBid',
+      'https://x.com/NegoBid',
+      'https://www.linkedin.com/company/negobid'
     ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
         contactType: 'Customer Support',
-        email: 'info@myadsindia.com',
+        email: 'support@negobid.com',
         url: `${baseUrl}/contact`,
         areaServed: 'IN',
         availableLanguage: ['English', 'Hindi']

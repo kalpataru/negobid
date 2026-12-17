@@ -169,7 +169,7 @@ export async function dispatchSmsOtp(
                 },
                 body: JSON.stringify({
                     route: 'q',
-                    message: `Your MyAdsIndia mobile verification OTP is ${otp}. Valid for 10 minutes.`,
+                    message: `Your NegoBid mobile verification OTP is ${otp}. Valid for 10 minutes.`,
                     language: 'english',
                     flash: 0,
                     numbers: parsedPhone.tenDigit,
@@ -240,7 +240,7 @@ export async function dispatchSmsOtp(
             const form = new URLSearchParams({
                 To: parsedPhone.e164,
                 From: fromNumber,
-                Body: `Your MyAdsIndia verification code is: ${otp}. Valid for 10 minutes.`,
+                Body: `Your NegoBid verification code is: ${otp}. Valid for 10 minutes.`,
             })
             const res = await fetch(
                 `https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(accountSid)}/Messages.json`,

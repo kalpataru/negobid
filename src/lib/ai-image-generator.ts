@@ -704,7 +704,7 @@ async function tryZeroWatermarkKeylessGeneration(
         const res = await fetch(emergencyUrl, {
             headers: {
                 Accept: 'image/jpeg,image/png,image/webp,image/*',
-                'User-Agent': 'MyAdsIndia-Studio/2.1',
+                'User-Agent': 'NegoBid-Studio/2.1',
             },
             signal: AbortSignal.timeout(22000),
         })
@@ -895,7 +895,7 @@ export async function generateAdminCustomAiImage(
 
     const generated = await runModelSelection(prompt, input.selectedModel)
     const rand = Math.random().toString(36).slice(2, 7)
-    const folder = input.folder || 'myadsindia_category_library'
+    const folder = input.folder || 'negobid_category_library'
     const prefix = input.publicIdPrefix || 'cat_lib_ai'
     const publicId = `${prefix}_${Date.now()}_${rand}`
 
@@ -928,8 +928,8 @@ export async function generateAndUploadAiAdImage(input: AiAdImageInput): Promise
     const generated = await runModelSelection(prompt, input.selectedModel)
     const rand = Math.random().toString(36).slice(2, 6)
     const folder = input.saveAsCategoryLibraryAsset
-        ? 'myadsindia_category_library'
-        : 'myadsindia_uploads'
+        ? 'negobid_category_library'
+        : 'negobid_uploads'
     const publicId = input.saveAsCategoryLibraryAsset
         ? `cat_lib_ad_${input.adId}_${Date.now()}_${rand}`
         : `ai_ad_${input.adId}_${Date.now()}_${rand}`

@@ -1,6 +1,6 @@
 // Web Audio API Sound Generator & Notification Preferences
 
-const SOUND_STORAGE_KEY = 'myads_chat_sound_enabled'
+const SOUND_STORAGE_KEY = 'negobid_chat_sound_enabled'
 
 export function isSoundEnabled(): boolean {
     if (typeof window === 'undefined') return true

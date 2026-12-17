@@ -43,7 +43,7 @@ export default function AdPlacement({
   const [adsEnabled, setAdsEnabled] = useState(true)
   const [consentAllowed, setConsentAllowed] = useState(true)
 
-  // Use configured publisher ID or default MyAdsIndia AdSense publisher ID
+  // Use configured publisher ID or default NegoBid AdSense publisher ID
   const adClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-7427984923350789'
   const routeBlocked = isAdSenseBlockedPath(pathname)
 

@@ -269,7 +269,7 @@ export default function RazorpayCheckoutButton({
         key: publicKeyId,
         amount: orderData.amount,
         currency: orderData.currency || currency,
-        name: 'MyAdsIndia',
+        name: 'NegoBid',
         description: description || planName,
         image: logoUrl,
         order_id: orderData.order_id,

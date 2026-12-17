@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     canonical: `${BASE_URL}/guides`,
   },
   openGraph: {
-    title: 'Indian Buyer Safety & Pre-Owned Inspection Guides | MyAdsIndia',
+    title: 'Indian Buyer Safety & Pre-Owned Inspection Guides | NegoBid',
     description:
       'Step-by-step checklists for buying used cars, bikes, smartphones, laptops, and renting flats safely across India.',
     url: `${BASE_URL}/guides`,
     type: 'website',
-    siteName: 'MyAdsIndia',
+    siteName: 'NegoBid',
   },
 }
 
@@ -83,7 +83,7 @@ export default function BuyerGuidesIndexPage() {
             }}
           >
             <span>📘</span>
-            <span>MyAdsIndia Trust &amp; Consumer Education Hub</span>
+            <span>NegoBid Trust &amp; Consumer Education Hub</span>
           </div>
 
           <h1
@@ -257,7 +257,7 @@ export default function BuyerGuidesIndexPage() {
               margin: '0 0 1.15rem 0',
             }}
           >
-            Every guide in the MyAdsIndia Consumer Education Hub is written specifically for Indian regulatory systems—covering Parivahan RTO documentation, Department of Telecommunications CEIR mobile verification, NPCI UPI payment safety, and state Leave &amp; Licence tenancy norms. Whenever you buy or sell locally, inspect the item in person at a safe public venue and complete payment only after verifying documents.
+            Every guide in the NegoBid Consumer Education Hub is written specifically for Indian regulatory systems—covering Parivahan RTO documentation, Department of Telecommunications CEIR mobile verification, NPCI UPI payment safety, and state Leave &amp; Licence tenancy norms. Whenever you buy or sell locally, inspect the item in person at a safe public venue and complete payment only after verifying documents.
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <Link href="/ads" className="btn btn-primary btn-sm" style={{ fontWeight: 800 }}>

@@ -346,7 +346,7 @@ function extractRealImageUrls(images?: string | string[] | null, extraStockUrls?
                 u !== DEFAULT_AD_PLACEHOLDER &&
                 !u.includes('placeholder.svg') &&
                 !u.toLowerCase().startsWith('/images/categories/') &&
-                !u.toLowerCase().includes('/myadsindia_category_library/') &&
+                !u.toLowerCase().includes('/negobid_category_library/') &&
                 !u.toLowerCase().includes('/cat_lib_') &&
                 !(extraStockUrls && extraStockUrls.has(u))
         )

@@ -11,9 +11,9 @@ type EmailTemplateKey = 'verification' | 'photo_quality' | 'promotional' | 'acco
 const TEMPLATE_EYEBROW_MAP: Record<EmailTemplateKey, string> = {
     verification: 'Email Verification',
     photo_quality: 'Listing Photo Guidelines',
-    promotional: 'MyAdsIndia Special Update',
+    promotional: 'NegoBid Special Update',
     account: 'Account Notice',
-    custom: 'Message from MyAdsIndia',
+    custom: 'Message from NegoBid',
 }
 
 export async function POST(req: NextRequest) {
@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
         action: 'ADMIN_USER_EMAIL_SENT',
         targetType: 'USER',
         targetId: targetUsers.length === 1 ? targetUsers[0].id : `batch:${targetUsers.length}`,
-        details: `Sent "${template}" email (subject: "${template === 'verification' ? 'Verify your MyAdsIndia email address' : subject}") to ${sentCount}/${targetUsers.length} selected user(s)`,
+        details: `Sent "${template}" email (subject: "${template === 'verification' ? 'Verify your NegoBid email address' : subject}") to ${sentCount}/${targetUsers.length} selected user(s)`,
     }).catch(() => {})
 
     return NextResponse.json({

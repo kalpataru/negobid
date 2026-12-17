@@ -110,7 +110,7 @@ export default function CookieConsent() {
               color: 'hsl(var(--text-secondary, 215 16% 47%))',
             }}
           >
-            MyAdsIndia uses essential cookies for secure login, session protection, and Razorpay checkout security, plus optional analytics and advertising cookies (including Google AdSense under Google Consent Mode v2) to measure traffic and show relevant ads. Read our{' '}
+            NegoBid uses essential cookies for secure login, session protection, and Razorpay checkout security, plus optional analytics and advertising cookies (including Google AdSense under Google Consent Mode v2) to measure traffic and show relevant ads. Read our{' '}
             <Link
               href="/cookie-policy"
               style={{

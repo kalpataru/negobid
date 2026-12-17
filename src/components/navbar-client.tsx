@@ -13,12 +13,12 @@ const MORE_CATEGORIES = [
   { name: 'Industrial, Machinery & Raw Materials', slug: 'industrial-machinery-raw-materials', icon: '🏭', sub: 'Equipment, Metals, Polymers & Tools' },
   { name: 'Wholesale, Apparel & FMCG', slug: 'wholesale-apparel-fmcg', icon: '🧥', sub: 'Bulk Garments, Textiles & FMCG' },
   { name: 'B2B Services, IT & Agencies', slug: 'b2b-services-it-agencies', icon: '💻', sub: 'Web/App Dev, Marketing, CA & Cargo' },
-  { name: 'Business & Commercial', slug: 'business', icon: '🏪', sub: 'Commercial Spaces, Franchises & B2B' },
-  { name: 'Real Estate', slug: 'real-estate', icon: '🏠', sub: 'Offices, Warehouses, Shops & Flats' },
-  { name: 'Vehicles', slug: 'vehicles', icon: '🚗', sub: 'Commercial & Passenger Vehicles' },
-  { name: 'Electronics', slug: 'electronics', icon: '⚡', sub: 'Office IT, Hardware & Appliances' },
-  { name: 'Local Services', slug: 'services', icon: '🛠️', sub: 'Contractors, Repairs & Logistics' },
-  { name: 'Jobs', slug: 'jobs', icon: '💼', sub: 'Hiring, B2B Sales & Tech Roles' },
+  { name: 'Commercial Equipment', slug: 'commercial-equipment', icon: '⚙️', sub: 'Kitchen, Retail & Factory Equipment' },
+  { name: 'Construction Materials & Tools', slug: 'construction-materials-and-tools', icon: '🧱', sub: 'Cement, Steel, Hardware & Electricals' },
+  { name: 'Solar & Energy Equipment', slug: 'solar-and-energy-equipment', icon: '☀️', sub: 'Panels, Inverters & Industrial Power' },
+  { name: 'Electronics', slug: 'electronics', icon: '⚡', sub: 'Office IT, Computers & Hardware' },
+  { name: 'Agriculture & Farming', slug: 'agriculture-and-farming', icon: '🌾', sub: 'Agro Produce, Seeds & Machinery' },
+  { name: 'Business', slug: 'business', icon: '🏪', sub: 'Commercial Setups, Franchises & Trade' },
 ]
 
 interface NavbarClientProps {
@@ -135,13 +135,19 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
         <div className={`${styles.navInner} container`}>
           {/* Logo */}
           <Link href="/" className={styles.logo} onClick={() => setOpen(false)}>
-            <img src="/logo-icon.png" alt="NegoBid Logo" className={styles.logoIcon} />
-            <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #0f766e)' }}>Nego</span>
-            <span className={styles.logoIndia}>Bid</span>
+            <img src="/logo-icon.png" alt="NegoBid" className={styles.logoIcon} />
+            <span className={styles.logoIndia}>Nego</span>
+            <span className={styles.logoBadge} style={{ background: 'linear-gradient(135deg, #1d4ed8, #059669)' }}>Bid</span>
           </Link>
 
           {/* Desktop links */}
           <div className={styles.desktopLinks}>
+            <Link
+              href="/businesses"
+              className={`${styles.navLink} ${pathname.startsWith('/businesses') ? styles.navLinkActive : ''}`}
+            >
+              🏢 Sellers &amp; Products
+            </Link>
             <Link
               href="/requirements"
               className={`${styles.navLink} ${pathname.startsWith('/requirements') ? styles.navLinkActive : ''}`}
@@ -149,16 +155,10 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
               🎯 Buyer RFQs
             </Link>
             <Link
-              href="/businesses"
-              className={`${styles.navLink} ${pathname.startsWith('/businesses') ? styles.navLinkActive : ''}`}
-            >
-              🏢 Businesses
-            </Link>
-            <Link
               href="/ads"
               className={`${styles.navLink} ${pathname === '/ads' ? styles.navLinkActive : ''}`}
             >
-              All Listings
+              Marketplace
             </Link>
             {isLoggedIn && (
               <Link
@@ -183,7 +183,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                 aria-haspopup="true"
                 className={`${styles.moreDropdownBtn} ${moreOpen ? styles.moreDropdownBtnOpen : ''}`}
               >
-                <span>More</span>
+                <span>Categories</span>
                 <span className={`${styles.moreChevron} ${moreOpen ? styles.moreChevronOpen : ''}`}>▾</span>
               </button>
 
@@ -213,7 +213,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
 
                   <div className={styles.morePopoverFooter}>
                     <Link
-                      href="/ads"
+                      href="/businesses"
                       onClick={() => setMoreOpen(false)}
                       style={{
                         fontSize: '0.78rem',
@@ -222,7 +222,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                         textDecoration: 'none',
                       }}
                     >
-                      Browse All Active Listings &rarr;
+                      Search All Sellers &amp; Products &rarr;
                     </Link>
                     <Link
                       href="/post-free-ad"
@@ -237,7 +237,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                         textDecoration: 'none',
                       }}
                     >
-                      + Post Free Ad
+                      + Post RFQ / Product
                     </Link>
                   </div>
                 </div>
@@ -330,7 +330,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                   href="/dashboard/user/post"
                   rel="nofollow"
                   className={`${styles.navPostBtn} ${styles.navPostBtnHighlight}`}
-                  title="Sign in to post your free classified ad"
+                  title="Post a Buyer Requirement or List Your Business & Products"
                 >
                   <span className={styles.postBtnPlus} aria-hidden="true">+</span>
                   <span>Post </span>
@@ -485,7 +485,7 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
                 </div>
 
                 <Link href="/dashboard/user/post" rel="nofollow" className={`${styles.drawerLink} ${styles.drawerCta}`}>
-                  + Post Free Ad
+                  + List Business / Post RFQ
                 </Link>
               </>
             )}
@@ -495,62 +495,62 @@ export default function NavbarClient({ isLoggedIn, userName, userRole }: NavbarC
             {!isLoggedIn && (
               <>
                 <Link href="/dashboard/user/post" rel="nofollow" className={`${styles.drawerLink} ${styles.drawerCta}`}>
-                  🚀 + Post Free Ad
+                  🚀 + List Business / Post RFQ
                 </Link>
                 <div className={styles.drawerDivider} />
               </>
             )}
 
             {/* General Browse Links */}
-            <div className={styles.drawerSectionTitle}>Explore Two-Way Marketplace</div>
+            <div className={styles.drawerSectionTitle}>Two-Way Deal Marketplace</div>
             <div className={styles.drawerQuickGrid}>
+              <Link href="/businesses" className={styles.drawerQuickLink}>
+                <span>🏢</span>
+                <span>Sellers &amp; Products</span>
+              </Link>
               <Link href="/requirements" className={styles.drawerQuickLink}>
                 <span>🎯</span>
                 <span>Buyer RFQs (Bid)</span>
               </Link>
-              <Link href="/businesses" className={styles.drawerQuickLink}>
-                <span>🏢</span>
-                <span>Businesses</span>
+              <Link href="/dashboard/user/post?type=SELLER_BUSINESS" className={styles.drawerQuickLink}>
+                <span>📦</span>
+                <span>List Product</span>
+              </Link>
+              <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className={styles.drawerQuickLink}>
+                <span>🔨</span>
+                <span>Post Requirement</span>
+              </Link>
+              <Link href="/ads/category/packaging-printing-branding" className={styles.drawerQuickLink}>
+                <span>📦</span>
+                <span>Packaging &amp; Print</span>
+              </Link>
+              <Link href="/ads/category/industrial-machinery-raw-materials" className={styles.drawerQuickLink}>
+                <span>🏭</span>
+                <span>Industrial &amp; Metals</span>
+              </Link>
+              <Link href="/ads/category/wholesale-apparel-fmcg" className={styles.drawerQuickLink}>
+                <span>🧥</span>
+                <span>Wholesale &amp; FMCG</span>
+              </Link>
+              <Link href="/ads/category/b2b-services-it-agencies" className={styles.drawerQuickLink}>
+                <span>💻</span>
+                <span>IT &amp; B2B Agencies</span>
+              </Link>
+              <Link href="/ads/category/commercial-equipment" className={styles.drawerQuickLink}>
+                <span>⚙️</span>
+                <span>Commercial Equip.</span>
+              </Link>
+              <Link href="/ads/category/construction-materials-and-tools" className={styles.drawerQuickLink}>
+                <span>🧱</span>
+                <span>Construction</span>
+              </Link>
+              <Link href="/ads/category/solar-and-energy-equipment" className={styles.drawerQuickLink}>
+                <span>☀️</span>
+                <span>Solar &amp; Energy</span>
               </Link>
               <Link href="/ads" className={styles.drawerQuickLink}>
                 <span>🔍</span>
-                <span>All Listings</span>
-              </Link>
-              <Link href="/ads/category/real-estate" className={styles.drawerQuickLink}>
-                <span>🏠</span>
-                <span>Real Estate</span>
-              </Link>
-              <Link href="/ads/category/vehicles" className={styles.drawerQuickLink}>
-                <span>🚗</span>
-                <span>Vehicles</span>
-              </Link>
-              <Link href="/ads/category/electronics" className={styles.drawerQuickLink}>
-                <span>💻</span>
-                <span>Electronics</span>
-              </Link>
-              <Link href="/ads/category/jobs" className={styles.drawerQuickLink}>
-                <span>💼</span>
-                <span>Jobs</span>
-              </Link>
-              <Link href="/ads/category/mobiles" className={styles.drawerQuickLink}>
-                <span>📱</span>
-                <span>Mobiles</span>
-              </Link>
-              <Link href="/ads/category/bikes-scooters" className={styles.drawerQuickLink}>
-                <span>🏍️</span>
-                <span>Bikes &amp; Scooters</span>
-              </Link>
-              <Link href="/ads/category/furniture" className={styles.drawerQuickLink}>
-                <span>🛋️</span>
-                <span>Furniture</span>
-              </Link>
-              <Link href="/ads/category/services" className={styles.drawerQuickLink}>
-                <span>🛠️</span>
-                <span>Services</span>
-              </Link>
-              <Link href="/ads/category/matrimony" className={styles.drawerQuickLink}>
-                <span>💍</span>
-                <span>Matrimony</span>
+                <span>All Categories</span>
               </Link>
             </div>
             <Link href="/pricing" className={styles.drawerLink} style={{ marginTop: '0.2rem', fontWeight: 800 }}>

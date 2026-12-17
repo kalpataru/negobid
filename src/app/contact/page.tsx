@@ -238,8 +238,8 @@ export default function ContactPage() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
                         {[
-                            { icon: '🏢', title: 'Owned & Operated By', value: 'Biraja Infotech Pvt. Ltd.', href: null, sub: 'Corporate Owner of MyAdsIndia (myadsindia.com)' },
-                            { icon: '📧', title: 'Email Us', value: 'info@myadsindia.com', href: 'mailto:info@myadsindia.com', sub: 'Fastest response time (within 24 hours)' },
+                            { icon: '🏢', title: 'Owned & Operated By', value: 'Biraja Infotech Pvt. Ltd.', href: null, sub: 'Corporate Owner of NegoBid (negobid.com)' },
+                            { icon: '📧', title: 'Email Us', value: 'support@negobid.com', href: 'mailto:support@negobid.com', sub: 'Fastest response time (within 24 hours)' },
                             { icon: '📍', title: 'Registered Office', value: 'Plot No-N2/38, 2nd Floor, Lane-1,\nBaramunda, Bhubaneswar-751003', href: null, sub: 'Odisha, India · Tel: 0674 356 5833' },
                         ].map((item) => (
                             <div key={item.title} className="card" style={{ padding: '1.5rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>

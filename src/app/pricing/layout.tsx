@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { getBreadcrumbSchema, BASE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Free Ad Posting Site Plans & Seller Pricing (₹0 Free to ₹499/mo)',
+  title: 'Seller Business Plans & RFQ Bidding Pricing (₹0 Free to ₹499/mo)',
   description:
-    'Post free ads on MyAdsIndia (₹0 Starter Free plan) or scale with Smart Seller (₹149/mo), Pro Seller (₹299/mo), Business Hub (₹499/mo), and ₹99 Featured Spotlight Boosts across India.',
+    'Start free on NegoBid (₹0 Starter Free plan with product listings & bid credits) or scale your B2B storefront with Smart Seller (₹149/mo), Pro Seller (₹299/mo), Business Hub (₹499/mo), and ₹99 Featured Spotlight Boosts.',
   robots: {
     index: true,
     follow: true,
@@ -17,33 +17,28 @@ export const metadata: Metadata = {
     },
   },
   keywords: [
-    'free ad posting sites in india',
-    'ads posting site',
-    'free classified site',
-    'post free ads',
-    'post ads',
-    'free ads',
-    'post free classified ads india',
-    'myadsindia subscription plans',
-    'seller plans classifieds india',
-    'featured ad boost india',
-    'free online classifieds membership',
+    'negobid pricing',
+    'negobid seller plans',
+    'b2b marketplace plans india',
+    'rfq bidding marketplace pricing',
+    'verified seller storefront plans',
+    'business catalog listing plans india',
   ],
   alternates: {
     canonical: `${BASE_URL}/pricing`,
   },
   openGraph: {
-    title: 'Seller Plans & Pricing | MyAdsIndia',
+    title: 'Seller Plans & Pricing | NegoBid',
     description:
       'List personal items free (4 live ads, 2 posts per 30 days) or upgrade to Smart Seller (₹149/mo), Pro Seller (₹299/mo), or Business Hub (₹499/mo).',
     url: `${BASE_URL}/pricing`,
     type: 'website',
     locale: 'en_IN',
-    siteName: 'MyAdsIndia',
+    siteName: 'NegoBid',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Seller Plans & Pricing | MyAdsIndia',
+    title: 'Seller Plans & Pricing | NegoBid',
     description:
       'List personal items free (4 live ads, 2 posts per 30 days) or upgrade to Smart, Pro, or Business seller plans from ₹149/month.',
   },
@@ -55,7 +50,7 @@ const pricingFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Is MyAdsIndia really free to start selling?',
+      name: 'Is NegoBid really free to start selling?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Yes! Starter Free is ₹0 forever and includes up to 2 classified ads every 30 days, up to 4 live listings at once, up to 6 photos per ad, 90-day validity, and direct buyer inquiries via in-app chat at 0% commission.',
@@ -91,11 +86,11 @@ const pricingFaqSchema = {
 const pricingServiceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'MyAdsIndia Free Classifieds & Seller Subscription Plans',
+  name: 'NegoBid Two-Way Seller Storefront & RFQ Bidding Plans',
   provider: {
     '@type': 'Organization',
-    name: 'MyAdsIndia',
-    url: 'https://myadsindia.com',
+    name: 'NegoBid',
+    url: 'https://negobid.com',
   },
   areaServed: {
     '@type': 'Country',
@@ -103,7 +98,7 @@ const pricingServiceSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'MyAdsIndia 4-Tier Seller Plans',
+    name: 'NegoBid 4-Tier Seller Plans',
     itemListElement: [
       {
         '@type': 'Offer',

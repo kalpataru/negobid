@@ -1,7 +1,8 @@
 import prisma from '@/lib/prisma'
 import { getSession } from '@/lib/session'
 import Link from 'next/link'
-import { updateProfile, updatePrivacySettings } from '@/app/actions/user'
+import { updateProfile, updatePrivacySettings, updateBusinessProfile } from '@/app/actions/user'
+import { BUSINESS_TYPES, SUPPORTED_COUNTRIES, SUPPORTED_CURRENCIES } from '@/lib/negobid-meta'
 import { getUserPrivacySettings, hasUserUnlockedPrivacy } from '@/lib/privacy-origin'
 import ImageUpload from '@/components/image-upload'
 import ProfileEmailBadge from '@/components/profile-email-badge'
@@ -109,10 +110,10 @@ export default async function ProfilePage({
                         <span>⚙️ Account &amp; Storefront Studio</span>
                     </div>
                     <h1 style={{ fontSize: 'clamp(1.35rem, 2.8vw, 1.75rem)', fontWeight: 900, marginBottom: '0.2rem', letterSpacing: '-0.03em', color: 'hsl(var(--text-primary))' }}>
-                        Profile &amp; Security Settings
+                        Business Storefront, Profile &amp; Security
                     </h1>
                     <p style={{ color: 'var(--muted)', fontSize: '0.85rem', margin: 0 }}>
-                        Manage your public seller identity, phone visibility, avatar photo, and login password.
+                        Configure your company name, seller role, GSTIN badge, contact preferences, and account security on NegoBid.
                     </p>
                 </div>
 
@@ -121,7 +122,7 @@ export default async function ProfilePage({
                     className="btn btn-secondary btn-sm"
                     style={{ borderRadius: '999px', fontWeight: 750, background: 'hsl(var(--bg-card))' }}
                 >
-                    🔗 View Public Profile &rarr;
+                    🏢 View Public Business Storefront &rarr;
                 </Link>
             </div>
 
@@ -140,8 +141,10 @@ export default async function ProfilePage({
                     }}
                 >
                     {success === 'privacy'
-                        ? '🔒 Privacy settings saved! Your public ad visibility has been updated immediately.'
-                        : '✓ Profile updated successfully!'}
+                        ? '🔒 Privacy settings saved! Your public listing visibility has been updated immediately.'
+                        : success === 'business'
+                          ? '🏢 Business & Storefront details saved! They will now auto-fill on your product listings and RFQ bids.'
+                          : '✓ Profile updated successfully!'}
                 </div>
             )}
 
@@ -162,6 +165,157 @@ export default async function ProfilePage({
                     ✕ {error}
                 </div>
             )}
+
+            {/* ── BUSINESS DETAILS & SELLER STOREFRONT PROFILE (No Password Required) ── */}
+            <form
+                action={updateBusinessProfile}
+                className="card"
+                style={{
+                    padding: '1.25rem 1.35rem',
+                    borderRadius: '18px',
+                    marginBottom: '1.25rem',
+                    border: '1.5px solid rgba(5, 150, 105, 0.35)',
+                    background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, hsl(var(--bg-card)) 100%)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.95rem',
+                }}
+            >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div>
+                        <h2 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900, color: 'hsl(var(--text-primary))' }}>
+                            🏢 Business Details, GSTIN &amp; Seller Identity
+                        </h2>
+                        <p style={{ margin: '0.22rem 0 0', fontSize: '0.81rem', color: 'var(--muted)' }}>
+                            Shown on your public Seller Storefront, product listings, and structured bids on Buyer Requirements (RFQs).
+                        </p>
+                    </div>
+                    <span className="badge" style={{ fontSize: '0.72rem', fontWeight: 850, background: 'rgba(16, 185, 129, 0.14)', color: '#047857' }}>
+                        {user.gstin ? '✓ GST Registered Seller' : `🔨 ${user.bidCredits ?? 25} Bid Credits Available`}
+                    </span>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.8rem' }}>
+                    <div>
+                        <label htmlFor="biz-company" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            Company / Business / Trade Name
+                        </label>
+                        <input
+                            id="biz-company"
+                            name="companyName"
+                            type="text"
+                            maxLength={120}
+                            defaultValue={user.companyName || ''}
+                            placeholder="e.g. Apex Packaging & Polymers Pvt. Ltd."
+                            className="mai-input"
+                        />
+                    </div>
+
+                    <div>
+                        <label htmlFor="biz-role" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            Marketplace Role
+                        </label>
+                        <select
+                            id="biz-role"
+                            name="businessRole"
+                            defaultValue={user.businessRole || 'BOTH'}
+                            className="mai-select"
+                        >
+                            <option value="BOTH">🔄 Both Buyer &amp; Seller</option>
+                            <option value="SELLER">🏢 Seller / Manufacturer / Agency</option>
+                            <option value="BUYER">🎯 Procurement Buyer (Post RFQs)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="biz-type" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            Business Category / Seller Type
+                        </label>
+                        <select
+                            id="biz-type"
+                            name="businessType"
+                            defaultValue={user.businessType || 'MANUFACTURER'}
+                            className="mai-select"
+                        >
+                            {BUSINESS_TYPES.map(bt => (
+                                <option key={bt.value} value={bt.value}>
+                                    {bt.icon} {bt.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="biz-gstin" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            15-Digit GSTIN (Trust Badge)
+                        </label>
+                        <input
+                            id="biz-gstin"
+                            name="gstin"
+                            type="text"
+                            maxLength={15}
+                            defaultValue={user.gstin || ''}
+                            placeholder="e.g. 27AABCU9603R1ZM"
+                            className="mai-input"
+                            style={{ textTransform: 'uppercase' }}
+                        />
+                    </div>
+
+                    <div>
+                        <label htmlFor="biz-country" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            Operating Country
+                        </label>
+                        <select
+                            id="biz-country"
+                            name="countryCode"
+                            defaultValue={user.countryCode || 'IN'}
+                            className="mai-select"
+                        >
+                            {SUPPORTED_COUNTRIES.map(c => (
+                                <option key={c.code} value={c.code}>
+                                    {c.flag} {c.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="biz-currency" className="mai-label" style={{ display: 'block', marginBottom: '0.28rem' }}>
+                            Default Deal Currency
+                        </label>
+                        <select
+                            id="biz-currency"
+                            name="defaultCurrency"
+                            defaultValue={user.defaultCurrency || 'INR'}
+                            className="mai-select"
+                        >
+                            {SUPPORTED_CURRENCIES.map(cur => (
+                                <option key={cur.code} value={cur.code}>
+                                    {cur.code} ({cur.symbol.trim()}) — {cur.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    <span style={{ fontSize: '0.77rem', color: 'hsl(var(--text-secondary))' }}>
+                        💡 Saved details automatically pre-fill when you list products or bid on buyer requirements.
+                    </span>
+                    <button
+                        type="submit"
+                        className="btn btn-primary btn-sm"
+                        style={{
+                            borderRadius: '999px',
+                            fontWeight: 850,
+                            padding: '0.58rem 1.35rem',
+                            background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                        }}
+                    >
+                        🏢 Save Business Details
+                    </button>
+                </div>
+            </form>
 
             {/* ── INSTANT ACCOUNT PRIVACY CONTROLS (No Password Required) ── */}
             <form
@@ -367,8 +521,8 @@ export default async function ProfilePage({
                             <div className="mai-form-section-header">
                                 <span className="mai-step-badge">1</span>
                                 <div>
-                                    <h2 className="mai-form-section-title">Public Seller Identity</h2>
-                                    <p className="mai-form-section-sub">Shown on your classified listings and seller storefront</p>
+                                    <h2 className="mai-form-section-title">Owner / Contact Identity</h2>
+                                    <p className="mai-form-section-sub">Shown on your business storefront, product listings, and deal threads</p>
                                 </div>
                             </div>
 
@@ -403,7 +557,7 @@ export default async function ProfilePage({
                                         name="username"
                                         type="text"
                                         defaultValue={user.username || ''}
-                                        placeholder="e.g. rahul_motors"
+                                        placeholder="e.g. apex_packaging"
                                         className="mai-input"
                                     />
                                 </div>

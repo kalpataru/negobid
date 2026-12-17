@@ -11,19 +11,33 @@ import { parseNaturalQuery } from '@/lib/search-parser'
 import { slugify, getStateForCity, getCityFromSlug } from '@/lib/seo'
 import { trackClientEvent } from '@/lib/client-analytics'
 
-interface SuggestionAd {
+  interface SuggestionAd {
   id: string
+  listingType?: string | null
   title: string
+  companyName?: string | null
   price: number
+  currencyCode?: string | null
+  budgetMin?: number | null
+  budgetMax?: number | null
   slug?: string | null
   category: string
   city?: string | null
   state?: string | null
 }
 
+interface SuggestionSeller {
+  id: string
+  handle: string
+  displayName: string
+  businessType?: string | null
+  hasGst?: boolean
+}
+
 interface SuggestionResult {
   categories: string[]
   locations: string[]
+  sellers?: SuggestionSeller[]
   ads: SuggestionAd[]
 }
 
@@ -64,6 +78,7 @@ export default function LiveSearchBar({
   states = indianStates,
 }: LiveSearchBarProps) {
   const router = useRouter()
+  const [searchMode, setSearchMode] = useState<'SELLER_BUSINESS' | 'BUYER_REQUIREMENT' | 'ALL'>('SELLER_BUSINESS')
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedState, setSelectedState] = useState('')
@@ -121,6 +136,7 @@ export default function LiveSearchBar({
         const cityParam = activeCityFromPlace || parsed.city || ''
         const qs = new URLSearchParams({ q: keyword })
         if (cityParam) qs.set('city', cityParam)
+        if (searchMode !== 'ALL') qs.set('type', searchMode)
         const res = await fetch(`/api/search/suggestions?${qs.toString()}`)
         if (res.ok) {
           const data = await res.json()
@@ -135,7 +151,7 @@ export default function LiveSearchBar({
     }, 200)
 
     return () => clearTimeout(timer)
-  }, [query, selectedPlace])
+  }, [query, selectedPlace, searchMode])
 
   // Click outside or Escape key to close dropdown
   useEffect(() => {
@@ -391,11 +407,32 @@ export default function LiveSearchBar({
     if (chosenArea) params.set('area', chosenArea)
     if (resolvedMin) params.set('minPrice', resolvedMin)
     if (resolvedMax) params.set('maxPrice', resolvedMax)
+    if (searchMode !== 'ALL') params.set('type', searchMode)
 
     trackClientEvent('search_usage', {
       category: resolvedCategory || 'all',
       location: chosenArea || resolvedCity || resolvedState || 'India',
     })
+
+    // Direct clean routing when searching Sellers/Products or Buyer RFQs without complex city/area facets
+    if (searchMode === 'BUYER_REQUIREMENT' && !resolvedCity && !chosenArea) {
+      const rfqParams = new URLSearchParams()
+      if (resolvedKeyword) rfqParams.set('q', resolvedKeyword)
+      if (resolvedCategory) rfqParams.set('category', resolvedCategory)
+      if (resolvedState) rfqParams.set('state', resolvedState)
+      const rqs = rfqParams.toString()
+      router.push(`/requirements${rqs ? `?${rqs}` : ''}`)
+      return
+    }
+    if (searchMode === 'SELLER_BUSINESS' && !resolvedCity && !chosenArea) {
+      const bizParams = new URLSearchParams()
+      if (resolvedKeyword) bizParams.set('q', resolvedKeyword)
+      if (resolvedCategory) bizParams.set('category', resolvedCategory)
+      if (resolvedState) bizParams.set('state', resolvedState)
+      const bqs = bizParams.toString()
+      router.push(`/businesses${bqs ? `?${bqs}` : ''}`)
+      return
+    }
 
     const qs = params.toString()
     router.push(`${path}${qs ? `?${qs}` : ''}`)
@@ -405,6 +442,7 @@ export default function LiveSearchBar({
     suggestions &&
     (suggestions.categories.length > 0 ||
       suggestions.locations.length > 0 ||
+      (suggestions.sellers && suggestions.sellers.length > 0) ||
       suggestions.ads.length > 0)
 
   return (
@@ -434,11 +472,64 @@ export default function LiveSearchBar({
         </div>
       )}
 
+      {/* Search Intent Mode Switcher: Sellers & Products vs Buyer RFQs vs All */}
+      <div
+        role="tablist"
+        aria-label="Search Mode"
+        style={{
+          display: 'inline-flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '0.35rem',
+          marginBottom: '0.55rem',
+          padding: '0.24rem',
+          borderRadius: '999px',
+          background: 'rgba(15, 23, 42, 0.55)',
+          border: '1px solid rgba(255, 255, 255, 0.16)',
+          backdropFilter: 'blur(10px)',
+        }}
+      >
+        {[
+          { id: 'SELLER_BUSINESS' as const, label: '🏢 Search Sellers & Products' },
+          { id: 'BUYER_REQUIREMENT' as const, label: '🎯 Search Buyer RFQs (To Bid)' },
+          { id: 'ALL' as const, label: '⚡ All Marketplace' },
+        ].map(tab => {
+          const active = searchMode === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSearchMode(tab.id)}
+              style={{
+                border: 'none',
+                cursor: 'pointer',
+                padding: '0.36rem 0.88rem',
+                borderRadius: '999px',
+                fontSize: '0.76rem',
+                fontWeight: 850,
+                transition: 'all 0.15s ease',
+                background: active
+                  ? tab.id === 'BUYER_REQUIREMENT'
+                    ? 'linear-gradient(135deg, #1d4ed8, #2563eb)'
+                    : 'linear-gradient(135deg, #059669, #0d9488)'
+                  : 'transparent',
+                color: active ? '#ffffff' : 'rgba(226, 232, 240, 0.88)',
+                boxShadow: active ? '0 3px 10px rgba(0, 0, 0, 0.25)' : 'none',
+              }}
+            >
+              {tab.label}
+            </button>
+          )
+        })}
+      </div>
+
       <form
         onSubmit={handleSubmit}
         className={styles.searchWrap}
         role="search"
-        aria-label="Search classified advertisements"
+        aria-label="Search NegoBid sellers, products, and buyer requirements"
       >
         {/* 1. Keyword Input */}
         <div className={styles.searchBox}>
@@ -451,7 +542,13 @@ export default function LiveSearchBar({
             onFocus={() => {
               if (hasSuggestions) setIsOpen(true)
             }}
-            placeholder="Search mobiles, cars, flats, jobs..."
+            placeholder={
+              searchMode === 'BUYER_REQUIREMENT'
+                ? 'Search buyer requirements (corrugated boxes, bulk t-shirts, software, steel)...'
+                : searchMode === 'SELLER_BUSINESS'
+                  ? 'Search sellers, manufacturers, products, packaging, machinery, agencies...'
+                  : 'Search verified sellers, products, or open buyer RFQs...'
+            }
             className={styles.searchInput}
             autoComplete="off"
             aria-label="Search keywords"
@@ -698,50 +795,102 @@ export default function LiveSearchBar({
             </div>
           )}
 
-          {suggestions.ads.length > 0 && (
-            <div style={{ padding: '0.75rem 1rem' }}>
-              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', fontWeight: 800, marginBottom: '0.4rem' }}>
-                🏷️ Matching Listings
+          {suggestions.sellers && suggestions.sellers.length > 0 && (
+            <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid hsl(var(--border))' }}>
+              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#047857', fontWeight: 850, marginBottom: '0.4rem' }}>
+                🏢 Matching Verified Sellers &amp; Companies
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                {suggestions.ads.map(ad => (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
+                {suggestions.sellers.map(s => (
                   <Link
-                    key={ad.id}
-                    href={`/ads/${ad.slug || ad.id}`}
+                    key={s.id}
+                    href={`/seller/${s.handle}`}
                     onClick={() => setIsOpen(false)}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      padding: '0.5rem 0.65rem',
+                      gap: '0.6rem',
+                      padding: '0.45rem 0.65rem',
                       borderRadius: '8px',
                       textDecoration: 'none',
+                      background: 'rgba(16, 185, 129, 0.07)',
                       color: 'hsl(var(--text-primary))',
-                      transition: 'background 0.15s ease',
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.background = 'hsl(var(--bg-surface))')}
-                    onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                   >
-                    <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontSize: '0.85rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {ad.title}
-                      </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--muted)', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
-                        <span>{ad.category}</span>
-                        {(ad.city || ad.state) && (
-                          <>
-                            <span>•</span>
-                            <span>📍 {ad.city || ad.state}</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    <div style={{ fontWeight: 800, fontSize: '0.85rem', color: 'hsl(var(--primary))', whiteSpace: 'nowrap' }}>
-                      {formatPrice(ad.price)}
-                    </div>
+                    <span style={{ fontSize: '0.84rem', fontWeight: 800 }}>
+                      🏢 {s.displayName}
+                    </span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#047857' }}>
+                      {s.hasGst ? '✓ GST Verified · ' : ''}View Storefront &rarr;
+                    </span>
                   </Link>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {suggestions.ads.length > 0 && (
+            <div style={{ padding: '0.75rem 1rem' }}>
+              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', fontWeight: 800, marginBottom: '0.4rem' }}>
+                ⚡ Matching Products, Businesses &amp; Buyer RFQs
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                {suggestions.ads.map(ad => {
+                  const isRfq = ad.listingType === 'BUYER_REQUIREMENT'
+                  return (
+                    <Link
+                      key={ad.id}
+                      href={`/ads/${ad.slug || ad.id}`}
+                      onClick={() => setIsOpen(false)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.75rem',
+                        padding: '0.5rem 0.65rem',
+                        borderRadius: '8px',
+                        textDecoration: 'none',
+                        color: 'hsl(var(--text-primary))',
+                        transition: 'background 0.15s ease',
+                      }}
+                      onMouseEnter={e => (e.currentTarget.style.background = 'hsl(var(--bg-surface))')}
+                      onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                    >
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 750, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'flex', alignItems: 'center', gap: '0.38rem' }}>
+                          <span
+                            style={{
+                              fontSize: '0.66rem',
+                              fontWeight: 850,
+                              padding: '0.1rem 0.42rem',
+                              borderRadius: '999px',
+                              background: isRfq ? 'rgba(29, 78, 216, 0.12)' : 'rgba(5, 150, 105, 0.12)',
+                              color: isRfq ? '#1d4ed8' : '#047857',
+                              flexShrink: 0,
+                            }}
+                          >
+                            {isRfq ? '🎯 RFQ' : '📦 Product'}
+                          </span>
+                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{ad.title}</span>
+                        </div>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--muted)', display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+                          {ad.companyName && <span style={{ fontWeight: 700 }}>{ad.companyName} •</span>}
+                          <span>{ad.category}</span>
+                          {(ad.city || ad.state) && (
+                            <>
+                              <span>•</span>
+                              <span>📍 {ad.city || ad.state}</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                      <div style={{ fontWeight: 800, fontSize: '0.83rem', color: isRfq ? '#1d4ed8' : '#047857', whiteSpace: 'nowrap' }}>
+                        {ad.price > 0 ? formatPrice(ad.price) : isRfq ? 'Open Bids' : 'Negotiable'}
+                      </div>
+                    </Link>
+                  )
+                })}
               </div>
             </div>
           )}

@@ -148,9 +148,9 @@ export default async function MessagesPage({
                     justifyContent: 'space-between'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <span style={{ fontSize: '1.15rem' }}>💬</span>
+                        <span style={{ fontSize: '1.15rem' }}>🤝</span>
                         <h2 style={{ fontSize: '1.02rem', fontWeight: 850, margin: 0, color: 'hsl(var(--text-primary))' }}>
-                            Chats
+                            Deal Negotiations
                         </h2>
                     </div>
                     <span className="badge badge-primary" style={{ fontSize: '0.72rem', fontWeight: 750 }}>
@@ -161,11 +161,11 @@ export default async function MessagesPage({
                 <div style={{ flex: 1, overflowY: 'auto' }}>
                     {conversations.length === 0 ? (
                         <div style={{ padding: '2.5rem 1.25rem', textAlign: 'center', color: 'hsl(var(--text-muted))' }}>
-                            <span style={{ fontSize: '2.25rem', display: 'block', marginBottom: '0.6rem' }}>💬</span>
-                            <h4 style={{ margin: '0 0 0.25rem 0', color: 'hsl(var(--text-primary))', fontWeight: 800 }}>No Chats Yet</h4>
-                            <p style={{ fontSize: '0.82rem', margin: 0 }}>Open any ad and tap &quot;Chat with Seller&quot; to start a conversation.</p>
-                            <Link href="/ads" className="btn btn-secondary btn-sm" style={{ marginTop: '0.9rem' }}>
-                                Browse Ads
+                            <span style={{ fontSize: '2.25rem', display: 'block', marginBottom: '0.6rem' }}>🤝</span>
+                            <h4 style={{ margin: '0 0 0.25rem 0', color: 'hsl(var(--text-primary))', fontWeight: 800 }}>No Deal Threads Yet</h4>
+                            <p style={{ fontSize: '0.82rem', margin: 0 }}>Open any seller product to send a counter-offer, or shortlist a seller bid on your Buyer RFQ.</p>
+                            <Link href="/businesses" className="btn btn-secondary btn-sm" style={{ marginTop: '0.9rem' }}>
+                                Explore Sellers &amp; Products
                             </Link>
                         </div>
                     ) : (

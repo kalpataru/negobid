@@ -466,7 +466,7 @@ export async function dispatchDueAdminPendingDigest(options?: {
                 extractFirstValidEmail(process.env.ADMIN_EMAIL) ||
                 extractFirstValidEmail(primaryAdminUser?.email) ||
                 extractFirstValidEmail(settingsMap.get('contact_email')) ||
-                'info@myadsindia.com'
+                'support@negobid.com'
 
             const digestItems: PendingDigestAdItem[] = adsToDispatch.map(ad => {
                 const imgs = parseImages(ad.images).filter(

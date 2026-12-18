@@ -153,13 +153,13 @@ export default function AboutPage() {
                         }}
                     >
                         <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#c2410c', letterSpacing: '0.04em' }}>
-                            🏢 FOR BUSINESS OWNERS &amp; SELLERS
+                            FOR SELLERS &amp; BUSINESS OWNERS
                         </span>
                         <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: 0 }}>
-                            List Business &amp; Product Details + Bid on Live RFQs
+                            List Your Business, Display Products/Services &amp; Grow Profit
                         </h2>
                         <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
-                            Manufacturers, wholesalers, distributors, exporters, and service agencies publish their company details, 15-digit GSTIN badge, MOQ, dispatch lead time, and product offerings—and submit competitive bids on active buyer requirements.
+                            List your business and display your products or services with GST verification, MOQ, and lead times—and bid for buyers&apos; posted requirements to win recurring orders and grow your revenue and profit.
                         </p>
                         <Link
                             href="/dashboard/user/post?type=SELLER_BUSINESS"
@@ -181,13 +181,13 @@ export default function AboutPage() {
                         }}
                     >
                         <span style={{ fontSize: '0.74rem', fontWeight: 900, color: 'hsl(var(--secondary))', letterSpacing: '0.04em' }}>
-                            🎯 FOR BUYERS &amp; PROCUREMENT TEAMS
+                            FOR BUYERS &amp; PROCUREMENT
                         </span>
                         <h2 style={{ fontSize: '1.35rem', fontWeight: 900, margin: 0 }}>
-                            Search Sellers/Products or Post Requirements for Bids
+                            Post Requirements for Bids or Negotiate for Lowest Price &amp; Quality
                         </h2>
                         <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
-                            Search verified sellers and products directly to request samples or send structured Counter-Offer Deal Cards—or post a Buyer Requirement (RFQ) with masked phone privacy and award the best bid to generate a printable Proforma PO.
+                            Post your requirements with masked phone privacy to get competitive bids, or directly negotiate counter-offers with trusted sellers—so you always buy products and services at the lowest price with better quality.
                         </p>
                         <Link
                             href="/dashboard/user/post?type=BUYER_REQUIREMENT"

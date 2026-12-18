@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
 
             <p className={styles.brandDesc}>
-              Two-way B2B supplier discovery and reverse-bidding marketplace. Verified businesses publish product catalogs and quote live RFQs; procurement buyers compare bids with masked phone privacy.
+              Sellers list their business, display products/services, and bid on buyer requirements to grow revenue and profit. Buyers get competitive bids or negotiate directly with trusted sellers for the lowest price and better quality.
             </p>
 
             <div className={styles.companyBox}>

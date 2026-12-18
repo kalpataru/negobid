@@ -107,10 +107,11 @@ export default async function BuyerRequirementsBoardPage({
                         LIVE PROCUREMENT BOARD · MASKED BUYER PRIVACY
                     </span>
                     <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', fontWeight: 900, margin: '0 0 0.45rem' }}>
-                        Live Buyer Requirements &amp; Procurement RFQs
+                        Buyers&apos; Posted Requirements Open for Bids
                     </h1>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.94rem', lineHeight: 1.55 }}>
-                        Submit structured quotes (Unit Price, MOQ, Delivery Days &amp; GST) directly to buyers. Buyer phone numbers remain protected until your bid is shortlisted.
+                        <strong>Sellers:</strong> Bid on buyers&apos; posted requirements to win orders and grow your revenue and profit.{' '}
+                        <strong>Buyers:</strong> Post your requirements to get competitive bids from trusted sellers for the lowest price and better quality.
                     </p>
                 </div>
 

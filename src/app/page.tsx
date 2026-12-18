@@ -111,7 +111,7 @@ export const metadata: Metadata = {
     absolute: 'NegoBid – Buyer Requirement Bidding (RFQ) & Verified Business Negotiation Marketplace',
   },
   description:
-    'NegoBid is India’s global-ready two-way deal marketplace. Buyers post requirements (RFQs) with masked phone privacy to receive competitive seller bids, and sellers list verified businesses for inquiries, sample requests & live counter-offers.',
+    'For Sellers: List your business, display products/services, bid on buyers’ posted requirements, and grow your revenue and profit. For Buyers: Post your requirements to get bids or directly negotiate with trusted sellers for the lowest price and better quality.',
   robots: {
     index: true,
     follow: true,
@@ -128,16 +128,16 @@ export const metadata: Metadata = {
     canonical: `${baseUrl}/`,
   },
   openGraph: {
-    title: 'NegoBid – Post Buyer Requirements & Negotiate with Verified Businesses',
+    title: 'NegoBid – List Products, Bid on Requirements & Buy at Lowest Price',
     description:
-      'Two-way B2B & commercial deal marketplace. Buyers run reverse-bidding RFQs without spam calls; sellers list verified storefronts for inquiries and counter-offers.',
+      'Sellers list their business, display products/services & bid on requirements to grow revenue and profit. Buyers post requirements for bids or negotiate directly with trusted sellers.',
     url: `${baseUrl}/`,
     siteName: 'NegoBid',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: `${baseUrl}/negobid-mark-v2.png`,
+        url: `${baseUrl}/negobid-mark-v3.png`,
         width: 512,
         height: 512,
         alt: 'NegoBid Official Marketplace Logo',
@@ -146,10 +146,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NegoBid - Requirement Bidding & Business Negotiation Platform',
+    title: 'NegoBid – List Products, Bid on Buyer Requirements & Negotiate Deals',
     description:
-      'Post buyer RFQs to invite competitive bids or list your verified business across India & globally.',
-    images: [`${baseUrl}/negobid-mark-v2.png`],
+      'Sellers display products & bid on requirements to grow profit. Buyers get bids or negotiate directly with trusted sellers for lowest price & better quality.',
+    images: [`${baseUrl}/negobid-mark-v3.png`],
   },
 }
 
@@ -427,11 +427,12 @@ export default async function Home() {
               <span>India&apos;s Verified B2B Supplier Catalog &amp; Buyer RFQ Marketplace</span>
             </div>
             <h1 className={`${styles.heroTitle} animate-slide-up`}>
-              Find Verified Suppliers.{' '}
-              <span className="text-gradient">Invite Bids &amp; Close Deals.</span>
+              Trusted Sellers &amp; Smart Buyers.{' '}
+              <span className="text-gradient">Bid, Negotiate &amp; Grow.</span>
             </h1>
-            <p className={`${styles.heroSub} animate-slide-up`}>
-              Manufacturers, wholesalers, and agencies publish GST-verified product catalogs and bid on live procurement requirements—while buyers compare structured quotes without spam calls.
+            <p className={`${styles.heroSub} animate-slide-up`} style={{ maxWidth: '820px' }}>
+              <strong>For Sellers:</strong> List your business, display products &amp; services, and bid on buyer requirements to grow revenue and profit.{' '}
+              <strong>For Buyers:</strong> Post requirements to get bids or negotiate directly with trusted sellers for the lowest price and better quality.
             </p>
 
             {/* Live Search Bar — Positioned high above the fold with clean pill geometry */}
@@ -472,110 +473,153 @@ export default async function Home() {
 
             <div className={styles.trustStrip}>
               <span className={styles.trustItem}>
-                <strong>Masked-Phone</strong> Buyer RFQs
+                <strong>Trusted Sellers</strong> Better Quality
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>GST-Verified</strong> Supplier Storefronts
+                <strong>Lowest Price</strong> via Bidding &amp; Negotiation
               </span>
               <span className={styles.trustDot} />
               <span className={styles.trustItem}>
-                <strong>0% Brokerage</strong> Direct Settlement
+                <strong>0% Commission</strong> Higher Seller Profit
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 1A. Compact Two-Way Action Strip ── */}
-      <section style={{ padding: '1.35rem 0 0.25rem' }}>
+      {/* ── 1A. Prominent Two-Way Value Cards: For Sellers & For Buyers ── */}
+      <section style={{ padding: '1.45rem 0 0.35rem' }}>
         <div className="container">
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '1rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))',
+              gap: '1.15rem',
             }}
           >
-            <Link
-              href="/dashboard/user/post?type=SELLER_BUSINESS"
+            {/* Card 1: For Sellers */}
+            <div
               className="card"
               style={{
-                padding: '1.1rem 1.35rem',
-                borderRadius: '16px',
-                borderLeft: '4px solid hsl(var(--primary))',
-                textDecoration: 'none',
+                padding: '1.35rem 1.5rem',
+                borderRadius: '18px',
+                borderTop: '4px solid hsl(var(--primary))',
+                background: 'linear-gradient(180deg, hsl(25 95% 53% / 0.045) 0%, hsl(var(--bg-card)) 45%)',
                 display: 'flex',
-                alignItems: 'center',
+                flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '1rem',
+                gap: '0.95rem',
               }}
             >
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: '#c2410c', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
-                  FOR MANUFACTURERS, WHOLESALERS &amp; AGENCIES
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.73rem',
+                    fontWeight: 900,
+                    color: '#c2410c',
+                    background: 'hsl(var(--primary) / 0.11)',
+                    padding: '0.24rem 0.72rem',
+                    borderRadius: '999px',
+                    letterSpacing: '0.04em',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  FOR SELLERS &amp; BUSINESS OWNERS
                 </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                  Publish Your Product Catalog &amp; Quote Live RFQs
-                </div>
-                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.18rem' }}>
-                  Display your GSTIN, MOQ, and dispatch lead times; receive direct inquiries and counter-offers.
-                </div>
+                <h2 style={{ fontSize: '1.16rem', fontWeight: 900, color: 'hsl(var(--text-primary))', margin: '0 0 0.4rem', lineHeight: 1.3 }}>
+                  List Your Business, Display Products/Services &amp; Grow Profit
+                </h2>
+                <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.58 }}>
+                  List your business and display products or services, bid for buyers&apos; posted requirements, and grow your revenue and profit with 0% middleman commission.
+                </p>
               </div>
-              <span
-                style={{
-                  flexShrink: 0,
-                  padding: '0.45rem 0.92rem',
-                  borderRadius: '999px',
-                  background: 'hsl(var(--primary) / 0.11)',
-                  color: '#c2410c',
-                  fontSize: '0.8rem',
-                  fontWeight: 800,
-                }}
-              >
-                List Free &rarr;
-              </span>
-            </Link>
 
-            <Link
-              href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                <Link
+                  href="/dashboard/user/post?type=SELLER_BUSINESS"
+                  className="btn btn-primary btn-sm"
+                  style={{ borderRadius: '999px', fontWeight: 800, padding: '0.52rem 1.05rem' }}
+                >
+                  + List Business &amp; Products &rarr;
+                </Link>
+                <Link
+                  href="/requirements"
+                  className="btn btn-secondary btn-sm"
+                  style={{ borderRadius: '999px', fontWeight: 750, padding: '0.52rem 0.95rem' }}
+                >
+                  Bid on Buyer Requirements
+                </Link>
+              </div>
+            </div>
+
+            {/* Card 2: For Buyers */}
+            <div
               className="card"
               style={{
-                padding: '1.1rem 1.35rem',
-                borderRadius: '16px',
-                borderLeft: '4px solid hsl(var(--secondary))',
-                textDecoration: 'none',
+                padding: '1.35rem 1.5rem',
+                borderRadius: '18px',
+                borderTop: '4px solid hsl(var(--secondary))',
+                background: 'linear-gradient(180deg, hsl(220 85% 50% / 0.045) 0%, hsl(var(--bg-card)) 45%)',
                 display: 'flex',
-                alignItems: 'center',
+                flexDirection: 'column',
                 justifyContent: 'space-between',
-                gap: '1rem',
+                gap: '0.95rem',
               }}
             >
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 850, color: 'hsl(var(--secondary))', letterSpacing: '0.05em', marginBottom: '0.2rem' }}>
-                  FOR PROCUREMENT &amp; BUSINESS BUYERS
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.73rem',
+                    fontWeight: 900,
+                    color: 'hsl(var(--secondary))',
+                    background: 'hsl(220 85% 50% / 0.1)',
+                    padding: '0.24rem 0.72rem',
+                    borderRadius: '999px',
+                    letterSpacing: '0.04em',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  FOR BUYERS &amp; PROCUREMENT
                 </div>
-                <div style={{ fontSize: '1.02rem', fontWeight: 850, color: 'hsl(var(--text-primary))' }}>
-                  Post a Sourcing Requirement &amp; Compare Bids
-                </div>
-                <div style={{ fontSize: '0.82rem', color: 'hsl(var(--text-secondary))', marginTop: '0.18rem' }}>
-                  Your phone number stays hidden until you shortlist a supplier quote that meets your budget.
-                </div>
+                <h2 style={{ fontSize: '1.16rem', fontWeight: 900, color: 'hsl(var(--text-primary))', margin: '0 0 0.4rem', lineHeight: 1.3 }}>
+                  Get Bids or Negotiate Directly for Lowest Price &amp; Better Quality
+                </h2>
+                <p style={{ fontSize: '0.9rem', color: 'hsl(var(--text-secondary))', margin: 0, lineHeight: 1.58 }}>
+                  Post your requirements to get competitive bids or directly negotiate with sellers — buy products and services from trusted sellers at the lowest price and better quality.
+                </p>
               </div>
-              <span
-                style={{
-                  flexShrink: 0,
-                  padding: '0.45rem 0.92rem',
-                  borderRadius: '999px',
-                  background: 'hsl(220 85% 50% / 0.1)',
-                  color: 'hsl(var(--secondary))',
-                  fontSize: '0.8rem',
-                  fontWeight: 800,
-                }}
-              >
-                Post RFQ &rarr;
-              </span>
-            </Link>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                <Link
+                  href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                  className="btn btn-secondary btn-sm"
+                  style={{
+                    borderRadius: '999px',
+                    fontWeight: 800,
+                    padding: '0.52rem 1.05rem',
+                    background: 'hsl(var(--secondary))',
+                    color: '#ffffff',
+                    borderColor: 'hsl(var(--secondary))',
+                  }}
+                >
+                  + Post Your Requirement &rarr;
+                </Link>
+                <Link
+                  href="/businesses"
+                  className="btn btn-secondary btn-sm"
+                  style={{ borderRadius: '999px', fontWeight: 750, padding: '0.52rem 0.95rem' }}
+                >
+                  Browse Trusted Sellers
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -731,14 +775,14 @@ export default async function Home() {
           <div className={styles.howShowcaseShell}>
             <div className={styles.howTopRow}>
               <div className={styles.howHeaderCopy}>
-                <span className={styles.sectionEyebrow}>TRANSPARENT B2B DEAL WORKFLOW</span>
-                <h2 className={styles.sectionTitle}>How NegoBid Replaces Noisy Lead Portals</h2>
+                <span className={styles.sectionEyebrow}>HOW NEGOBID HELPS SELLERS &amp; BUYERS WIN</span>
+                <h2 className={styles.sectionTitle}>Higher Revenue for Sellers. Lowest Price &amp; Better Quality for Buyers.</h2>
                 <p className={styles.sectionSub}>
-                  Instead of selling one buyer&apos;s phone number to ten cold-callers, NegoBid structures every inquiry, quote, and counter-offer around real commercial specs
+                  Whether you want to showcase your business &amp; bid on live buyer requirements, or source quality products at the lowest negotiated price
                 </p>
               </div>
               <div className={styles.howHeaderActions}>
-                <span className={styles.howGuaranteePill}>Masked Phone Privacy</span>
+                <span className={styles.howGuaranteePill}>0% Commission · Trusted Deals</span>
                 <Link href="/post-free-ad" className={styles.howPostBtn}>
                   <span>Get Started Free</span>
                   <span aria-hidden="true">&rarr;</span>
@@ -757,38 +801,18 @@ export default async function Home() {
                       <path d="M19 21V11l-6-4" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>SELLERS</span>
+                  <span className={styles.howStepPill}>FOR SELLERS</span>
                 </div>
-                <h3 className={styles.howTitle}>List Business &amp; Product Details</h3>
+                <h3 className={styles.howTitle}>List Business &amp; Display Products/Services</h3>
                 <p className={styles.howDesc}>
-                  Manufacturers, wholesalers &amp; agencies list their company profile, 15-digit GSTIN badge, MOQ, lead time, and product catalog for free.
+                  Create your verified business storefront with GSTIN, MOQ, and full product or service catalog so serious buyers discover you directly.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ GST Badge · Product Storefront</span>
+                  <span className={styles.howCheckBadge}>✓ Verified Business Storefront</span>
                 </div>
               </div>
 
               {/* Box 02 */}
-              <div className={styles.howCard} data-accent="blue">
-                <div className={styles.howCardTop}>
-                  <span className={`${styles.howIconOrb} ${styles.howOrbBlue}`}>
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8" />
-                      <path d="m21 21-4.3-4.3" />
-                    </svg>
-                  </span>
-                  <span className={styles.howStepPill}>BUYERS</span>
-                </div>
-                <h3 className={styles.howTitle}>Search Sellers or Post RFQs</h3>
-                <p className={styles.howDesc}>
-                  Buyers search verified sellers &amp; products directly—or post a Buyer Requirement (RFQ) with masked phone privacy so zero spam calls happen.
-                </p>
-                <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ Search Products or Invite Bids</span>
-                </div>
-              </div>
-
-              {/* Box 03 */}
               <div className={styles.howCard} data-accent="orange">
                 <div className={styles.howCardTop}>
                   <span className={`${styles.howIconOrb} ${styles.howOrbOrange}`}>
@@ -799,14 +823,34 @@ export default async function Home() {
                       <path d="m9 7 8 8" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>BIDDING</span>
+                  <span className={styles.howStepPill}>FOR SELLERS</span>
                 </div>
-                <h3 className={styles.howTitle}>Sellers Bid on Requirements</h3>
+                <h3 className={styles.howTitle}>Bid on Requirements &amp; Grow Profit</h3>
                 <p className={styles.howDesc}>
-                  Sellers submit structured bids (Unit Rate, Total Quote, MOQ, Delivery Days &amp; GST%) on live Buyer RFQs. Buyers compare quotes side-by-side.
+                  Bid directly on buyers&apos; posted requirements, close recurring bulk orders with 0% commission, and grow your revenue and profit.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ Side-by-Side Bid Matrix</span>
+                  <span className={styles.howCheckBadge}>✓ Grow Revenue &amp; Profit</span>
+                </div>
+              </div>
+
+              {/* Box 03 */}
+              <div className={styles.howCard} data-accent="blue">
+                <div className={styles.howCardTop}>
+                  <span className={`${styles.howIconOrb} ${styles.howOrbBlue}`}>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </span>
+                  <span className={styles.howStepPill}>FOR BUYERS</span>
+                </div>
+                <h3 className={styles.howTitle}>Post Requirements &amp; Get Competitive Bids</h3>
+                <p className={styles.howDesc}>
+                  Post your requirement once with masked phone privacy and compare structured quotes from multiple sellers competing for your order.
+                </p>
+                <div className={styles.howCardFooter}>
+                  <span className={styles.howCheckBadge}>✓ Multiple Bids · Zero Spam Calls</span>
                 </div>
               </div>
 
@@ -819,14 +863,14 @@ export default async function Home() {
                       <path d="m9 11 2 2 4-4" />
                     </svg>
                   </span>
-                  <span className={styles.howStepPill}>NEGOTIATE</span>
+                  <span className={styles.howStepPill}>FOR BUYERS</span>
                 </div>
-                <h3 className={styles.howTitle}>Negotiate &amp; Print Instant PO</h3>
+                <h3 className={styles.howTitle}>Negotiate for Lowest Price &amp; Better Quality</h3>
                 <p className={styles.howDesc}>
-                  Exchange structured Counter-Offer Deal Cards in live chat, request trial samples, award the winning bid, and print an instant Proforma PO.
+                  Directly negotiate counter-offers and request samples so you buy from trusted sellers at the lowest price with assured quality.
                 </p>
                 <div className={styles.howCardFooter}>
-                  <span className={styles.howCheckBadge}>✓ Live Counter-Offers · Instant PO</span>
+                  <span className={styles.howCheckBadge}>✓ Lowest Price &amp; Better Quality</span>
                 </div>
               </div>
             </div>
@@ -840,10 +884,10 @@ export default async function Home() {
           <div className={styles.ctaCard}>
             <div className={styles.ctaInner}>
               <div className={styles.ctaText}>
-                <span className={styles.ctaBadge}>Zero Brokerage · Direct B2B Settlement</span>
-                <h2 className={styles.ctaTitle}>Grow your supplier catalog or source your next bulk order</h2>
+                <span className={styles.ctaBadge}>Grow Seller Profit · Save on Every Purchase</span>
+                <h2 className={styles.ctaTitle}>Grow your business revenue or buy from trusted sellers at the lowest price</h2>
                 <p className={styles.ctaSub}>
-                  Launch a free GST-badged storefront with 25 complimentary RFQ Bid Credits, or post a buyer requirement in under two minutes.
+                  Sellers list their business, display products/services, and bid on buyer requirements. Buyers post requirements for bids or negotiate directly for better quality and savings.
                 </p>
               </div>
               <div className={styles.ctaActions}>

@@ -103,10 +103,10 @@ export default function PostFreeAdLandingPage() {
                     </div>
 
                     <h2 style={{ fontSize: '1.4rem', fontWeight: 900, margin: 0 }}>
-                        Post a Buyer Requirement (RFQ)
+                        Post Your Requirement &amp; Get Competitive Bids
                     </h2>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.92rem', lineHeight: 1.55 }}>
-                        Need bulk packaging, manufacturing, raw materials, wholesale stock, or an agency? Post your specs once and let verified sellers bid competitively.
+                        Post your requirements to get bids or directly negotiate with sellers — buy products and services from trusted sellers at the lowest price and better quality.
                     </p>
 
                     <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.86rem', lineHeight: 1.75, color: 'hsl(var(--text-primary))' }}>
@@ -166,10 +166,10 @@ export default function PostFreeAdLandingPage() {
                     </div>
 
                     <h2 style={{ fontSize: '1.4rem', fontWeight: 900, margin: 0 }}>
-                        List Your Business &amp; Product Catalog
+                        List Your Business &amp; Display Products/Services
                     </h2>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.92rem', lineHeight: 1.55 }}>
-                        Showcase your manufacturing unit, wholesale supply, export catalog, or B2B agency where serious buyers inquire, request samples, and negotiate directly.
+                        List your business and display products or services, bid for buyers&apos; posted requirements, and grow your revenue and profit at 0% commission.
                     </p>
 
                     <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.86rem', lineHeight: 1.75, color: 'hsl(var(--text-primary))' }}>

@@ -193,10 +193,10 @@ export default async function VerifiedBusinessesDirectoryPage({
                         🏢 Search Sellers &amp; Products · Live Negotiation &amp; Sample Requests
                     </span>
                     <h1 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.15rem)', fontWeight: 900, margin: '0 0 0.45rem' }}>
-                        Verified Sellers, Manufacturers &amp; Product Catalogs
+                        Trusted Sellers, Businesses &amp; Product Catalogs
                     </h1>
                     <p style={{ margin: 0, color: 'hsl(var(--text-secondary))', fontSize: '0.94rem', lineHeight: 1.55 }}>
-                        Search products or seller businesses directly—send structured counter-offers, ask questions, request samples, or invite any seller to bid on your Buyer Requirement (RFQ).
+                        Directly negotiate with trusted sellers to buy products and services at the lowest price and better quality—or list your own business, display products/services, and grow your revenue and profit.
                     </p>
                 </div>
 

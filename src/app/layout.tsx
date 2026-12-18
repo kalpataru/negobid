@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     default: "NegoBid – Buyer Requirement Bidding & Verified Business Negotiation Marketplace",
     template: "%s | NegoBid",
   },
-  description: "Post buyer requirements (RFQs) and receive structured bids from verified sellers with zero spam calls, or list your business for inquiries, sample requests, and live counter-offers across India & globally.",
+  description: "For Sellers: List your business, display products/services, bid on buyers' posted requirements, and grow your revenue and profit. For Buyers: Post your requirements to get bids or directly negotiate with trusted sellers for the lowest price and better quality.",
   applicationName: "NegoBid",
   manifest: '/manifest.json?v=6',
   icons: {
@@ -93,8 +93,8 @@ export const metadata: Metadata = {
   },
   keywords: CORE_SEO_KEYWORDS,
   openGraph: {
-    title: 'NegoBid – Post Buyer Requirements & Negotiate with Verified Businesses',
-    description: 'Two-way B2B & commercial deal marketplace. Buyers post RFQs and compare structured seller bids; sellers list verified storefronts for direct inquiries & counter-offers.',
+    title: 'NegoBid – List Products, Bid on Requirements & Buy at Lowest Price',
+    description: 'Sellers list their business, display products/services & bid on buyer requirements to grow revenue and profit. Buyers get bids or negotiate directly with trusted sellers.',
     url: `${baseUrl}/`,
     siteName: 'NegoBid',
     locale: 'en_IN',

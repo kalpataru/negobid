@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs'
 import prisma from '@/lib/prisma'
 import type { SellerStorefrontSummary } from '@/components/seller-storefront-card'
 
-const SEED_MARKER_KEY = 'demo_marketplace_seeded_v4'
+const SEED_MARKER_KEY = 'demo_marketplace_seeded_v5'
 
 let seedVerifiedInMemory = false
 let seedPromiseInFlight: Promise<void> | null = null
@@ -1166,6 +1166,77 @@ async function runSeedOnce(): Promise<void> {
             status: 'SUBMITTED',
           },
         })
+      }
+    }
+
+    // 3. Seed realistic 7-day PageView visitor sessions strictly on demo storefronts, products & RFQs
+    const existingDemoViews = await prisma.pageView.count({
+      where: { referrer: 'https://negobid.com/demo-seed-v5' },
+    })
+    if (existingDemoViews === 0) {
+      const sampleHubs = [
+        'Mumbai, MH',
+        'Pune, MH',
+        'Bengaluru, KA',
+        'New Delhi, DL',
+        'Ahmedabad, GJ',
+        'Hyderabad, TS',
+        'Chennai, TN',
+      ]
+      const demoPageViews: {
+        url: string
+        referrer: string
+        ip: string
+        location: string
+        device: string
+        timeSpent: number
+        userId: string | null
+        createdAt: Date
+      }[] = []
+
+      // Buyers & guests visiting demo Seller Storefronts & Products
+      SELLER_LISTINGS_SEED.slice(0, 10).forEach((prod, idx) => {
+        const buyerVisitor = buyerUsers[idx % buyerUsers.length]
+        demoPageViews.push({
+          url: `/ads/${prod.slug}`,
+          referrer: 'https://negobid.com/demo-seed-v5',
+          ip: `103.21.58.${20 + idx}`,
+          location: sampleHubs[idx % sampleHubs.length],
+          device: idx % 3 === 0 ? 'Mobile' : 'Desktop',
+          timeSpent: 42 + (idx % 5) * 19,
+          userId: buyerVisitor?.id || null,
+          createdAt: new Date(Date.now() - (idx % 7) * 20 * 3600 * 1000),
+        })
+        demoPageViews.push({
+          url: `/seller/${prod.sellerKey}`,
+          referrer: 'https://negobid.com/demo-seed-v5',
+          ip: `49.36.112.${40 + idx}`,
+          location: sampleHubs[(idx + 2) % sampleHubs.length],
+          device: idx % 2 === 0 ? 'Desktop' : 'Mobile',
+          timeSpent: 55 + (idx % 4) * 22,
+          userId: idx % 2 === 0 ? buyerUsers[(idx + 1) % buyerUsers.length]?.id || null : null,
+          createdAt: new Date(Date.now() - ((idx + 1) % 7) * 18 * 3600 * 1000),
+        })
+      })
+
+      // Verified Sellers visiting demo Buyer Requirements (RFQs)
+      RFQ_DEFINITIONS_SEED.forEach((rfq, idx) => {
+        const primaryBidderKey = rfq.bids[0]?.sellerKey
+        const sellerVisitor = primaryBidderKey ? sellerUsers[primaryBidderKey] : undefined
+        demoPageViews.push({
+          url: `/ads/${rfq.slug}`,
+          referrer: 'https://negobid.com/demo-seed-v5',
+          ip: `122.169.44.${60 + idx}`,
+          location: sampleHubs[(idx + 1) % sampleHubs.length],
+          device: idx % 4 === 0 ? 'Mobile' : 'Desktop',
+          timeSpent: 68 + (idx % 5) * 18,
+          userId: sellerVisitor?.id || null,
+          createdAt: new Date(Date.now() - (idx % 6) * 16 * 3600 * 1000),
+        })
+      })
+
+      if (demoPageViews.length > 0) {
+        await prisma.pageView.createMany({ data: demoPageViews })
       }
     }
 

@@ -30,7 +30,14 @@ export const dynamic = 'force-dynamic'
 export default async function MyAdsPage({
     searchParams,
 }: {
-    searchParams: Promise<{ error?: string; success?: string; status?: string; popup?: string; adTitle?: string }>
+    searchParams: Promise<{
+        error?: string
+        success?: string
+        status?: string
+        type?: string
+        popup?: string
+        adTitle?: string
+    }>
 }) {
     let session = null
     try {
@@ -46,6 +53,7 @@ export default async function MyAdsPage({
     const popupKind = resolvedParams?.popup
     const popupAdTitle = resolvedParams?.adTitle
     const statusFilter = (resolvedParams?.status || 'ALL').toUpperCase()
+    const typeFilter = (resolvedParams?.type || 'ALL').toUpperCase()
 
     let ads: any[] = []
     let effectiveRole = session.role || 'USER'
@@ -65,8 +73,14 @@ export default async function MyAdsPage({
                 take: 300,
                 select: {
                     id: true,
+                    listingType: true,
                     title: true,
                     price: true,
+                    budgetMin: true,
+                    budgetMax: true,
+                    currencyCode: true,
+                    bidCount: true,
+                    awardedBidId: true,
                     category: true,
                     status: true,
                     isFeatured: true,
@@ -128,7 +142,15 @@ export default async function MyAdsPage({
     const rejectionReasonsMap =
         rejectedIds.length > 0 ? await getAdRejectionReasonsMap(rejectedIds) : new Map()
 
-    const filteredAds = ads.filter(ad => {
+    const sellerProductsTotal = ads.filter(a => a.listingType !== 'BUYER_REQUIREMENT').length
+    const buyerRfqsTotal = ads.filter(a => a.listingType === 'BUYER_REQUIREMENT').length
+    const typeScopedAds = ads.filter(a => {
+        if (typeFilter === 'SELLER_BUSINESS') return a.listingType !== 'BUYER_REQUIREMENT'
+        if (typeFilter === 'BUYER_REQUIREMENT') return a.listingType === 'BUYER_REQUIREMENT'
+        return true
+    })
+
+    const filteredAds = typeScopedAds.filter(ad => {
         const expired = isAdExpired(ad)
         if (statusFilter === 'ACTIVE') return ad.status === 'ACTIVE' && !expired
         if (statusFilter === 'PENDING') return ad.status === 'PENDING'
@@ -355,6 +377,56 @@ export default async function MyAdsPage({
                 </div>
             ) : (
                 <>
+                    {/* Role Type Filter Tabs: All vs Seller Products vs Buyer RFQs */}
+                    <div
+                        style={{
+                            display: 'flex',
+                            gap: '0.45rem',
+                            flexWrap: 'wrap',
+                            marginBottom: '0.65rem',
+                        }}
+                    >
+                        {[
+                            { key: 'ALL', label: `All Posts (${ads.length})`, color: 'hsl(var(--text-primary))' },
+                            {
+                                key: 'SELLER_BUSINESS',
+                                label: `🏪 Seller Products & Services (${sellerProductsTotal})`,
+                                color: '#c2410c',
+                            },
+                            {
+                                key: 'BUYER_REQUIREMENT',
+                                label: `🎯 Buyer Requirements / RFQs (${buyerRfqsTotal})`,
+                                color: '#1358eb',
+                            },
+                        ].map(rt => {
+                            const active = typeFilter === rt.key
+                            const qp = new URLSearchParams()
+                            if (rt.key !== 'ALL') qp.set('type', rt.key)
+                            if (statusFilter !== 'ALL') qp.set('status', statusFilter)
+                            const href = `/dashboard/user/ads${qp.toString() ? `?${qp.toString()}` : ''}`
+                            return (
+                                <Link
+                                    key={rt.key}
+                                    href={href}
+                                    style={{
+                                        padding: '0.42rem 0.9rem',
+                                        borderRadius: '10px',
+                                        fontSize: '0.79rem',
+                                        fontWeight: 850,
+                                        textDecoration: 'none',
+                                        background: active ? 'hsl(var(--bg-surface))' : 'hsl(var(--bg-card))',
+                                        color: active ? rt.color : 'hsl(var(--text-secondary))',
+                                        border: active
+                                            ? `1.5px solid ${rt.color}`
+                                            : '1px solid hsl(var(--border))',
+                                    }}
+                                >
+                                    {rt.label}
+                                </Link>
+                            )
+                        })}
+                    </div>
+
                     {/* Quick Status Filter Tabs */}
                     <div
                         style={{
@@ -380,10 +452,14 @@ export default async function MyAdsPage({
                             { key: 'OTHER', label: `⏰ Sold / Expired (${soldOrExpiredCount})` },
                         ].map(tab => {
                             const active = statusFilter === tab.key
+                            const qp = new URLSearchParams()
+                            if (typeFilter !== 'ALL') qp.set('type', typeFilter)
+                            if (tab.key !== 'ALL') qp.set('status', tab.key)
+                            const tabHref = `/dashboard/user/ads${qp.toString() ? `?${qp.toString()}` : ''}`
                             return (
                                 <Link
                                     key={tab.key}
-                                    href={tab.key === 'ALL' ? '/dashboard/user/ads' : `/dashboard/user/ads?status=${tab.key}`}
+                                    href={tabHref}
                                     style={{
                                         padding: '0.4rem 0.85rem',
                                         borderRadius: '9999px',
@@ -442,6 +518,26 @@ export default async function MyAdsPage({
 
                                         <div style={{ minWidth: 0, flex: 1 }}>
                                             <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center', marginBottom: '0.3rem', flexWrap: 'wrap' }}>
+                                                <span
+                                                    style={{
+                                                        fontSize: '0.63rem',
+                                                        fontWeight: 850,
+                                                        padding: '0.12rem 0.48rem',
+                                                        borderRadius: '999px',
+                                                        background:
+                                                            ad.listingType === 'BUYER_REQUIREMENT'
+                                                                ? 'hsl(220 85% 50% / 0.12)'
+                                                                : 'hsl(25 95% 53% / 0.12)',
+                                                        color:
+                                                            ad.listingType === 'BUYER_REQUIREMENT'
+                                                                ? 'hsl(var(--secondary))'
+                                                                : '#c2410c',
+                                                    }}
+                                                >
+                                                    {ad.listingType === 'BUYER_REQUIREMENT'
+                                                        ? `🎯 Buyer RFQ · ${ad.bidCount || 0} Bids`
+                                                        : '🏪 Seller Product'}
+                                                </span>
                                                 <span className="badge badge-primary" style={{ fontSize: '0.64rem', padding: '0.12rem 0.45rem' }}>
                                                     {ad.category}
                                                 </span>

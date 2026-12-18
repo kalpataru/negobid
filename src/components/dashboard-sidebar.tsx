@@ -13,6 +13,7 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
     const pathname = usePathname()
     const searchParams = useSearchParams()
     const currentTab = searchParams?.get('tab')
+    const currentMode = searchParams?.get('mode')
 
     const isAdmin = role === 'ADMIN'
     const isMod = role === 'MODERATOR'
@@ -58,6 +59,13 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
     }
 
     const isActive = (href: string) => {
+        if (href.includes('?mode=')) {
+            const [basePath, query] = href.split('?')
+            const modeVal = new URLSearchParams(query).get('mode')
+            if (pathname !== basePath) return false
+            if (modeVal === 'seller' && !currentMode) return true
+            return currentMode === modeVal
+        }
         if (href.includes('?tab=')) {
             const [basePath, query] = href.split('?')
             const tabVal = new URLSearchParams(query).get('tab')
@@ -72,9 +80,10 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
         return pathname === href
     }
 
-    // Mobile horizontal ribbon includes Post Free Ad; Desktop uses the single prominent top CTA button
+    // Mobile horizontal ribbon includes direct Seller Hub & Buyer Hub switches
     const mobileNavItems = [
-        { href: '/dashboard/user', label: 'Overview', icon: '📊' },
+        { href: '/dashboard/user?mode=seller', label: 'Seller Hub', icon: '🏪' },
+        { href: '/dashboard/user?mode=buyer', label: 'Buyer Hub', icon: '🎯' },
         { href: '/dashboard/user/bids', label: 'Bids & RFQs', icon: '🔨' },
         { href: '/dashboard/user/ads', label: 'My Listings', icon: '📝' },
         { href: '/dashboard/user/post', label: 'Post RFQ / Biz', icon: '➕' },
@@ -85,12 +94,13 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
     ]
 
     const desktopSellerNavItems = [
-        { href: '/dashboard/user', label: 'Overview', icon: '📊' },
+        { href: '/dashboard/user?mode=seller', label: 'Seller Hub & Analytics', icon: '🏪' },
+        { href: '/dashboard/user?mode=buyer', label: 'Buyer Hub & Analytics', icon: '🎯' },
         { href: '/dashboard/user/bids', label: 'Bids & RFQ Center', icon: '🔨' },
-        { href: '/dashboard/user/ads', label: 'My RFQs & Businesses', icon: '📝' },
+        { href: '/dashboard/user/ads', label: 'My Products & RFQs', icon: '📝' },
         { href: '/dashboard/messages', label: 'Deal Negotiations', icon: '💬' },
-        { href: '/dashboard/user/favorites', label: 'Saved Deals', icon: '❤️' },
-        { href: '/dashboard/user/profile', label: 'Profile & GST Settings', icon: '⚙️' },
+        { href: '/dashboard/user/favorites', label: 'Saved Suppliers & Deals', icon: '❤️' },
+        { href: '/dashboard/user/profile', label: 'Business & GST Profile', icon: '⚙️' },
         { href: '/dashboard/user/trash', label: 'Trash Can', icon: '🗑️' },
     ]
 
@@ -166,7 +176,7 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
                                 flexShrink: 0,
                             }}
                         >
-                            {isAdmin ? '👑 Admin' : isMod ? '🛡️ Mod' : isPremium ? '💎 Pro' : 'Seller'}
+                            {isAdmin ? '👑 Admin' : isMod ? '🛡️ Mod' : isPremium ? '💎 Pro' : 'Sell & Buy'}
                         </span>
                     </div>
 
@@ -180,7 +190,7 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
                                     onClick={() => setActiveSection('account')}
                                     className={`mobile-dash-mode-btn ${activeSection === 'account' ? 'active' : ''}`}
                                 >
-                                    👤 Seller
+                                    👤 My Hubs
                                 </button>
                                 <button
                                     type="button"
@@ -347,30 +357,47 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
                                     : isMod
                                       ? '🛡️ Moderator'
                                       : isPremium
-                                        ? '💎 Pro Seller'
-                                        : 'Verified Seller'}
+                                        ? '💎 Pro Business'
+                                        : 'Seller & Buyer Account'}
                             </span>
                         </div>
                     </div>
 
-                    {/* Single Primary Post Ad CTA (No duplicate link below) */}
-                    <Link
-                        href="/dashboard/user/post"
-                        className="btn btn-primary btn-sm"
-                        style={{
-                            width: '100%',
-                            justifyContent: 'center',
-                            padding: '0.62rem 0.9rem',
-                            borderRadius: '12px',
-                            fontWeight: 850,
-                            fontSize: '0.84rem',
-                            boxShadow: isOnPostPage
-                                ? '0 0 0 3px hsl(var(--primary) / 0.22), 0 6px 16px hsl(var(--primary) / 0.28)'
-                                : '0 6px 16px hsl(var(--primary) / 0.25)',
-                        }}
-                    >
-                        {isOnPostPage ? '✦ Posting New Ad' : '+ Post Free Ad'}
-                    </Link>
+                    {/* Dual Quick-Post Actions: Sell Product vs Post Buyer RFQ */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.4rem' }}>
+                        <Link
+                            href="/dashboard/user/post?type=SELLER_BUSINESS"
+                            className="btn btn-primary btn-sm"
+                            style={{
+                                justifyContent: 'center',
+                                padding: '0.52rem 0.45rem',
+                                borderRadius: '10px',
+                                fontWeight: 850,
+                                fontSize: '0.75rem',
+                                boxShadow: isOnPostPage
+                                    ? '0 0 0 2px hsl(var(--primary) / 0.22)'
+                                    : '0 4px 12px hsl(var(--primary) / 0.22)',
+                            }}
+                        >
+                            + Sell Product
+                        </Link>
+                        <Link
+                            href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                            className="btn btn-secondary btn-sm"
+                            style={{
+                                justifyContent: 'center',
+                                padding: '0.52rem 0.45rem',
+                                borderRadius: '10px',
+                                fontWeight: 850,
+                                fontSize: '0.75rem',
+                                background: 'hsl(220 85% 50% / 0.08)',
+                                borderColor: 'hsl(220 85% 50% / 0.3)',
+                                color: 'hsl(var(--secondary))',
+                            }}
+                        >
+                            + Buyer RFQ
+                        </Link>
+                    </div>
 
                     {/* Desktop Mode Switcher for Staff/Admin */}
                     {isStaff && (
@@ -443,7 +470,7 @@ function DashboardSidebarContent({ role, userName }: SidebarProps) {
                                     margin: '0 0 0.3rem 0.4rem',
                                 }}
                             >
-                                Seller Workspace
+                                Workspace (Sell &amp; Buy)
                             </h3>
                             <nav className="sidebar-nav" style={{ marginTop: 0 }}>
                                 {desktopSellerNavItems.map(item => {

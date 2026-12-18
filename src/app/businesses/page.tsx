@@ -2,12 +2,17 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import AdCard from '@/components/ad-card'
+import SellerStorefrontCard, { type SellerStorefrontSummary } from '@/components/seller-storefront-card'
 import { CATEGORIES_DATA, B2B_PRIORITY_SET } from '@/lib/categories-data'
 import { indianStates } from '@/lib/india-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
-import { BUSINESS_TYPES, getBusinessTypeLabel, maskGstinForPublic } from '@/lib/negobid-meta'
+import { BUSINESS_TYPES } from '@/lib/negobid-meta'
 import { BASE_URL, getCanonicalSellerHandle } from '@/lib/seo'
-import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
+import {
+    ensureMarketplaceDemoSeed,
+    STATIC_FALLBACK_PRODUCTS,
+    STATIC_FALLBACK_SELLERS,
+} from '@/lib/demo-marketplace-seed'
 
 export const metadata: Metadata = {
     title: 'Search Verified Sellers, Businesses & Product Catalogs',
@@ -95,28 +100,17 @@ export default async function VerifiedBusinessesDirectoryPage({
         totalCount = count
     } catch (err) {
         console.error('Error loading /businesses:', err)
+        if (!q && !category && !state && !btype && !gstOnly) {
+            businesses = STATIC_FALLBACK_PRODUCTS
+            totalCount = STATIC_FALLBACK_PRODUCTS.length
+        }
     }
 
-    // Group unique seller companies from matched listings for the "Seller Companies" directory view
-    const sellerCompaniesMap = new Map<
-        string,
-        {
-            sellerId: string
-            handle: string
-            companyName: string
-            contactName: string
-            businessType: string | null
-            gstin: string | null
-            gstVerified: boolean
-            cityState: string
-            categories: Set<string>
-            productCount: number
-            sampleTitles: string[]
-        }
-    >()
+    // Group unique seller companies from matched listings for the "Seller Storefronts" directory view
+    const sellerCompaniesMap = new Map<string, SellerStorefrontSummary>()
 
     for (const ad of businesses) {
-        const sid = ad.userId
+        const sid = ad.userId || ad.user?.id || ad.id
         const existing = sellerCompaniesMap.get(sid)
         const cName = ad.companyName || ad.user?.companyName || ad.user?.name || 'Verified Business'
         const loc = [ad.city, ad.state].filter(Boolean).join(', ') || 'India'
@@ -125,24 +119,28 @@ export default async function VerifiedBusinessesDirectoryPage({
                 sellerId: sid,
                 handle: ad.user ? getCanonicalSellerHandle(ad.user) : sid,
                 companyName: cName,
-                contactName: ad.user?.name || cName,
                 businessType: ad.businessType || ad.user?.businessType || null,
                 gstin: ad.gstin || ad.user?.gstin || null,
                 gstVerified: Boolean(ad.user?.gstVerified),
                 cityState: loc,
-                categories: new Set([ad.category]),
+                primaryCategory: ad.category,
+                serviceCoverage: ad.serviceCoverage || null,
                 productCount: 1,
                 sampleTitles: [ad.title],
             })
         } else {
             existing.productCount += 1
-            existing.categories.add(ad.category)
             if (existing.sampleTitles.length < 3) {
                 existing.sampleTitles.push(ad.title)
             }
         }
     }
-    const groupedSellers = Array.from(sellerCompaniesMap.values())
+    const groupedSellers: SellerStorefrontSummary[] =
+        sellerCompaniesMap.size > 0
+            ? Array.from(sellerCompaniesMap.values())
+            : !q && !category && !state && !btype && !gstOnly
+              ? STATIC_FALLBACK_SELLERS
+              : []
 
     const buildViewHref = (nextView: 'products' | 'sellers') => {
         const p = new URLSearchParams()
@@ -412,100 +410,13 @@ export default async function VerifiedBusinessesDirectoryPage({
                     </div>
                 </div>
             ) : viewMode === 'sellers' ? (
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                        gap: '1.15rem',
-                    }}
-                >
-                    {groupedSellers.map(s => {
-                        const maskedGst = maskGstinForPublic(s.gstin)
-                        return (
-                            <div
-                                key={s.sellerId}
-                                className="card"
-                                style={{
-                                    padding: '1.25rem',
-                                    borderRadius: '18px',
-                                    borderTop: '3px solid hsl(var(--primary))',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.75rem',
-                                }}
-                            >
-                                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
-                                    <div>
-                                        <span
-                                            style={{
-                                                display: 'inline-block',
-                                                fontSize: '0.68rem',
-                                                fontWeight: 850,
-                                                padding: '0.18rem 0.55rem',
-                                                borderRadius: '999px',
-                                                background: 'hsl(var(--primary) / 0.12)',
-                                                color: '#c2410c',
-                                                marginBottom: '0.35rem',
-                                            }}
-                                        >
-                                            {getBusinessTypeLabel(s.businessType)}
-                                        </span>
-                                        <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 900 }}>
-                                            {s.companyName}
-                                        </h3>
-                                        <div style={{ fontSize: '0.77rem', color: 'var(--muted)', marginTop: '0.15rem' }}>
-                                            📍 {s.cityState} · {s.productCount} {s.productCount === 1 ? 'Product' : 'Products'}
-                                        </div>
-                                    </div>
-                                    {(maskedGst || s.gstVerified) && (
-                                        <span
-                                            style={{
-                                                fontSize: '0.68rem',
-                                                fontWeight: 850,
-                                                padding: '0.2rem 0.55rem',
-                                                borderRadius: '8px',
-                                                background: 'rgba(16, 185, 129, 0.12)',
-                                                color: '#047857',
-                                                whiteSpace: 'nowrap',
-                                            }}
-                                        >
-                                            ✓ GST
-                                        </span>
-                                    )}
-                                </div>
-
-                                <div style={{ fontSize: '0.8rem', color: 'hsl(var(--text-secondary))', lineHeight: 1.45 }}>
-                                    <strong>Products:</strong> {s.sampleTitles.join(' • ')}
-                                </div>
-
-                                <div style={{ display: 'flex', gap: '0.5rem', marginTop: 'auto', paddingTop: '0.35rem' }}>
-                                    <Link
-                                        href={`/seller/${s.handle}`}
-                                        className="btn btn-primary btn-sm"
-                                        style={{ flex: 1, justifyContent: 'center', fontWeight: 850, borderRadius: '10px' }}
-                                    >
-                                        🏢 View Storefront &amp; Products
-                                    </Link>
-                                    <Link
-                                        href={`/dashboard/messages?create=${s.sellerId}`}
-                                        className="btn btn-secondary btn-sm"
-                                        style={{ fontWeight: 800, borderRadius: '10px' }}
-                                    >
-                                        🤝 Negotiate
-                                    </Link>
-                                </div>
-                            </div>
-                        )
-                    })}
+                <div className="four-col-laptop-grid">
+                    {groupedSellers.map(s => (
+                        <SellerStorefrontCard key={s.sellerId} seller={s} />
+                    ))}
                 </div>
             ) : (
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
-                        gap: '1.15rem',
-                    }}
-                >
+                <div className="four-col-laptop-grid">
                     {businesses.map((ad, idx) => (
                         <AdCard key={ad.id} ad={ad} index={idx} />
                     ))}

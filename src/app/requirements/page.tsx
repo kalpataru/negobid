@@ -6,7 +6,7 @@ import { CATEGORIES_DATA, B2B_PRIORITY_SET } from '@/lib/categories-data'
 import { indianStates } from '@/lib/india-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
 import { BASE_URL } from '@/lib/seo'
-import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
+import { ensureMarketplaceDemoSeed, STATIC_FALLBACK_RFQS } from '@/lib/demo-marketplace-seed'
 
 export const metadata: Metadata = {
     title: 'Live Buyer Requirements (RFQs) Open for Bidding',
@@ -67,6 +67,10 @@ export default async function BuyerRequirementsBoardPage({
         totalCount = count
     } catch (err) {
         console.error('Error loading /requirements:', err)
+        if (!q && !category && !state && !gstOnly) {
+            rfqs = STATIC_FALLBACK_RFQS
+            totalCount = STATIC_FALLBACK_RFQS.length
+        }
     }
 
     return (
@@ -243,13 +247,7 @@ export default async function BuyerRequirementsBoardPage({
                     </Link>
                 </div>
             ) : (
-                <div
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',
-                        gap: '1.15rem',
-                    }}
-                >
+                <div className="four-col-laptop-grid">
                     {rfqs.map((ad, idx) => (
                         <AdCard key={ad.id} ad={ad} index={idx} />
                     ))}

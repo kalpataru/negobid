@@ -11,5 +11,5 @@
   <polygon points="230,124 350,124 368,228 212,228" fill="#93C5FD" stroke="#1E3A8A" stroke-width="5"/><path d="M222 158H358M217 193H363M268 124L259 228M312 124L321 228" stroke="#1E3A8A" stroke-width="3.5"/><circle cx="348" cy="94" r="16" fill="#F59E0B"/>
   <rect x="108" y="278" width="364" height="62" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
   <text x="290" y="305" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#78350F">Commercial Solar &amp; Inverter</text>
-  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">Mono PERC · 10kW-100kW Rooftop</text>
+  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">550Wp Bifacial · 10kW-100kW Rooftop</text>
 </svg>

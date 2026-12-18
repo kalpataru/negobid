@@ -11,5 +11,5 @@
   <circle cx="290" cy="170" r="60" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="5"/><circle cx="290" cy="170" r="29" fill="#EFF6FF" stroke="#1E40AF" stroke-width="5"/><path d="M290 94V112M290 228V246M214 170H232M348 170H366M237 117L250 130M330 210L343 223M343 117L330 130M250 210L237 223" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
   <rect x="108" y="278" width="364" height="62" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
   <text x="290" y="305" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#1E3A8A">CNC Turned SS304 &amp; Brass</text>
-  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">5-Axis Milling · OEM Components</text>
+  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">5-Axis Milling · ±0.01mm OEM Parts</text>
 </svg>

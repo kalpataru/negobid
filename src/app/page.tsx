@@ -3,7 +3,7 @@ import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import { getOrSetCache, getCache, setCache } from '@/lib/redis'
 import styles from './home.module.css'
-import { BASE_URL, getItemListSchema, getFaqSchema, CORE_SEO_KEYWORDS } from '@/lib/seo'
+import { BASE_URL, getCanonicalSellerHandle, getItemListSchema, getFaqSchema, CORE_SEO_KEYWORDS } from '@/lib/seo'
 import AdPlacement from '@/components/ad-placement'
 import { indianStates } from '@/lib/india-data'
 import CategoryGrid from '@/components/category-grid'
@@ -12,6 +12,7 @@ import LiveSearchBar from '@/components/live-search-bar'
 import RecentlyViewedSection from '@/components/recently-viewed-section'
 import AdCard from '@/components/ad-card'
 import HomeFeaturedListings from '@/components/home-featured-listings'
+import SellerStorefrontCard, { type SellerStorefrontSummary } from '@/components/seller-storefront-card'
 import {
   CATEGORIES_DATA,
   B2B_PRIORITY_CATEGORIES,
@@ -21,7 +22,12 @@ import {
 } from '@/lib/categories-data'
 import { attachSellerIdentitiesToAds } from '@/lib/seller-identity'
 import { BUYER_GUIDES } from '@/lib/buyer-guides-data'
-import { ensureMarketplaceDemoSeed, STATIC_FALLBACK_ADS } from '@/lib/demo-marketplace-seed'
+import {
+  ensureMarketplaceDemoSeed,
+  STATIC_FALLBACK_PRODUCTS,
+  STATIC_FALLBACK_RFQS,
+  STATIC_FALLBACK_SELLERS,
+} from '@/lib/demo-marketplace-seed'
 
 const CATEGORIES = CATEGORIES_DATA
 
@@ -157,18 +163,68 @@ export const metadata: Metadata = {
 export const revalidate = 60
 
 interface HomeFeedCachePayload {
-  featuredAds: any[]
+  sellerProducts: any[]
+  buyerRfqs: any[]
+  sellerStorefronts: SellerStorefrontSummary[]
   totalAds: number
   categoryCounts: { category: string; count: number }[]
   stateCounts: { state: string; count: number }[]
   cityCounts: { city: string; count: number }[]
 }
 
-// Persistent in-memory fallback snapshot so midnight Neon DB cold starts NEVER serve a "0 ads" empty page to Googlebot
+const HOME_AD_SELECT = {
+  id: true,
+  listingType: true,
+  title: true,
+  price: true,
+  currencyCode: true,
+  countryCode: true,
+  quantity: true,
+  unit: true,
+  budgetMin: true,
+  budgetMax: true,
+  deliveryTimeline: true,
+  rfqPrivacyMode: true,
+  awardedBidId: true,
+  bidCount: true,
+  companyName: true,
+  businessType: true,
+  gstin: true,
+  moq: true,
+  moqUnit: true,
+  serviceCoverage: true,
+  category: true,
+  images: true,
+  createdAt: true,
+  city: true,
+  state: true,
+  location: true,
+  slug: true,
+  isFeatured: true,
+  views: true,
+  description: true,
+  userId: true,
+  user: {
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      role: true,
+      companyName: true,
+      businessType: true,
+      gstin: true,
+      gstVerified: true,
+    },
+  },
+} as const
+
+// Persistent in-memory fallback snapshot so midnight DB cold starts NEVER serve an empty page to Googlebot
 let lastGoodHomeFeed: HomeFeedCachePayload | null = null
 
 export default async function Home() {
-  let featuredAds: any[] = []
+  let sellerProducts: any[] = []
+  let buyerRfqs: any[] = []
+  let sellerStorefronts: SellerStorefrontSummary[] = []
   let totalAds = 0
   let categoryCounts: { category: string; count: number }[] = []
   let stateCounts: { state: string; count: number }[] = []
@@ -177,51 +233,31 @@ export default async function Home() {
   try {
     await ensureMarketplaceDemoSeed()
     const cachedData = await getOrSetCache<HomeFeedCachePayload>(
-      'home:feed-v15',
+      'home:feed-v17',
       60,
       async () => {
         let lastErr: unknown = null
         for (let attempt = 0; attempt < 2; attempt++) {
           try {
-            const [adsData, countData, catCountsData, stateCountsData, cityCountsData] = await Promise.all([
+            const [
+              productRows,
+              rfqRows,
+              countData,
+              catCountsData,
+              stateCountsData,
+              cityCountsData,
+            ] = await Promise.all([
               prisma.ad.findMany({
-                where: { status: 'ACTIVE', deletedAt: null },
-                take: 25,
+                where: { status: 'ACTIVE', deletedAt: null, listingType: 'SELLER_BUSINESS' },
+                take: 32,
                 orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
-                select: {
-                  id: true,
-                  listingType: true,
-                  title: true,
-                  price: true,
-                  currencyCode: true,
-                  countryCode: true,
-                  quantity: true,
-                  unit: true,
-                  budgetMin: true,
-                  budgetMax: true,
-                  deliveryTimeline: true,
-                  rfqPrivacyMode: true,
-                  awardedBidId: true,
-                  bidCount: true,
-                  companyName: true,
-                  businessType: true,
-                  gstin: true,
-                  moq: true,
-                  moqUnit: true,
-                  serviceCoverage: true,
-                  category: true,
-                  images: true,
-                  createdAt: true,
-                  city: true,
-                  state: true,
-                  location: true,
-                  slug: true,
-                  isFeatured: true,
-                  views: true,
-                  description: true,
-                  userId: true,
-                  user: { select: { id: true, name: true, role: true, companyName: true, gstVerified: true } },
-                },
+                select: HOME_AD_SELECT,
+              }),
+              prisma.ad.findMany({
+                where: { status: 'ACTIVE', deletedAt: null, listingType: 'BUYER_REQUIREMENT' },
+                take: 12,
+                orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
+                select: HOME_AD_SELECT,
               }),
               prisma.ad.count({ where: { status: 'ACTIVE', deletedAt: null } }),
               prisma.ad.groupBy({
@@ -240,16 +276,104 @@ export default async function Home() {
                 where: { status: 'ACTIVE', deletedAt: null, city: { not: null } },
               }),
             ])
-            const enrichedAds = (await attachSellerIdentitiesToAds(adsData || [])).map(ad => ({
+
+            const trimAdPreview = (ad: any) => ({
               ...ad,
-              // Truncate long descriptions for homepage AdCard 2-line preview to keep SSR HTML lean & fast for Googlebot
               description:
                 typeof ad.description === 'string' && ad.description.length > 260
                   ? ad.description.slice(0, 260)
                   : ad.description,
-            }))
+            })
+
+            const [enrichedProductsRaw, enrichedRfqsRaw] = await Promise.all([
+              attachSellerIdentitiesToAds(productRows || []),
+              attachSellerIdentitiesToAds(rfqRows || []),
+            ])
+
+            const enrichedProducts = enrichedProductsRaw.map(trimAdPreview)
+            const enrichedRfqs = enrichedRfqsRaw.map(trimAdPreview)
+
+            // Build up to 12 unique Verified Seller Storefronts (4 x 3 = 3 full lines on laptop)
+            const storefrontMap = new Map<string, SellerStorefrontSummary>()
+            for (const ad of enrichedProducts) {
+              const sid = ad.userId || ad.user?.id || ad.id
+              const existing = storefrontMap.get(sid)
+              const cName =
+                ad.companyName || ad.user?.companyName || ad.user?.name || 'Verified Business'
+              const loc = [ad.city, ad.state].filter(Boolean).join(', ') || 'India'
+              if (!existing) {
+                storefrontMap.set(sid, {
+                  sellerId: sid,
+                  handle: ad.user ? getCanonicalSellerHandle(ad.user) : sid,
+                  companyName: cName,
+                  businessType: ad.businessType || ad.user?.businessType || null,
+                  gstin: ad.gstin || ad.user?.gstin || null,
+                  gstVerified: Boolean(ad.user?.gstVerified),
+                  cityState: loc,
+                  primaryCategory: ad.category,
+                  serviceCoverage: ad.serviceCoverage || null,
+                  productCount: 1,
+                  sampleTitles: [ad.title],
+                })
+              } else {
+                existing.productCount += 1
+                if (existing.sampleTitles.length < 3) {
+                  existing.sampleTitles.push(ad.title)
+                }
+              }
+            }
+
+            if (storefrontMap.size < 12) {
+              const extraSellers = await prisma.user.findMany({
+                where: {
+                  companyName: { not: null },
+                  ads: { some: { status: 'ACTIVE', deletedAt: null, listingType: 'SELLER_BUSINESS' } },
+                },
+                take: 16,
+                select: {
+                  id: true,
+                  name: true,
+                  username: true,
+                  companyName: true,
+                  businessType: true,
+                  gstin: true,
+                  gstVerified: true,
+                  ads: {
+                    where: { status: 'ACTIVE', deletedAt: null, listingType: 'SELLER_BUSINESS' },
+                    take: 3,
+                    select: { title: true, category: true, city: true, state: true, serviceCoverage: true },
+                  },
+                  _count: {
+                    select: {
+                      ads: { where: { status: 'ACTIVE', deletedAt: null, listingType: 'SELLER_BUSINESS' } },
+                    },
+                  },
+                },
+              })
+              for (const u of extraSellers) {
+                if (storefrontMap.size >= 12) break
+                if (storefrontMap.has(u.id)) continue
+                const firstAd = u.ads[0]
+                storefrontMap.set(u.id, {
+                  sellerId: u.id,
+                  handle: getCanonicalSellerHandle(u),
+                  companyName: u.companyName || u.name || 'Verified Business',
+                  businessType: u.businessType || null,
+                  gstin: u.gstin || null,
+                  gstVerified: Boolean(u.gstVerified),
+                  cityState: [firstAd?.city, firstAd?.state].filter(Boolean).join(', ') || 'India',
+                  primaryCategory: firstAd?.category,
+                  serviceCoverage: firstAd?.serviceCoverage || null,
+                  productCount: u._count.ads || u.ads.length || 1,
+                  sampleTitles: u.ads.length > 0 ? u.ads.map(a => a.title) : ['Verified B2B Supplier'],
+                })
+              }
+            }
+
             const payload: HomeFeedCachePayload = {
-              featuredAds: enrichedAds,
+              sellerProducts: enrichedProducts.slice(0, 16),
+              buyerRfqs: enrichedRfqs.slice(0, 12),
+              sellerStorefronts: Array.from(storefrontMap.values()).slice(0, 12),
               totalAds: countData || 0,
               categoryCounts: (catCountsData || []).map(c => ({
                 category: c.category,
@@ -264,9 +388,9 @@ export default async function Home() {
                 count: c._count._all,
               })),
             }
-            if (payload.featuredAds.length > 0) {
+            if (payload.sellerProducts.length > 0 || payload.buyerRfqs.length > 0) {
               lastGoodHomeFeed = payload
-              setCache('backup:home-feed-last-good', payload, 7 * 24 * 3600).catch(() => {})
+              setCache('backup:home-feed-v17-last-good', payload, 7 * 24 * 3600).catch(() => {})
             }
             return payload
           } catch (err) {
@@ -279,7 +403,9 @@ export default async function Home() {
         throw lastErr
       }
     )
-    featuredAds = cachedData?.featuredAds || []
+    sellerProducts = cachedData?.sellerProducts || []
+    buyerRfqs = cachedData?.buyerRfqs || []
+    sellerStorefronts = cachedData?.sellerStorefronts || []
     totalAds = cachedData?.totalAds || 0
     categoryCounts = cachedData?.categoryCounts || []
     stateCounts = cachedData?.stateCounts || []
@@ -287,9 +413,12 @@ export default async function Home() {
   } catch (dbError) {
     console.error('Home page DB fetch error (serving last good snapshot):', dbError)
     const fallbackSnapshot =
-      lastGoodHomeFeed || (await getCache<HomeFeedCachePayload>('backup:home-feed-last-good').catch(() => null))
+      lastGoodHomeFeed ||
+      (await getCache<HomeFeedCachePayload>('backup:home-feed-v17-last-good').catch(() => null))
     if (fallbackSnapshot) {
-      featuredAds = fallbackSnapshot.featuredAds || []
+      sellerProducts = fallbackSnapshot.sellerProducts || []
+      buyerRfqs = fallbackSnapshot.buyerRfqs || []
+      sellerStorefronts = fallbackSnapshot.sellerStorefronts || []
       totalAds = fallbackSnapshot.totalAds || 0
       categoryCounts = fallbackSnapshot.categoryCounts || []
       stateCounts = fallbackSnapshot.stateCounts || []
@@ -297,10 +426,20 @@ export default async function Home() {
     }
   }
 
-  if (featuredAds.length === 0) {
-    featuredAds = STATIC_FALLBACK_ADS
-    totalAds = STATIC_FALLBACK_ADS.length
+  if (sellerProducts.length === 0) {
+    sellerProducts = STATIC_FALLBACK_PRODUCTS
   }
+  if (buyerRfqs.length === 0) {
+    buyerRfqs = STATIC_FALLBACK_RFQS
+  }
+  if (sellerStorefronts.length === 0) {
+    sellerStorefronts = STATIC_FALLBACK_SELLERS
+  }
+  if (totalAds === 0) {
+    totalAds = sellerProducts.length + buyerRfqs.length
+  }
+
+  const featuredAds = [...sellerProducts, ...buyerRfqs]
 
   const countMap = new Map<string, number>()
   for (const item of categoryCounts) {
@@ -395,8 +534,8 @@ export default async function Home() {
   ]
   const homeFaqSchema = getFaqSchema(homeFaqs)
 
-  const liveBuyerRfqs = featuredAds.filter(a => a.listingType === 'BUYER_REQUIREMENT').slice(0, 8)
-  const liveBusinesses = featuredAds.filter(a => a.listingType !== 'BUYER_REQUIREMENT').slice(0, 8)
+  const displayedStorefronts = sellerStorefronts.slice(0, 12)
+  const displayedBuyerRfqs = buyerRfqs.slice(0, 12)
 
   return (
     <div className={styles.page}>
@@ -624,64 +763,115 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 1B. Live Buyer Requirements (RFQ) Board Preview ── */}
-      <section className={styles.section} style={{ paddingBottom: '0.5rem' }}>
+      {/* ── 1B. Verified Seller Storefronts Panel (12 Storefronts = 3 Lines of 4 Cards on Laptop) ── */}
+      <section className={styles.storefrontsSection}>
         <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <span className={styles.sectionEyebrow} style={{ color: 'hsl(var(--secondary))' }}>LIVE PROCUREMENT BOARD</span>
-              <h2 className={styles.sectionTitle}>Open Buyer Requirements Accepting Bids</h2>
-              <p className={styles.sectionSub}>
-                Active commercial purchase requirements where verified suppliers submit unit rates, MOQ, and delivery timelines
-              </p>
+          <div className={styles.storefrontsPanelShell}>
+            <div className={styles.sectionHeader} style={{ marginBottom: '1.15rem' }}>
+              <div>
+                <span className={styles.sectionEyebrow}>TRUSTED SELLER STOREFRONTS · GST VERIFIED</span>
+                <h2 className={styles.sectionTitle}>Verified Manufacturers, Exporters &amp; Service Agencies</h2>
+                <p className={styles.sectionSub}>
+                  Explore trusted seller storefronts, browse their product catalogs, or start a direct price negotiation
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <Link
+                  href="/dashboard/user/post?type=SELLER_BUSINESS"
+                  className="btn btn-primary btn-sm"
+                  style={{ borderRadius: '999px', fontWeight: 800 }}
+                >
+                  + List Your Business
+                </Link>
+                <Link href="/businesses?view=sellers" className={styles.sectionActionLink}>
+                  All Seller Storefronts &rarr;
+                </Link>
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className="btn btn-primary btn-sm" style={{ borderRadius: '999px', fontWeight: 800 }}>
-                + Post Requirement
-              </Link>
-              <Link href="/requirements" className={styles.sectionActionLink}>
-                View All RFQs &rarr;
-              </Link>
-            </div>
-          </div>
 
-          {liveBuyerRfqs.length > 0 ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(265px, 1fr))', gap: '1rem' }}>
-              {liveBuyerRfqs.map((rfq, idx) => (
-                <AdCard key={rfq.id} ad={rfq} index={idx} />
+            <div className={styles.fourColPanelGrid}>
+              {displayedStorefronts.map(seller => (
+                <SellerStorefrontCard key={seller.sellerId} seller={seller} />
               ))}
             </div>
-          ) : (
-            <div
-              className="card"
-              style={{
-                padding: '1.65rem',
-                borderRadius: '18px',
-                border: '1.5px dashed rgba(37, 99, 235, 0.35)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-            >
-              <div>
-                <div style={{ fontWeight: 850, fontSize: '1.02rem', marginBottom: '0.2rem' }}>
-                  🎯 Source faster without getting 20 spam calls
-                </div>
-                <div style={{ fontSize: '0.86rem', color: 'hsl(var(--text-secondary))' }}>
-                  Post your first Buyer Requirement (packaging, bulk garments, raw materials, machinery, or agency project) and compare seller bids side-by-side.
-                </div>
-              </div>
-              <Link href="/dashboard/user/post?type=BUYER_REQUIREMENT" className="btn btn-primary" style={{ fontWeight: 850, borderRadius: '12px' }}>
-                Post First Requirement &rarr;
-              </Link>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
-      {/* ── 2. Focused Category Discovery Dock (Primary Intent + High-Authority SEO Hubs) ── */}
+      {/* ── 2. Featured Seller Products & Services Catalog ── */}
+      <section className={styles.featuredSection}>
+        <div className="container">
+          <div className={styles.sectionHeader}>
+            <div>
+              <span className={styles.sectionEyebrow}>SELLER PRODUCTS &amp; SERVICES CATALOG</span>
+              <h2 className={styles.sectionTitle}>Featured Products &amp; B2B Services for Direct Negotiation</h2>
+              <p className={styles.sectionSub}>
+                Compare factory-direct products and commercial services, request trial samples, or send live counter-offers
+              </p>
+            </div>
+            <Link href="/businesses" className={styles.sectionActionLink}>
+              All Products &amp; Services &rarr;
+            </Link>
+          </div>
+
+          <HomeFeaturedListings
+            ads={sellerProducts}
+            categories={sortedCategories}
+            totalAds={totalAds}
+          />
+
+          <div className={styles.viewAllWrap}>
+            <Link href="/businesses" className="btn btn-secondary btn-lg" style={{ borderRadius: '999px', fontWeight: 800 }}>
+              Explore All Seller Products &amp; Services &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. Dedicated Posted Buyer Requirements Panel (12 Requirements = 3 Lines of 4 Cards on Laptop) ── */}
+      <section className={styles.rfqBoardSection}>
+        <div className="container">
+          <div className={styles.rfqPanelShell}>
+            <div className={styles.sectionHeader} style={{ marginBottom: '1.15rem' }}>
+              <div>
+                <span className={styles.sectionEyebrow} style={{ color: 'hsl(var(--secondary))' }}>
+                  BUYERS&apos; POSTED REQUIREMENTS · OPEN FOR SELLER BIDS
+                </span>
+                <h2 className={styles.sectionTitle}>Posted Buyer Requirements Accepting Competitive Bids</h2>
+                <p className={styles.sectionSub}>
+                  Live procurement RFQs with target budget, quantity, and timeline — sellers submit structured quotes to win orders
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                <Link
+                  href="/dashboard/user/post?type=BUYER_REQUIREMENT"
+                  className="btn btn-secondary btn-sm"
+                  style={{
+                    borderRadius: '999px',
+                    fontWeight: 800,
+                    background: 'hsl(var(--secondary))',
+                    color: '#ffffff',
+                    borderColor: 'hsl(var(--secondary))',
+                  }}
+                >
+                  + Post Your Requirement
+                </Link>
+                <Link href="/requirements" className={styles.sectionActionLink}>
+                  View All Posted Requirements &rarr;
+                </Link>
+              </div>
+            </div>
+
+            <div className={styles.fourColPanelGrid}>
+              {displayedBuyerRfqs.map((rfq, idx) => (
+                <AdCard key={rfq.id} ad={rfq} index={idx} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 4. Focused Category Discovery Dock (Primary Intent + High-Authority SEO Hubs) ── */}
       <section id="categories" className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
@@ -701,37 +891,6 @@ export default async function Home() {
             categories={sortedCategories}
             showCounts={totalAds >= PUBLIC_AD_COUNT_THRESHOLD}
           />
-        </div>
-      </section>
-
-      {/* ── 3. Latest & Featured Supplier Catalogs & Active Deals ── */}
-      <section className={styles.featuredSection}>
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <div>
-              <span className={styles.sectionEyebrow}>VERIFIED SUPPLIER CATALOGS</span>
-              <h2 className={styles.sectionTitle}>Featured Products, Manufacturers &amp; Active RFQs</h2>
-              <p className={styles.sectionSub}>Compare verified business offerings, request trial samples, or negotiate bulk pricing directly</p>
-            </div>
-            <Link href="/businesses" className={styles.sectionActionLink}>
-              All Suppliers &amp; Products &rarr;
-            </Link>
-          </div>
-
-          <HomeFeaturedListings
-            ads={[
-              ...featuredAds.filter(a => a.listingType !== 'BUYER_REQUIREMENT'),
-              ...featuredAds.filter(a => a.listingType === 'BUYER_REQUIREMENT'),
-            ]}
-            categories={sortedCategories}
-            totalAds={totalAds}
-          />
-
-          <div className={styles.viewAllWrap}>
-            <Link href="/ads" className="btn btn-secondary btn-lg" style={{ borderRadius: '999px', fontWeight: 800 }}>
-              View All Marketplace Listings &rarr;
-            </Link>
-          </div>
         </div>
       </section>
 

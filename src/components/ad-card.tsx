@@ -183,31 +183,54 @@ export default function AdCard({
                     </div>
                 )}
 
-                {/* Engine Type Pill Top-Left */}
-                <span
+                {/* Top-Left Non-Overlapping Badge Row */}
+                <div
                     style={{
                         position: 'absolute',
                         top: '0.55rem',
                         left: '0.55rem',
+                        right: '2.75rem',
                         zIndex: 2,
-                        padding: '0.22rem 0.58rem',
-                        borderRadius: '999px',
-                        fontSize: '0.68rem',
-                        fontWeight: 850,
-                        background: isRfq ? '#1358eb' : '#ff6b00',
-                        color: '#ffffff',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
-                        letterSpacing: '0.01em',
+                        display: 'flex',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '0.32rem',
+                        pointerEvents: 'none',
                     }}
                 >
-                    {typeMeta.icon} {isRfq ? 'Buyer RFQ' : ad.businessType ? getBusinessTypeLabel(ad.businessType).split(' ')[0] : 'Business'}
-                </span>
-
-                {ad.isFeatured && (
-                    <span className="mai-ad-featured-pill" style={{ top: '2.1rem' }}>
-                        Featured
+                    <span
+                        style={{
+                            padding: '0.21rem 0.56rem',
+                            borderRadius: '999px',
+                            fontSize: '0.67rem',
+                            fontWeight: 850,
+                            background: isRfq ? '#1358eb' : '#ff6b00',
+                            color: '#ffffff',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.18)',
+                            letterSpacing: '0.01em',
+                            whiteSpace: 'nowrap',
+                        }}
+                    >
+                        {isRfq ? 'Buyer RFQ' : ad.businessType ? getBusinessTypeLabel(ad.businessType).split(' ')[0] : 'Business'}
                     </span>
-                )}
+
+                    {ad.isFeatured && (
+                        <span
+                            style={{
+                                padding: '0.2rem 0.5rem',
+                                borderRadius: '999px',
+                                fontSize: '0.65rem',
+                                fontWeight: 850,
+                                background: 'rgba(15, 23, 42, 0.82)',
+                                color: '#fbbf24',
+                                backdropFilter: 'blur(6px)',
+                                whiteSpace: 'nowrap',
+                            }}
+                        >
+                            ★ Featured
+                        </span>
+                    )}
+                </div>
 
                 {showSaveButton && <LikeSaveButton adId={ad.id} />}
             </div>

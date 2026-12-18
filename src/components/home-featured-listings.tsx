@@ -12,14 +12,14 @@ import {
 import styles from '@/app/home.module.css'
 
 const QUICK_CATEGORY_FILTERS = [
-    { key: 'ALL', label: '⚡ All Active' },
+    { key: 'ALL', label: '⚡ All Products & Services' },
     { key: 'Packaging, Printing & Branding', label: '📦 Packaging & Print' },
     { key: 'Industrial, Machinery & Raw Materials', label: '🏭 Industrial & Machinery' },
-    { key: 'Wholesale, Apparel & FMCG', label: '🧥 Wholesale & FMCG' },
-    { key: 'B2B Services, IT & Agencies', label: '💻 IT & B2B Agencies' },
-    { key: 'Commercial Equipment', label: '⚙️ Commercial Equipment' },
-    { key: 'Electronics', label: '⚡ Electronics & Hardware' },
-    { key: 'Business', label: '🏪 Business & Trade' },
+    { key: 'Wholesale, Apparel & FMCG', label: '🧥 Wholesale & Apparel' },
+    { key: 'Solar & Energy Equipment', label: '☀️ Solar & Energy' },
+    { key: 'Medical & Healthcare Equipment', label: '🩺 Medical & Lab' },
+    { key: 'Commercial & Office Furniture', label: '🏗️ Racking & Commercial' },
+    { key: 'B2B Services, IT & Agencies', label: '💻 IT & B2B Services' },
 ]
 
 export default function HomeFeaturedListings({
@@ -45,12 +45,6 @@ export default function HomeFeaturedListings({
     const visibleSidebarCats = showAllSidebarCats
         ? categories
         : categories.slice(0, 10)
-
-    const adCount = filteredAds.length
-    const isAllTab = activeCat === 'ALL'
-    const limit4Col = isAllTab && adCount >= 4 ? Math.floor(adCount / 4) * 4 : adCount
-    const limit3Col = isAllTab && adCount >= 3 ? Math.floor(adCount / 3) * 3 : adCount
-    const limit2Col = isAllTab && adCount >= 2 ? Math.floor(adCount / 2) * 2 : adCount
 
     return (
         <div className={styles.homeMarketplaceShell}>
@@ -265,22 +259,11 @@ export default function HomeFeaturedListings({
                     </div>
                 ) : (
                     <div className={styles.adGridWithSidebar}>
-                        {filteredAds.map((ad, i) => {
-                            const slotClasses = [
-                                styles.adGridSlot,
-                                i >= limit4Col ? styles.hideOnSidebar4Col : '',
-                                i >= limit3Col ? styles.hideOnSidebar3Col : '',
-                                i >= limit2Col ? styles.hideOn2Col : '',
-                            ]
-                                .filter(Boolean)
-                                .join(' ')
-
-                            return (
-                                <div key={ad.id} className={slotClasses}>
-                                    <AdCard ad={ad} index={i} />
-                                </div>
-                            )
-                        })}
+                        {filteredAds.map((ad, i) => (
+                            <div key={ad.id} className={styles.adGridSlot}>
+                                <AdCard ad={ad} index={i} />
+                            </div>
+                        ))}
                     </div>
                 )}
             </div>

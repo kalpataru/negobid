@@ -12,6 +12,7 @@ import { getBusinessTypeLabel, maskGstinForPublic } from '@/lib/negobid-meta'
 import ReportSellerForm from '@/components/report-seller-form'
 import AdPlacement from '@/components/ad-placement'
 import AdCard from '@/components/ad-card'
+import { ensureMarketplaceDemoSeed } from '@/lib/demo-marketplace-seed'
 import { cache } from 'react'
 
 export const dynamic = 'force-dynamic'
@@ -20,7 +21,7 @@ const getSeller = cache(async (id: string) => {
     const cleanId = decodeURIComponent(id).trim()
     for (let attempt = 0; attempt < 2; attempt++) {
         try {
-            const user = await prisma.user.findFirst({
+            let user = await prisma.user.findFirst({
                 where: {
                     OR: [
                         { id: cleanId },
@@ -36,6 +37,25 @@ const getSeller = cache(async (id: string) => {
                     },
                 },
             })
+            if (!user && attempt === 0) {
+                await ensureMarketplaceDemoSeed()
+                user = await prisma.user.findFirst({
+                    where: {
+                        OR: [
+                            { id: cleanId },
+                            { username: { equals: cleanId, mode: 'insensitive' } },
+                            { username: { equals: cleanId.replace(/-/g, ' '), mode: 'insensitive' } },
+                            { username: { equals: cleanId.replace(/-/g, '_'), mode: 'insensitive' } },
+                        ],
+                    },
+                    include: {
+                        ads: {
+                            where: getActiveAdWhere(),
+                            orderBy: [{ isFeatured: 'desc' }, { createdAt: 'desc' }],
+                        },
+                    },
+                })
+            }
             return { user, isDbError: false }
         } catch (e) {
             console.error(`Error fetching seller in getSeller (attempt ${attempt + 1}):`, e)

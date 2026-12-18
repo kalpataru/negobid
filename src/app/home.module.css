@@ -678,6 +678,60 @@
   padding: 1.45rem 0 1.4rem;
 }
 
+/* ── Dedicated 4-Column Laptop Panels (12 Storefronts = 3 Lines, 12 Posted Requirements = 3 Lines) ── */
+.storefrontsSection {
+  background: hsl(var(--bg));
+  padding: 1.35rem 0 1.45rem;
+}
+
+.storefrontsPanelShell {
+  background: linear-gradient(180deg, hsl(25 95% 53% / 0.04) 0%, hsl(var(--bg-card)) 36%);
+  border: 1.5px solid hsl(25 95% 53% / 0.2);
+  border-radius: 24px;
+  padding: clamp(1.15rem, 2.2vw, 1.75rem);
+  box-shadow: 0 8px 28px -12px rgba(15, 23, 42, 0.06);
+}
+
+.rfqBoardSection {
+  background: linear-gradient(180deg, hsl(220 85% 50% / 0.03) 0%, hsl(var(--bg)) 100%);
+  border-top: 1px solid hsl(var(--border) / 0.75);
+  padding: 1.55rem 0 1.65rem;
+}
+
+.rfqPanelShell {
+  background: linear-gradient(180deg, hsl(220 85% 50% / 0.055) 0%, hsl(var(--bg-card)) 38%);
+  border: 1.5px solid hsl(220 85% 50% / 0.22);
+  border-radius: 24px;
+  padding: clamp(1.15rem, 2.2vw, 1.75rem);
+  box-shadow: 0 10px 30px -12px rgba(19, 88, 235, 0.08);
+}
+
+.fourColPanelGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.05rem;
+  width: 100%;
+}
+
+@media (max-width: 1079px) {
+  .fourColPanelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .fourColPanelGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .storefrontsPanelShell,
+  .rfqPanelShell {
+    padding: 1rem 0.85rem;
+    border-radius: 18px;
+  }
+}
+
 .citiesSection {
   background: hsl(var(--bg-card));
   padding: 1.85rem 0;

@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 380" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="580" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <rect width="580" height="380" fill="url(#bg)"/>
+  <circle cx="490" cy="60" r="110" fill="#0F766E" fill-opacity="0.07"/>
+  <circle cx="90" cy="320" r="95" fill="#0F766E" fill-opacity="0.06"/>
+  <rect x="214" y="126" width="152" height="106" rx="12" fill="#99F6E4" stroke="#0F766E" stroke-width="5"/><ellipse cx="290" cy="166" rx="38" ry="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="3.5"/><path d="M280 198H300M290 188V208" stroke="#E11D48" stroke-width="5" stroke-linecap="round"/>
+  <rect x="108" y="278" width="364" height="62" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+  <text x="290" y="305" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="16" font-weight="800" fill="#134E4A">Medical Nitrile &amp; Lab Supplies</text>
+  <text x="290" y="326" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="600" fill="#475569">CE &amp; ISO 13485 · Powder-Free AQL 1.5</text>
+</svg>
